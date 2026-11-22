@@ -2,6 +2,7 @@
  * Cartoon candidate portrait, drawn from avatar parts (the design's Portrait component, custom mode): skin, hair style
  * and colour (short, long, bun or hijab), beard, glasses, outfit colour and tie.
  */
+import { useState } from "react";
 import { pack } from "./model";
 
 export type HairStyle = "short" | "long" | "bun" | "hijab";
@@ -94,11 +95,13 @@ export function toAvatar(data: Record<string, unknown> | undefined): Avatar {
 }
 
 export function Portrait({ avatar, size = 96, label }: { avatar: Avatar; size?: number; label: string }) {
+  // A drawn character that isn't there (a politician added before their character is drawn) falls back to the built portrait.
+  const [missing, setMissing] = useState<string | null>(null);
   const a = avatar;
-  if (a.image) {
+  if (a.image && missing !== a.image) {
     return (
       <svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label={label} style={{ display: "block", overflow: "visible", flexShrink: 0 }}>
-        <image href={a.image} x="0" y="0" width="100" height="100" />
+        <image href={a.image} x="0" y="0" width="100" height="100" onError={() => setMissing(a.image ?? null)} />
       </svg>
     );
   }
