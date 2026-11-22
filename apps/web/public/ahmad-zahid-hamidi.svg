@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <circle cx="60" cy="60" r="56" fill="#ED1C24"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#FEF08A" stroke-width="2" opacity="0.3"/>
+  
+  <!-- Shoulders & Suit -->
+  <path d="M 18 96 C 26 82, 42 78, 60 78 C 78 78, 94 82, 102 96 C 93 109, 78 116, 60 116 C 42 116, 27 109, 18 96 Z" fill="#0F172A"/>
+  
+  <!-- Shirt & Collar -->
+  <polygon points="60,95 48,78 72,78" fill="#FFFFFF"/>
+  <polygon points="58,84 62,84 64,112 60,116 56,112" fill="#B91C1C"/>
+  <line x1="58" y1="95" x2="62" y2="95" stroke="#FBBF24" stroke-width="1.5"/>
+  <polygon points="46,80 54,98 46,98 34,84" fill="#1E293B"/>
+  <polygon points="74,80 66,98 74,98 86,84" fill="#1E293B"/>
+  
+  <!-- Wide Neck -->
+  <rect x="51" y="66" width="18" height="15" rx="3" fill="#9E633B"/>
+  
+  <!-- Ears -->
+  <ellipse cx="36" cy="52" rx="4" ry="6.5" fill="#BF8153"/>
+  <ellipse cx="84" cy="52" rx="4" ry="6.5" fill="#BF8153"/>
+  
+  <!-- Distinctive Round Head & Face with Full Cheeks -->
+  <ellipse cx="60" cy="52" rx="22" ry="22" fill="#BF8153"/>
+  <path d="M 40 48 C 39 67, 48 74, 60 74 C 72 74, 81 67, 80 48 Z" fill="#BF8153"/>
+  
+  <!-- Hair (Salt-and-pepper swept back, receded temples) -->
+  <path d="M 35 48 C 34 30, 45 20, 60 20 C 75 20, 86 30, 85 48 C 82 37, 76 27, 60 27 C 44 27, 38 37, 35 48 Z" fill="#334155"/>
+  <path d="M 37 42 C 37 25, 48 21, 60 21 C 72 21, 83 25, 83 42 C 78 31, 71 28, 60 28 C 49 28, 42 31, 37 42 Z" fill="#64748B"/>
+  <path d="M 42 34 C 47 26, 56 24, 66 25 C 74 27, 78 33, 78 37 C 73 30, 66 28, 59 28 C 51 28, 45 31, 42 34 Z" fill="#94A3B8"/>
+
+  <!-- Eyebrows (Arched, mature) -->
+  <path d="M 44 42 Q 51 39 56 42" stroke="#334155" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 76 42 Q 69 39 64 42" stroke="#334155" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- Puffy eyes & Lids -->
+  <path d="M 47 46 Q 51 44 55 46" stroke="#9E633B" stroke-width="1.2" fill="none"/>
+  <path d="M 73 46 Q 69 44 65 46" stroke="#9E633B" stroke-width="1.2" fill="none"/>
+  <circle cx="51" cy="48" r="2.2" fill="#1E293B"/>
+  <circle cx="69" cy="48" r="2.2" fill="#1E293B"/>
+  <path d="M 45 50 Q 46 53 45 55" stroke="#9E633B" stroke-width="1" fill="none"/>
+  <path d="M 75 50 Q 74 53 75 55" stroke="#9E633B" stroke-width="1" fill="none"/>
+
+  <!-- Nose (Fuller rounded nose) -->
+  <path d="M 59 47 L 61 56 C 61 58, 56 59, 55 57" stroke="#9E633B" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Slight Smirk / Smile & Jowls -->
+  <path d="M 52 64 Q 60 69 68 64" stroke="#78350F" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 54 70 Q 60 72 66 70" stroke="#9E633B" stroke-width="1.2" fill="none"/>
+</svg>

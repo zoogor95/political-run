@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%">
+  <!-- Background Circle (Conservative Blue) -->
+  <circle cx="60" cy="60" r="58" fill="#0087DC"/>
+  <circle cx="60" cy="60" r="55" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Neck -->
+  <rect x="54" y="68" width="12" height="15" fill="#4C2D1C"/>
+  <polygon points="54,78 66,78 60,82" fill="#3B2214"/>
+
+  <!-- Suit / Body -->
+  <path d="M 22 101 C 26 86 42 80 60 80 C 78 80 94 86 98 101 A 56 56 0 0 1 22 101 Z" fill="#0D274D"/>
+
+  <!-- Inner Collar Top -->
+  <polygon points="50,80 60,95 70,80" fill="#F8FAFC"/>
+  <polygon points="55,80 60,88 65,80" fill="#4C2D1C"/>
+
+  <!-- Lapels -->
+  <path d="M 37 82 L 51 97 L 45 99 L 31 86 Z" fill="#081A36"/>
+  <path d="M 83 82 L 69 97 L 75 99 L 89 86 Z" fill="#081A36"/>
+
+  <!-- Head & Ears -->
+  <ellipse cx="40" cy="53" rx="3" ry="5" fill="#4C2D1C"/>
+  <ellipse cx="80" cy="53" rx="3" ry="5" fill="#4C2D1C"/>
+  <circle cx="40" cy="55" r="1.8" fill="#F3BA42"/>
+  <circle cx="80" cy="55" r="1.8" fill="#F3BA42"/>
+  <ellipse cx="60" cy="52" rx="18" ry="22" fill="#4C2D1C"/>
+
+  <!-- Hair (Sleek Sculpted Black Hair / Braids) -->
+  <path d="M 39 49 C 37 32 45 22 60 22 C 75 22 83 31 81 49 C 78 44 75 41 68 39 C 60 37 53 41 46 43 C 41 45 39 47 39 49 Z" fill="#120D0A"/>
+  <path d="M 46 30 C 52 26 62 26 72 29" stroke="#2C2018" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <path d="M 49 35 C 55 33 63 34 70 37" stroke="#2C2018" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+  <path d="M 39 46 C 38 52 40 56 42 58 C 40 54 40 49 41 46 Z" fill="#120D0A"/>
+  <path d="M 81 46 C 82 52 80 56 78 58 C 80 54 80 49 79 46 Z" fill="#120D0A"/>
+
+  <!-- Eyebrows -->
+  <path d="M 45 43 Q 51 40 56 43" stroke="#180F0A" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  <path d="M 75 43 Q 69 40 64 43" stroke="#180F0A" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+
+  <!-- Eyes -->
+  <path d="M 46 47 Q 51 45 56 47" stroke="#22140D" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+  <path d="M 64 47 Q 69 45 74 47" stroke="#22140D" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+  <circle cx="51" cy="49" r="2.2" fill="#140A06"/>
+  <circle cx="69" cy="49" r="2.2" fill="#140A06"/>
+  <circle cx="51.7" cy="48.4" r="0.7" fill="#FFFFFF"/>
+  <circle cx="69.7" cy="48.4" r="0.7" fill="#FFFFFF"/>
+
+  <!-- Nose -->
+  <path d="M 60 47 L 59 56 L 64 57" stroke="#331D12" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+
+  <!-- Mouth (Confident Expression) -->
+  <path d="M 52 64 Q 60 69 68 64" stroke="#752B1E" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+  <path d="M 54 64 Q 60 67 66 64" stroke="#8E392B" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+</svg>

@@ -1,0 +1,68 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background with Purple Accent Ring -->
+  <circle cx="60" cy="60" r="56" fill="#808080"/>
+  <circle cx="60" cy="60" r="53" fill="none" stroke="#7C3AED" stroke-width="2.5"/>
+
+  <!-- Colonial Hair Ribbon (Queue in Back) -->
+  <polygon points="56,76 64,76 68,90 60,86 52,90" fill="#1A1A1A"/>
+  <circle cx="60" cy="77" r="3" fill="#2D3748"/>
+
+  <!-- Powdered Wig Rolls (Back Layer) -->
+  <circle cx="34" cy="54" r="8" fill="#D1D5DB"/>
+  <circle cx="34" cy="64" r="7" fill="#D1D5DB"/>
+  <circle cx="86" cy="54" r="8" fill="#D1D5DB"/>
+  <circle cx="86" cy="64" r="7" fill="#D1D5DB"/>
+
+  <!-- Colonial Coat & Shoulders -->
+  <path d="M 20 110 C 23 92 36 86 50 85 L 70 85 C 84 86 97 92 100 110 C 88 116 74 118 60 118 C 46 118 32 116 20 110 Z" fill="#2D3748"/>
+  <path d="M 37 88 L 46 112 L 42 114 L 33 92 Z" fill="#6D28D9"/>
+  <path d="M 83 88 L 74 112 L 78 114 L 87 92 Z" fill="#6D28D9"/>
+
+  <!-- Colonial Ruffled Lace Cravat (Jabot) -->
+  <polygon points="50,85 60,98 70,85" fill="#FFFFFF"/>
+  <path d="M 52 92 C 55 96 65 96 68 92 C 67 98 53 98 52 92 Z" fill="#F3F4F6"/>
+  <path d="M 54 97 C 57 103 63 103 66 97 C 65 104 55 104 54 97 Z" fill="#E5E7EB"/>
+  <path d="M 56 103 C 58 109 62 109 64 103 C 63 111 57 111 56 103 Z" fill="#D1D5DB"/>
+
+  <!-- Neck -->
+  <rect x="52" y="72" width="16" height="15" fill="#E5BFA3"/>
+  <ellipse cx="60" cy="74" rx="7" ry="2" fill="#D1A080"/>
+
+  <!-- Head Base -->
+  <path d="M 40 48 C 40 34 80 34 80 48 L 78 66 L 73 78 L 47 78 L 42 66 Z" fill="#F6D1B7"/>
+
+  <!-- Powdered Wig Front & Side Curls -->
+  <path d="M 38 46 C 36 28 47 22 60 22 C 73 22 84 28 82 46 C 80 38 74 30 60 30 C 46 30 40 38 38 46 Z" fill="#E5E7EB"/>
+  <circle cx="35" cy="53" r="7.5" fill="#F3F4F6"/>
+  <circle cx="35" cy="63" r="6.5" fill="#F3F4F6"/>
+  <ellipse cx="35" cy="53" rx="4" ry="5" fill="none" stroke="#D1D5DB" stroke-width="1.2"/>
+  <ellipse cx="35" cy="63" rx="3.5" ry="4" fill="none" stroke="#D1D5DB" stroke-width="1.2"/>
+  <circle cx="85" cy="53" r="7.5" fill="#F3F4F6"/>
+  <circle cx="85" cy="63" r="6.5" fill="#F3F4F6"/>
+  <ellipse cx="85" cy="53" rx="4" ry="5" fill="none" stroke="#D1D5DB" stroke-width="1.2"/>
+  <ellipse cx="85" cy="63" rx="3.5" ry="4" fill="none" stroke="#D1D5DB" stroke-width="1.2"/>
+  <path d="M 46 25 Q 60 22 74 25" stroke="#FFFFFF" stroke-width="2" fill="none"/>
+  <path d="M 44 28 Q 60 25 76 28" stroke="#D1D5DB" stroke-width="1.5" fill="none"/>
+
+  <!-- Dignified Brows -->
+  <path d="M 44 49 Q 50 46 56 48" stroke="#9CA3AF" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  <path d="M 64 48 Q 70 46 76 49" stroke="#9CA3AF" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+
+  <!-- Noble Stern Eyes -->
+  <ellipse cx="50" cy="56" rx="2.8" ry="2" fill="#FFFFFF"/>
+  <circle cx="50" cy="56" r="1.8" fill="#374151"/>
+  <circle cx="50.6" cy="55.3" r="0.6" fill="#FFFFFF"/>
+  <path d="M 46 55 Q 50 53.5 54 55" stroke="#1F2937" stroke-width="1.2" fill="none"/>
+
+  <ellipse cx="70" cy="56" rx="2.8" ry="2" fill="#FFFFFF"/>
+  <circle cx="70" cy="56" r="1.8" fill="#374151"/>
+  <circle cx="70.6" cy="55.3" r="0.6" fill="#FFFFFF"/>
+  <path d="M 66 55 Q 70 53.5 74 55" stroke="#1F2937" stroke-width="1.2" fill="none"/>
+
+  <!-- Strong Roman Nose -->
+  <path d="M 60 51 L 57 64 L 63 64" stroke="#DCA284" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Stern Stoic Mouth & Chin Cleft -->
+  <path d="M 52 71 Q 60 70 68 71" stroke="#8A4A4A" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  <path d="M 55 74 Q 60 75 65 74" stroke="#DCA284" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+</svg>

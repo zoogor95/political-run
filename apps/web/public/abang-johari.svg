@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <circle cx="60" cy="60" r="56" fill="#0033A0"/>
+  <!-- Sarawak / GPS Gold & Red Accents -->
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#FBBF24" stroke-width="2" opacity="0.35"/>
+  <circle cx="60" cy="60" r="50" fill="none" stroke="#EF4444" stroke-width="1" opacity="0.25"/>
+  
+  <!-- Shoulders & Dark Blue Formal Suit -->
+  <path d="M 18 96 C 26 82, 42 78, 60 78 C 78 78, 94 82, 102 96 C 93 109, 78 116, 60 116 C 42 116, 27 109, 18 96 Z" fill="#0F172A"/>
+  
+  <!-- Shirt & Collar -->
+  <polygon points="60,95 48,78 72,78" fill="#FFFFFF"/>
+  <polygon points="58,84 62,84 64,112 60,116 56,112" fill="#DC2626"/>
+  <line x1="57" y1="92" x2="63" y2="92" stroke="#FBBF24" stroke-width="2"/>
+  <line x1="57" y1="102" x2="63" y2="102" stroke="#FBBF24" stroke-width="2"/>
+  <polygon points="46,80 54,98 46,98 34,84" fill="#172554"/>
+  <polygon points="74,80 66,98 74,98 86,84" fill="#172554"/>
+  
+  <!-- Neck -->
+  <rect x="53" y="66" width="14" height="15" rx="2" fill="#A66838"/>
+  
+  <!-- Ears -->
+  <ellipse cx="37" cy="51" rx="3.5" ry="6" fill="#C68856"/>
+  <ellipse cx="83" cy="51" rx="3.5" ry="6" fill="#C68856"/>
+  
+  <!-- Head & Face (Warm Golden Melanau Brown) -->
+  <ellipse cx="60" cy="51" rx="19" ry="21" fill="#C68856"/>
+  <path d="M 42 47 C 42 65, 48 72, 60 72 C 72 72, 78 65, 78 47 Z" fill="#C68856"/>
+  
+  <!-- Hair (Wavy Distinguished Grey/White) -->
+  <path d="M 36 50 C 34 32, 44 20, 60 20 C 76 20, 86 32, 84 50 C 81 39, 74 25, 60 25 C 46 25, 39 39, 36 50 Z" fill="#94A3B8"/>
+  <path d="M 37 42 C 37 25, 47 19, 60 19 C 73 19, 83 25, 83 42 C 78 30, 71 26, 60 26 C 49 26, 42 30, 37 42 Z" fill="#CBD5E1"/>
+  <path d="M 40 33 C 45 25, 55 24, 66 25 C 75 27, 79 33, 79 38 C 74 30, 67 28, 59 28 C 50 28, 44 30, 40 33 Z" fill="#F1F5F9"/>
+
+  <!-- Eyebrows -->
+  <path d="M 45 42 Q 51 40 56 42" stroke="#475569" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <path d="M 75 42 Q 69 40 64 42" stroke="#475569" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+
+  <!-- Warm Crinkled Eyes -->
+  <circle cx="50.5" cy="48" r="2.1" fill="#1E293B"/>
+  <circle cx="69.5" cy="48" r="2.1" fill="#1E293B"/>
+  <path d="M 45 49 Q 46 51 45 53" stroke="#A66838" stroke-width="1" fill="none"/>
+  <path d="M 75 49 Q 74 51 75 53" stroke="#A66838" stroke-width="1" fill="none"/>
+
+  <!-- Glasses -->
+  <rect x="43" y="43" width="14" height="10" rx="2.5" fill="none" stroke="#334155" stroke-width="1.5"/>
+  <rect x="63" y="43" width="14" height="10" rx="2.5" fill="none" stroke="#334155" stroke-width="1.5"/>
+  <line x1="57" y1="47" x2="63" y2="47" stroke="#334155" stroke-width="1.5"/>
+  <line x1="43" y1="46" x2="37" y2="47" stroke="#334155" stroke-width="1.2"/>
+  <line x1="77" y1="46" x2="83" y2="47" stroke="#334155" stroke-width="1.2"/>
+
+  <!-- Nose -->
+  <path d="M 59 47 L 61 56 L 57 57" stroke="#A66838" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Broad Warm Friendly Smile -->
+  <path d="M 52 63 Q 60 69 68 63" stroke="#78350F" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>

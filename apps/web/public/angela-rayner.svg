@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%">
+  <!-- Background Circle (Labour Red) -->
+  <circle cx="60" cy="60" r="58" fill="#DC241F"/>
+  <circle cx="60" cy="60" r="55" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Hair Back (Shoulder Length Auburn) -->
+  <path d="M 33 48 C 30 65 31 82 35 92 C 39 96 44 95 46 88 C 44 76 43 64 43 54 Z" fill="#8A2B12"/>
+  <path d="M 87 48 C 90 65 89 82 85 92 C 81 96 76 95 74 88 C 76 76 77 64 77 54 Z" fill="#8A2B12"/>
+
+  <!-- Neck -->
+  <rect x="54" y="67" width="12" height="16" fill="#FCE0D2"/>
+  <polygon points="54,77 66,77 60,82" fill="#E8BBA8"/>
+
+  <!-- Suit / Body -->
+  <path d="M 22 101 C 26 86 42 80 60 80 C 78 80 94 86 98 101 A 56 56 0 0 1 22 101 Z" fill="#1C2E3D"/>
+
+  <!-- Inner Blouse -->
+  <polygon points="50,80 60,96 70,80" fill="#FFFFFF"/>
+  <path d="M 52 82 Q 60 88 68 82" stroke="#E5A93C" stroke-width="1.2" fill="none"/>
+  <circle cx="60" cy="88" r="1.5" fill="#E5A93C"/>
+
+  <!-- Lapels -->
+  <path d="M 36 82 L 52 97 L 46 99 L 30 86 Z" fill="#14212D"/>
+  <path d="M 84 82 L 68 97 L 74 99 L 90 86 Z" fill="#14212D"/>
+
+  <!-- Head & Ears -->
+  <ellipse cx="40" cy="53" rx="3" ry="5" fill="#FCE0D2"/>
+  <ellipse cx="80" cy="53" rx="3" ry="5" fill="#FCE0D2"/>
+  <circle cx="40" cy="55" r="1.5" fill="#E5A93C"/>
+  <circle cx="80" cy="55" r="1.5" fill="#E5A93C"/>
+  <ellipse cx="60" cy="52" rx="18" ry="22" fill="#FCE0D2"/>
+
+  <!-- Cheeks -->
+  <ellipse cx="46" cy="57" rx="3.5" ry="2" fill="#E88F80" opacity="0.4"/>
+  <ellipse cx="74" cy="57" rx="3.5" ry="2" fill="#E88F80" opacity="0.4"/>
+
+  <!-- Eyes & Lashes -->
+  <path d="M 46 47 Q 51 45 56 47" stroke="#331A12" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  <path d="M 64 47 Q 69 45 74 47" stroke="#331A12" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  <circle cx="51" cy="49" r="2" fill="#2E1C14"/>
+  <circle cx="69" cy="49" r="2" fill="#2E1C14"/>
+  <circle cx="51.6" cy="48.5" r="0.7" fill="#FFFFFF"/>
+  <circle cx="69.6" cy="48.5" r="0.7" fill="#FFFFFF"/>
+
+  <!-- Eyebrows -->
+  <path d="M 45 44 Q 51 41 56 44" stroke="#9A381E" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <path d="M 75 44 Q 69 41 64 44" stroke="#9A381E" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+  <!-- Nose -->
+  <path d="M 60 48 L 59 56 L 63 57" stroke="#E0A793" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+
+  <!-- Mouth (Warm Smile) -->
+  <path d="M 52 63 Q 60 72 68 63 Q 60 66 52 63 Z" fill="#FFFFFF" stroke="#B83A2E" stroke-width="1.4"/>
+  <path d="M 51 63 Q 60 61 69 63" stroke="#C5483C" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  <path d="M 53 67 Q 60 72 67 67" stroke="#C5483C" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+
+  <!-- Hair Front (Voluminous Auburn Waves) -->
+  <path d="M 37 45 C 36 29 46 22 60 22 C 73 22 83 28 83 45 C 80 39 76 35 70 33 C 62 31 54 34 48 36 C 42 38 39 41 37 45 Z" fill="#BA4724"/>
+  <path d="M 37 43 C 36 54 37 67 35 77 C 38 71 42 64 43 55 C 44 48 41 44 37 43 Z" fill="#CB542E"/>
+  <path d="M 83 43 C 84 54 83 67 85 77 C 82 71 78 64 77 55 C 76 48 79 44 83 43 Z" fill="#BA4724"/>
+  <path d="M 44 31 C 52 27 62 27 72 30" stroke="#DE6739" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <path d="M 48 36 C 56 33 64 35 70 39" stroke="#E57A4F" stroke-width="2" stroke-linecap="round" fill="none"/>
+</svg>

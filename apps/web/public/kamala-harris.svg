@@ -1,0 +1,66 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <circle cx="60" cy="60" r="56" fill="#0015BC"/>
+  <circle cx="60" cy="60" r="53" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Back Hair -->
+  <path d="M 31 52 C 28 72 32 94 43 98 C 38 85 36 70 40 56 Z" fill="#171311"/>
+  <path d="M 89 52 C 92 72 88 94 77 98 C 82 85 84 70 80 56 Z" fill="#171311"/>
+
+  <!-- Shoulders & Tailored Blazer -->
+  <path d="M 22 110 C 24 94 36 88 48 86 L 72 86 C 84 88 96 94 98 110 C 88 116 74 118 60 118 C 46 118 32 116 22 110 Z" fill="#181F2E"/>
+  
+  <!-- Lapels & Blouse -->
+  <polygon points="48,86 60,104 72,86" fill="#2A3448"/>
+  <polygon points="45,86 54,106 50,110 38,88" fill="#121824"/>
+  <polygon points="75,86 66,106 70,110 82,88" fill="#121824"/>
+
+  <!-- Signature Pearl Necklace -->
+  <circle cx="48" cy="88" r="2.2" fill="#F8F9FA"/>
+  <circle cx="53" cy="92" r="2.2" fill="#F8F9FA"/>
+  <circle cx="60" cy="94" r="2.4" fill="#F8F9FA"/>
+  <circle cx="67" cy="92" r="2.2" fill="#F8F9FA"/>
+  <circle cx="72" cy="88" r="2.2" fill="#F8F9FA"/>
+
+  <!-- Neck -->
+  <rect x="53" y="73" width="14" height="15" fill="#845034"/>
+  <ellipse cx="60" cy="74" rx="7" ry="2" fill="#714128"/>
+
+  <!-- Ears & Pearl Studs -->
+  <ellipse cx="37" cy="63" rx="3.5" ry="6" fill="#845034"/>
+  <ellipse cx="83" cy="63" rx="3.5" ry="6" fill="#845034"/>
+  <circle cx="37" cy="67" r="2.2" fill="#F8F9FA"/>
+  <circle cx="83" cy="67" r="2.2" fill="#F8F9FA"/>
+
+  <!-- Head Base -->
+  <path d="M 40 50 C 40 38 80 38 80 50 C 80 66 74 76 60 76 C 46 76 40 66 40 50 Z" fill="#935A3B"/>
+  <ellipse cx="48" cy="64" rx="5" ry="2.5" fill="#834630" opacity="0.4"/>
+  <ellipse cx="72" cy="64" rx="5" ry="2.5" fill="#834630" opacity="0.4"/>
+
+  <!-- Wavy Shoulder-Length Hair -->
+  <path d="M 34 46 C 34 26 48 23 60 23 C 73 23 85 26 86 46 C 84 37 78 31 68 31 C 54 30 45 36 41 46 Z" fill="#1C1816"/>
+  <path d="M 35 44 C 36 58 37 74 44 82 C 41 72 39 58 42 47 C 46 36 60 32 78 35 C 84 38 86 46 86 52 C 84 43 78 37 66 36 C 52 35 42 41 37 52 Z" fill="#2B2421"/>
+  <path d="M 85 45 C 84 58 83 74 76 82 C 79 72 81 58 78 47 Z" fill="#2B2421"/>
+
+  <!-- Eyebrows -->
+  <path d="M 44 50 Q 50 47 56 49" stroke="#171311" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  <path d="M 64 49 Q 70 47 76 50" stroke="#171311" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+
+  <!-- Eyes with Eyelashes -->
+  <ellipse cx="50" cy="56" rx="3" ry="2.2" fill="#FFFFFF"/>
+  <circle cx="50" cy="56" r="1.8" fill="#1F150E"/>
+  <circle cx="50.6" cy="55.4" r="0.6" fill="#FFFFFF"/>
+  <path d="M 46 55 Q 50 53 54 55" stroke="#120D08" stroke-width="1.3" fill="none"/>
+
+  <ellipse cx="70" cy="56" rx="3" ry="2.2" fill="#FFFFFF"/>
+  <circle cx="70" cy="56" r="1.8" fill="#1F150E"/>
+  <circle cx="70.6" cy="55.4" r="0.6" fill="#FFFFFF"/>
+  <path d="M 66 55 Q 70 53 74 55" stroke="#120D08" stroke-width="1.3" fill="none"/>
+
+  <!-- Nose -->
+  <path d="M 60 53 L 58 63 L 62 63" stroke="#714128" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Warm Confident Smile -->
+  <path d="M 52 69 Q 60 77 68 69 Z" fill="#FFFFFF" stroke="#9E3B4B" stroke-width="1.8"/>
+  <path d="M 54 70 Q 60 72 66 70" stroke="#9E3B4B" stroke-width="1" fill="none"/>
+</svg>

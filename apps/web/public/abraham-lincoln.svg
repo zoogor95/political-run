@@ -1,0 +1,54 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <circle cx="60" cy="60" r="56" fill="#E81B23"/>
+  <circle cx="60" cy="60" r="53" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Victorian Frock Coat -->
+  <path d="M 22 110 C 25 94 38 88 50 86 L 70 86 C 82 88 95 94 98 110 C 88 116 74 118 60 118 C 46 118 32 116 22 110 Z" fill="#141414"/>
+  
+  <!-- High Victorian Winged Collar & Black Bowtie -->
+  <polygon points="46,86 52,95 57,86" fill="#FFFFFF"/>
+  <polygon points="74,86 68,95 63,86" fill="#FFFFFF"/>
+  <polygon points="52,91 60,94 52,97" fill="#1F1F1F"/>
+  <polygon points="68,91 60,94 68,97" fill="#1F1F1F"/>
+  <circle cx="60" cy="94" r="2" fill="#2B2B2B"/>
+
+  <!-- Slender Gaunt Neck -->
+  <rect x="54" y="74" width="12" height="15" fill="#E2BA9D"/>
+
+  <!-- Ears -->
+  <ellipse cx="42" cy="62" rx="3.5" ry="7" fill="#EFCAB1"/>
+  <ellipse cx="78" cy="62" rx="3.5" ry="7" fill="#EFCAB1"/>
+
+  <!-- Elongated Gaunt Head -->
+  <path d="M 44 46 C 44 42 76 42 76 46 L 74 65 L 70 80 L 50 80 L 46 65 Z" fill="#EFCAB1"/>
+
+  <!-- Gaunt Cheek Shadows -->
+  <path d="M 46 60 Q 50 67 49 74" stroke="#D19E7F" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+  <path d="M 74 60 Q 70 67 71 74" stroke="#D19E7F" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+
+  <!-- Dark Hair at Sides -->
+  <path d="M 42 44 C 40 50 41 58 44 62 C 45 56 46 50 46 44 Z" fill="#1C1C1C"/>
+  <path d="M 78 44 C 80 50 79 58 76 62 C 75 56 74 50 74 44 Z" fill="#1C1C1C"/>
+
+  <!-- Iconic Chin-Curtain Beard (No Mustache) -->
+  <path d="M 44 60 C 44 76 50 85 60 85 C 70 85 76 76 76 60 C 74 66 71 74 66 76 C 63 77 57 77 54 76 C 49 74 46 66 44 60 Z" fill="#1C1C1C"/>
+
+  <!-- Clean Shaven Stoic Lips -->
+  <path d="M 54 71 Q 60 71 66 71" stroke="#8A4A4A" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+  <!-- Deep-Set Eyes & Contemplative Brows -->
+  <circle cx="51" cy="57" r="2.2" fill="#1C1C1C"/>
+  <circle cx="69" cy="57" r="2.2" fill="#1C1C1C"/>
+  <path d="M 46 51 Q 51 50 56 52" stroke="#1C1C1C" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <path d="M 74 51 Q 69 50 64 52" stroke="#1C1C1C" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+  <!-- Prominent Nose & Famous Mole -->
+  <path d="M 60 51 L 58 64 L 63 64" stroke="#D19E7F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="67" cy="67" r="1.2" fill="#6B4226"/>
+
+  <!-- Iconic Stovepipe Hat -->
+  <rect x="44" y="10" width="32" height="34" rx="1" fill="#1A1A1A"/>
+  <rect x="44" y="40" width="32" height="4" fill="#333333"/>
+  <ellipse cx="60" cy="44" rx="26" ry="5" fill="#1A1A1A"/>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Background: IPP Royal Blue -->
+  <rect width="120" height="120" rx="28" fill="#4169E1"/>
+  <circle cx="60" cy="60" r="54" fill="none" stroke="#FFFFFF" stroke-width="1.8" opacity="0.35"/>
+  <path d="M0 90 C30 84 90 84 120 90 L120 120 L0 120 Z" fill="#254EDB" opacity="0.8"/>
+
+  <!-- Shoulders: Sharp Corporate Businessman Suit -->
+  <path d="M16 120 C18 95 36 86 60 86 C84 86 102 95 104 120 Z" fill="#0F172A"/>
+  <!-- Crisp White Shirt Collar -->
+  <polygon points="52,86 60,98 68,86" fill="#F8FAFC"/>
+  <!-- IPP Royal Blue Silk Tie -->
+  <polygon points="58,96 62,96 63,120 57,120" fill="#3B82F6"/>
+  <polygon points="57,96 63,96 64,103 56,103" fill="#2563EB"/>
+  <!-- Suit Lapels -->
+  <polygon points="36,104 50,86 56,104 44,120" fill="#1E293B"/>
+  <polygon points="84,104 70,86 64,104 76,120" fill="#1E293B"/>
+  <!-- White Pocket Square -->
+  <line x1="76" y1="102" x2="84" y2="102" stroke="#FFFFFF" stroke-width="2"/>
+
+  <!-- Neck -->
+  <rect x="52" y="69" width="16" height="20" rx="3" fill="#E2AB80"/>
+  <path d="M52 77 C56 81 64 81 68 77" fill="none" stroke="#CF9264" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Ears -->
+  <ellipse cx="37" cy="54" rx="4.5" ry="7" fill="#F0BE95"/>
+  <ellipse cx="83" cy="54" rx="4.5" ry="7" fill="#F0BE95"/>
+  <ellipse cx="37" cy="54" rx="2" ry="4" fill="#E2AB80"/>
+  <ellipse cx="83" cy="54" rx="2" ry="4" fill="#E2AB80"/>
+
+  <!-- Head: Square Jawline, Well-Groomed Businessman -->
+  <path d="M38 48 C38 34 47 27 60 27 C73 27 82 34 82 48 C82 62 76 74 68 76.5 C63 78 57 78 52 76.5 C44 74 38 62 38 48 Z" fill="#F6C8A2"/>
+
+  <!-- Thick Styled Dark Hair (Well-Groomed Executive Comb) -->
+  <path d="M36 42 C34 27 46 20 60 20 C74 20 86 27 84 42 C83 30 73 24 60 24 C47 24 37 30 36 42 Z" fill="#0F172A"/>
+  <path d="M36 38 C34 43 34 50 36 56 C38 52 38 45 39 40 Z" fill="#1E293B"/>
+  <path d="M84 38 C86 43 86 50 84 56 C82 52 82 45 81 40 Z" fill="#1E293B"/>
+  <!-- Coiffed Volume / Side Part -->
+  <path d="M37 36 C40 26 50 22 60 21 C70 21 80 25 83 34 C78 27 68 24 58 25 C48 26 40 30 37 36 Z" fill="#334155"/>
+  <path d="M41 31 C46 26 55 24 64 25 C72 26 78 30 81 35" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Groomed Confident Eyebrows -->
+  <path d="M45 44 C48 42 53 42.5 56 44.5" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M75 44 C72 42 67 42.5 64 44.5" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Sharp Confident Eyes -->
+  <circle cx="50" cy="51" r="2.7" fill="#0F172A"/>
+  <circle cx="70" cy="51" r="2.7" fill="#0F172A"/>
+  <circle cx="49.2" cy="50.2" r="0.8" fill="#FFFFFF"/>
+  <circle cx="69.2" cy="50.2" r="0.8" fill="#FFFFFF"/>
+
+  <!-- Straight Well-Proportioned Nose -->
+  <path d="M60 46 L60 58 L63.5 58" fill="none" stroke="#CF9264" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Clean-Shaven, Confident Executive Smile -->
+  <path d="M52 67.5 C56 70 64 70 68 67.5" fill="none" stroke="#9E4646" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Lower Lip Shadow -->
+  <path d="M55 70 C58 71.5 62 71.5 65 70" fill="none" stroke="#CF9264" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Defined Strong Square Chin -->
+  <path d="M54 75 C57 76.5 63 76.5 66 75" fill="none" stroke="#CF9264" stroke-width="2" stroke-linecap="round"/>
+</svg>

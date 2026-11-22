@@ -1,0 +1,51 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <circle cx="60" cy="60" r="56" fill="#E81B23"/>
+  <circle cx="60" cy="60" r="53" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Suit & Shoulders -->
+  <path d="M 22 110 C 25 94 38 88 50 86 L 70 86 C 82 88 95 94 98 110 C 88 116 74 118 60 118 C 46 118 32 116 22 110 Z" fill="#141E30"/>
+  
+  <!-- Collar & Red Tie -->
+  <polygon points="48,86 60,102 72,86 66,86 60,95 54,86" fill="#FFFFFF"/>
+  <polygon points="57,90 63,90 62,95 58,95" fill="#B71C1C"/>
+  <polygon points="57,95 63,95 65,118 60,120 55,118" fill="#E81B23"/>
+
+  <!-- Neck -->
+  <rect x="52" y="74" width="16" height="15" fill="#E89B6C"/>
+  <ellipse cx="60" cy="76" rx="8" ry="3" fill="#D68656"/>
+
+  <!-- Ears -->
+  <ellipse cx="38" cy="64" rx="4" ry="7" fill="#F0A678"/>
+  <ellipse cx="82" cy="64" rx="4" ry="7" fill="#F0A678"/>
+
+  <!-- Head Base -->
+  <path d="M 40 52 C 40 40 80 40 80 52 C 80 66 76 78 60 78 C 44 78 40 66 40 52 Z" fill="#F4AC7E"/>
+
+  <!-- Tanned Cheeks & Eye Patches -->
+  <ellipse cx="49" cy="66" rx="5" ry="3" fill="#E29463" opacity="0.5"/>
+  <ellipse cx="71" cy="66" rx="5" ry="3" fill="#E29463" opacity="0.5"/>
+  <ellipse cx="51" cy="57" rx="6" ry="4" fill="#FBD3B6" opacity="0.8"/>
+  <ellipse cx="69" cy="57" rx="6" ry="4" fill="#FBD3B6" opacity="0.8"/>
+
+  <!-- Eyes (Squinting) -->
+  <ellipse cx="51" cy="57" rx="2.5" ry="1.5" fill="#2C3437"/>
+  <ellipse cx="69" cy="57" rx="2.5" ry="1.5" fill="#2C3437"/>
+
+  <!-- Golden Eyebrows -->
+  <path d="M 45 53 Q 51 51 56 53" stroke="#FCE183" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <path d="M 75 53 Q 69 51 64 53" stroke="#FCE183" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Nose -->
+  <path d="M 60 55 L 58 66 L 63 66" stroke="#D68656" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Pursed Lips -->
+  <ellipse cx="60" cy="73" rx="3.5" ry="2" fill="#D27468"/>
+  <circle cx="60" cy="73" r="1" fill="#FFFFFF" opacity="0.4"/>
+
+  <!-- Hair Silhouette & Volume -->
+  <path d="M 34 50 C 33 32 45 23 63 22 C 82 22 89 31 87 46 C 85 39 80 32 68 31 C 54 30 43 37 38 52 Z" fill="#E5A93C"/>
+  <path d="M 35 46 C 40 34 55 31 76 36 C 85 38 87 47 85 55 C 81 47 76 41 64 40 C 51 39 42 44 35 53 Z" fill="#F9D359"/>
+  <path d="M 37 40 C 44 28 62 25 80 31 C 71 27 58 26 44 32 Z" fill="#FFE27A"/>
+  <path d="M 40 48 Q 58 41 77 46" stroke="#F4C242" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>

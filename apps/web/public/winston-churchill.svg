@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%">
+  <!-- Background Circle (Conservative Blue) -->
+  <circle cx="60" cy="60" r="58" fill="#0087DC"/>
+  <circle cx="60" cy="60" r="55" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Neck -->
+  <rect x="52" y="68" width="16" height="15" fill="#F7D2BC"/>
+  <polygon points="52,78 68,78 60,83" fill="#E2AA8D"/>
+
+  <!-- Suit / Body (Iconic Dark Suit) -->
+  <path d="M 22 101 C 26 86 42 80 60 80 C 78 80 94 86 98 101 A 56 56 0 0 1 22 101 Z" fill="#1B1D22"/>
+
+  <!-- Shirt Wing Collar -->
+  <polygon points="50,80 60,94 70,80" fill="#FFFFFF"/>
+  <polygon points="46,80 54,84 50,88" fill="#F1F5F9"/>
+  <polygon points="74,80 66,84 70,88" fill="#F1F5F9"/>
+
+  <!-- Polka-Dot Bow Tie -->
+  <polygon points="50,80 59,83 50,86" fill="#111622"/>
+  <polygon points="70,80 61,83 70,86" fill="#111622"/>
+  <circle cx="60" cy="83" r="2.8" fill="#111622"/>
+  <circle cx="53" cy="82" r="0.7" fill="#FFFFFF"/>
+  <circle cx="55" cy="84" r="0.7" fill="#FFFFFF"/>
+  <circle cx="67" cy="82" r="0.7" fill="#FFFFFF"/>
+  <circle cx="65" cy="84" r="0.7" fill="#FFFFFF"/>
+
+  <!-- Lapels -->
+  <path d="M 36 82 L 48 97 L 43 98 L 30 85 Z" fill="#131417"/>
+  <path d="M 84 82 L 72 97 L 77 98 L 90 85 Z" fill="#131417"/>
+
+  <!-- Head & Jowls (Round Bulldog Face) -->
+  <ellipse cx="38" cy="54" rx="3.5" ry="5.5" fill="#F7D2BC"/>
+  <ellipse cx="82" cy="54" rx="3.5" ry="5.5" fill="#F7D2BC"/>
+  <ellipse cx="60" cy="52" rx="20" ry="23" fill="#F7D2BC"/>
+  <path d="M 40 54 C 38 67 44 76 60 76 C 76 76 82 67 80 54 Z" fill="#F7D2BC"/>
+  <path d="M 43 65 Q 48 72 56 73" stroke="#DCA285" stroke-width="1.8" fill="none"/>
+  <path d="M 77 65 Q 72 72 64 73" stroke="#DCA285" stroke-width="1.8" fill="none"/>
+  <path d="M 52 75 Q 60 78 68 75" stroke="#DCA285" stroke-width="1.8" fill="none"/>
+
+  <!-- Hair Wisps at Sides (Bald Dome) -->
+  <path d="M 38 46 C 36 50 37 57 40 60 C 39 55 39 49 41 47 Z" fill="#D8DEE6"/>
+  <path d="M 82 46 C 84 50 83 57 80 60 C 81 55 81 49 79 47 Z" fill="#D8DEE6"/>
+
+  <!-- Forehead Furrows -->
+  <path d="M 52 35 Q 60 37 68 35" stroke="#DCA285" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  <path d="M 54 39 Q 60 41 66 39" stroke="#DCA285" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Bushy Grey Eyebrows (Stern Bulldog Frown) -->
+  <path d="M 44 43 L 56 46" stroke="#CBD0D8" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M 76 43 L 64 46" stroke="#CBD0D8" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="59" y1="44" x2="59" y2="47" stroke="#DCA285" stroke-width="1.6"/>
+  <line x1="61" y1="44" x2="61" y2="47" stroke="#DCA285" stroke-width="1.6"/>
+
+  <!-- Eyes (Heavy-Lidded Stern Gaze) -->
+  <circle cx="51" cy="48" r="1.8" fill="#1C1E24"/>
+  <circle cx="69" cy="48" r="1.8" fill="#1C1E24"/>
+  <path d="M 46 47 Q 51 46 56 47" stroke="#333842" stroke-width="1.5" fill="none"/>
+  <path d="M 64 47 Q 69 46 74 47" stroke="#333842" stroke-width="1.5" fill="none"/>
+  <path d="M 47 52 Q 51 54 55 52" stroke="#DCA285" stroke-width="1.4" fill="none"/>
+  <path d="M 65 52 Q 69 54 73 52" stroke="#DCA285" stroke-width="1.4" fill="none"/>
+
+  <!-- Prominent Rounded Nose -->
+  <path d="M 60 46 L 58 56 L 64 57" stroke="#C98B6D" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+
+  <!-- Downturned Bulldog Mouth -->
+  <path d="M 52 65 Q 60 63 68 65" stroke="#8E4639" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  <line x1="51" y1="64" x2="49" y2="68" stroke="#C98B6D" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="69" y1="64" x2="71" y2="68" stroke="#C98B6D" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- ICONIC CIGAR & SMOKE -->
+  <rect x="66" y="62" width="16" height="4.2" rx="1.5" transform="rotate(-15 66 62)" fill="#5C361D"/>
+  <rect x="71" y="62" width="2" height="4.2" transform="rotate(-15 66 62)" fill="#D4AF37"/>
+  <rect x="80" y="62" width="2.5" height="4.2" rx="0.8" transform="rotate(-15 66 62)" fill="#DC5525"/>
+  <circle cx="85" cy="54" r="2" fill="#E2E8F0" opacity="0.6"/>
+  <circle cx="89" cy="48" r="3" fill="#E2E8F0" opacity="0.4"/>
+  <circle cx="94" cy="42" r="3.8" fill="#E2E8F0" opacity="0.3"/>
+</svg>

@@ -1,0 +1,65 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background with Purple Accent Ring -->
+  <circle cx="60" cy="60" r="56" fill="#808080"/>
+  <circle cx="60" cy="60" r="53" fill="none" stroke="#7C3AED" stroke-width="2.5"/>
+
+  <!-- Wild Disheveled Hair (Back/Sides) -->
+  <path d="M 38 48 C 28 42 26 54 36 58 C 27 58 28 68 37 68 C 34 60 36 52 40 48 Z" fill="#E5E7EB"/>
+  <path d="M 82 48 C 92 42 94 54 84 58 C 93 58 92 68 83 68 C 86 60 84 52 80 48 Z" fill="#E5E7EB"/>
+  <path d="M 44 26 C 42 18 50 20 52 24 C 55 18 65 19 66 23 C 68 18 76 21 74 27 Z" fill="#E5E7EB"/>
+
+  <!-- Hunched Shoulders & Dark Suit -->
+  <path d="M 20 110 C 23 88 36 82 50 84 L 70 84 C 84 82 97 88 100 110 C 88 116 74 118 60 118 C 46 118 32 116 20 110 Z" fill="#262626"/>
+  
+  <!-- Collar & Purple Accent Tie -->
+  <polygon points="48,84 60,100 72,84 66,84 60,93 54,84" fill="#FFFFFF"/>
+  <polygon points="57,90 63,90 62,95 58,95" fill="#5B21B6"/>
+  <polygon points="57,95 63,95 65,118 60,120 55,118" fill="#7C3AED"/>
+
+  <!-- Neck -->
+  <rect x="52" y="73" width="16" height="14" fill="#E8BFA3"/>
+  <ellipse cx="60" cy="74" rx="7" ry="2" fill="#D39F80"/>
+
+  <!-- Ears -->
+  <ellipse cx="37" cy="62" rx="4" ry="7" fill="#F6D1B7"/>
+  <ellipse cx="83" cy="62" rx="4" ry="7" fill="#F6D1B7"/>
+
+  <!-- Head with Balding Crown -->
+  <path d="M 40 48 C 40 30 80 30 80 48 L 78 66 L 73 78 L 47 78 L 42 66 Z" fill="#F6D1B7"/>
+
+  <!-- Forehead Wrinkles -->
+  <path d="M 48 37 Q 60 35 72 37" stroke="#DCA284" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+  <path d="M 50 42 Q 60 40 70 42" stroke="#DCA284" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+
+  <!-- Front Hair Wisps -->
+  <path d="M 35 48 C 29 45 28 53 36 56 C 29 57 30 65 38 65 Z" fill="#FFFFFF"/>
+  <path d="M 85 48 C 91 45 92 53 84 56 C 91 57 90 65 82 65 Z" fill="#FFFFFF"/>
+  <path d="M 42 28 C 44 26 48 29 50 32 Z" fill="#FFFFFF"/>
+  <path d="M 78 28 C 76 26 72 29 70 32 Z" fill="#FFFFFF"/>
+
+  <!-- Animated Eyebrows -->
+  <path d="M 44 49 Q 50 45 56 48" stroke="#9CA3AF" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <path d="M 64 48 Q 70 45 76 49" stroke="#9CA3AF" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Glasses -->
+  <rect x="43" y="50" width="14" height="11" rx="2" fill="none" stroke="#262626" stroke-width="2"/>
+  <rect x="63" y="50" width="14" height="11" rx="2" fill="none" stroke="#262626" stroke-width="2"/>
+  <line x1="57" y1="55" x2="63" y2="55" stroke="#262626" stroke-width="2"/>
+  <line x1="39" y1="54" x2="43" y2="54" stroke="#262626" stroke-width="1.5"/>
+  <line x1="77" y1="54" x2="81" y2="54" stroke="#262626" stroke-width="1.5"/>
+
+  <!-- Expressive Eyes -->
+  <circle cx="50" cy="55.5" r="2.2" fill="#262626"/>
+  <circle cx="50.6" cy="54.8" r="0.6" fill="#FFFFFF"/>
+  <circle cx="70" cy="55.5" r="2.2" fill="#262626"/>
+  <circle cx="70.6" cy="54.8" r="0.6" fill="#FFFFFF"/>
+
+  <!-- Nose -->
+  <path d="M 60 52 L 57 63 L 63 63" stroke="#DCA284" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Animated Speaking Mouth & Expression Lines -->
+  <path d="M 52 71 Q 60 76 68 71" stroke="#A84C4C" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  <ellipse cx="60" cy="72" rx="3" ry="1.5" fill="#450A0A"/>
+  <path d="M 47 65 Q 49 71 51 75" stroke="#DCA284" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+  <path d="M 73 65 Q 71 71 69 75" stroke="#DCA284" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+</svg>

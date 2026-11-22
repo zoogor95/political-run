@@ -1,0 +1,58 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <circle cx="60" cy="60" r="56" fill="#0015BC"/>
+  <circle cx="60" cy="60" r="53" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- 1940s Suit & Shoulders -->
+  <path d="M 22 110 C 25 94 38 88 50 86 L 70 86 C 82 88 95 94 98 110 C 88 116 74 118 60 118 C 46 118 32 116 22 110 Z" fill="#202836"/>
+  
+  <!-- Collar & Navy Tie -->
+  <polygon points="48,86 60,102 72,86 66,86 60,95 54,86" fill="#FFFFFF"/>
+  <polygon points="57,91 63,91 62,96 58,96" fill="#1E3A8A"/>
+  <polygon points="57,96 63,96 65,118 60,120 55,118" fill="#1D4ED8"/>
+
+  <!-- Neck -->
+  <rect x="52" y="74" width="16" height="15" fill="#E8BFA3"/>
+  <ellipse cx="60" cy="76" rx="7" ry="2" fill="#D39F80"/>
+
+  <!-- Ears -->
+  <ellipse cx="37" cy="62" rx="4" ry="7" fill="#F6D2BA"/>
+  <ellipse cx="83" cy="62" rx="4" ry="7" fill="#F6D2BA"/>
+
+  <!-- Patrician Head & Chin -->
+  <path d="M 40 48 C 40 34 80 34 80 48 L 78 65 C 78 76 72 80 60 80 C 48 80 42 76 42 65 Z" fill="#F6D2BA"/>
+  <ellipse cx="60" cy="78" rx="2" ry="1.2" fill="#DCA284"/>
+
+  <!-- Slicked-Back Grey Hair -->
+  <path d="M 37 46 C 36 26 48 22 60 22 C 73 22 83 26 83 46 C 81 38 76 30 60 29 C 45 29 40 38 37 46 Z" fill="#9CA3AF"/>
+  <path d="M 38 42 C 43 28 58 26 78 30 C 82 34 82 42 80 48 C 76 40 70 34 58 33 C 48 33 42 38 38 44 Z" fill="#D1D5DB"/>
+  <rect x="38" y="44" width="3" height="12" fill="#9CA3AF"/>
+  <rect x="79" y="44" width="3" height="12" fill="#9CA3AF"/>
+
+  <!-- Eyebrows -->
+  <path d="M 44 49 Q 50 47 56 49" stroke="#6B7280" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <path d="M 64 49 Q 70 47 76 49" stroke="#6B7280" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+  <!-- Pince-Nez Spectacles -->
+  <ellipse cx="49" cy="56" rx="5" ry="4.5" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <ellipse cx="71" cy="56" rx="5" ry="4.5" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <path d="M 54 55 Q 60 52 66 55" stroke="#475569" stroke-width="1.8" fill="none"/>
+  <path d="M 76 56 Q 82 66 80 84" stroke="#475569" stroke-width="1.2" fill="none"/>
+
+  <!-- Eyes behind glasses -->
+  <circle cx="49" cy="56" r="2" fill="#334155"/>
+  <circle cx="71" cy="56" r="2" fill="#334155"/>
+
+  <!-- Nose -->
+  <path d="M 60 52 L 58 63 L 62 63" stroke="#DCA284" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Aristocratic Smile -->
+  <path d="M 53 71 Q 60 74 67 71" stroke="#A84C4C" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+  <!-- Iconic Long Cigarette Holder -->
+  <line x1="63" y1="72" x2="94" y2="52" stroke="#1E1E1E" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="87" y1="56.5" x2="90" y2="54.5" stroke="#F59E0B" stroke-width="3"/>
+  <line x1="94" y1="52" x2="102" y2="47" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="102" cy="47" r="1.5" fill="#EF4444"/>
+  <path d="M 103 45 Q 106 38 103 32 Q 100 28 104 22" stroke="#E2E8F0" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.7"/>
+</svg>

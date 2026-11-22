@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Background: PML-N Green -->
+  <rect width="120" height="120" rx="28" fill="#00A651"/>
+  <circle cx="60" cy="60" r="54" fill="none" stroke="#00C862" stroke-width="1.5" opacity="0.35"/>
+  <path d="M0 90 C30 84 90 84 120 90 L120 120 L0 120 Z" fill="#007B3E" opacity="0.6"/>
+
+  <!-- Shoulders & Sherwani / Coat -->
+  <path d="M12 120 C14 93 33 84 60 84 C87 84 106 93 108 120 Z" fill="#1E293B"/>
+  <!-- White Inner Collar -->
+  <polygon points="53,84 60,95 67,84" fill="#FFFFFF"/>
+  <!-- Dark Sherwani Collar -->
+  <path d="M46 82 C55 86 65 86 74 82 L72 88 C65 91 55 91 48 88 Z" fill="#334155"/>
+  <!-- PML-N Lapel Badge -->
+  <circle cx="78" cy="100" r="3" fill="#00C862"/>
+  <circle cx="78" cy="100" r="1.5" fill="#FFFFFF"/>
+
+  <!-- Thick Neck with Jowl Shadow -->
+  <rect x="48" y="67" width="24" height="21" rx="5" fill="#E8B58D"/>
+  <path d="M47 75 C53 81 67 81 73 75" fill="none" stroke="#D4996E" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Ears -->
+  <ellipse cx="36" cy="54" rx="5" ry="7.5" fill="#F5C7A1"/>
+  <ellipse cx="84" cy="54" rx="5" ry="7.5" fill="#F5C7A1"/>
+  <ellipse cx="36" cy="54" rx="2.5" ry="4.5" fill="#E8B58D"/>
+  <ellipse cx="84" cy="54" rx="2.5" ry="4.5" fill="#E8B58D"/>
+
+  <!-- Head - Heavy-set, rounded jowls -->
+  <path d="M37 48 C37 34 47 27 60 27 C73 27 83 34 83 48 C83 61 80 73 71 77 C65 80 55 80 49 77 C40 73 37 61 37 48 Z" fill="#F8CEAA"/>
+
+  <!-- Receding Grey Hair at Sides and Temples -->
+  <path d="M37 38 C34 41 33 50 35 58 C37 54 38 48 38 42 Z" fill="#CBD5E1"/>
+  <path d="M83 38 C86 41 87 50 85 58 C83 54 82 48 82 42 Z" fill="#CBD5E1"/>
+  <!-- Grey Hair Tufts at Temples -->
+  <path d="M37 42 C34 35 41 30 46 29 C43 33 40 38 38 43 Z" fill="#94A3B8"/>
+  <path d="M83 42 C86 35 79 30 74 29 C77 33 80 38 82 43 Z" fill="#94A3B8"/>
+  <path d="M35 48 C32 52 33 60 36 63 C35 58 35 52 36 48 Z" fill="#64748B"/>
+  <path d="M85 48 C88 52 87 60 84 63 C85 58 85 52 84 48 Z" fill="#64748B"/>
+
+  <!-- Eyebrows -->
+  <path d="M44 45 C47 43 53 44 56 46" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M76 45 C73 43 67 44 64 46" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Eyes - Slightly hooded -->
+  <circle cx="50" cy="51.5" r="2.8" fill="#1E293B"/>
+  <circle cx="70" cy="51.5" r="2.8" fill="#1E293B"/>
+  <circle cx="49" cy="50.7" r="0.8" fill="#FFFFFF"/>
+  <circle cx="69" cy="50.7" r="0.8" fill="#FFFFFF"/>
+
+  <!-- Eye Bags / Age Lines -->
+  <path d="M46 55.5 C49 57.5 52 57.5 55 55.5" fill="none" stroke="#DB9F75" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M65 55.5 C68 57.5 71 57.5 74 55.5" fill="none" stroke="#DB9F75" stroke-width="1.3" stroke-linecap="round"/>
+
+  <!-- Broad Nose -->
+  <path d="M60 46 L60 58 C57 58 56 60.5 58 62 C60 63 62 63 63.5 61 C64.5 59.5 63 58 60 58" fill="none" stroke="#C98B60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Double Chin Line & Jowls -->
+  <path d="M44 67 C50 73 70 73 76 67" fill="none" stroke="#E2A67C" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Clean-Shaven Mouth (Slight Tight Smile) -->
+  <path d="M52 68 C56 70 64 70 68 68" fill="none" stroke="#9A4A4A" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Lower Lip Shadow -->
+  <path d="M56 72 C58 73 62 73 64 72" fill="none" stroke="#C98B60" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

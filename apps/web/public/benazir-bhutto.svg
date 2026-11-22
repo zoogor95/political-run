@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Background: PPP Black with Tricolor Accents -->
+  <rect width="120" height="120" rx="28" fill="#18181B"/>
+  <circle cx="60" cy="60" r="54" fill="none" stroke="#27272A" stroke-width="2"/>
+  <path d="M0 94 C30 87 90 87 120 94 L120 106 C90 99 30 99 0 106 Z" fill="#DC2626" opacity="0.8"/>
+  <path d="M0 106 C30 99 90 99 120 106 L120 120 C90 113 30 113 0 120 Z" fill="#16A34A" opacity="0.8"/>
+
+  <!-- Iconic White Dupatta draped over shoulders -->
+  <path d="M14 120 C16 93 34 85 60 85 C86 85 104 93 106 120 Z" fill="#F8FAFC"/>
+  <!-- Signature Emerald Green Kameez Center -->
+  <polygon points="50,86 60,102 70,86" fill="#047857"/>
+  <polygon points="55,102 60,120 65,102" fill="#065F46"/>
+  <!-- Scarf Folds & Drapes -->
+  <path d="M28 120 C32 100 44 90 52 87" fill="none" stroke="#E2E8F0" stroke-width="2"/>
+  <path d="M92 120 C88 100 76 90 68 87" fill="none" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- Elegant Graceful Neck -->
+  <rect x="53" y="69" width="14" height="20" rx="3" fill="#D8996C"/>
+  <path d="M53 76 C56 79 64 79 67 76" fill="none" stroke="#C48356" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- ICONIC WHITE DUPATTA (HOOD / HEADSCARF) BEHIND HEAD -->
+  <ellipse cx="60" cy="49" rx="29" ry="32" fill="#F1F5F9"/>
+  <path d="M31 52 C31 29 43 18 60 18 C77 18 89 29 89 52 C89 74 82 87 60 87 C38 87 31 74 31 52 Z" fill="#FFFFFF"/>
+  <path d="M35 52 C35 32 45 22 60 22 C75 22 85 32 85 52 C85 68 80 80 60 80 C40 80 35 68 35 52 Z" fill="none" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- Face: Regal, Sculpted Feminine Oval -->
+  <path d="M40 52 C40 40 48 34 60 34 C72 34 80 40 80 52 C80 65 73 74 60 74 C47 74 40 65 40 52 Z" fill="#EDB893"/>
+
+  <!-- BENAZIR'S ICONIC PUFFED BLACK HAIR (Signature Pompadour / Front Fringe) -->
+  <path d="M42 42 C41 29 50 25 60 25 C70 25 79 29 78 42 C75 35 69 32 60 32 C51 32 45 35 42 42 Z" fill="#1C1917"/>
+  <path d="M44 38 C49 32 55 30 60 30 C65 30 71 32 76 38" fill="none" stroke="#292524" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Side strands peeking out -->
+  <path d="M40 46 C38 50 38 54 40 57" fill="none" stroke="#1C1917" stroke-width="2"/>
+  <path d="M80 46 C82 50 82 54 80 57" fill="none" stroke="#1C1917" stroke-width="2"/>
+
+  <!-- Pearl Earrings visible at scarf edge -->
+  <circle cx="39" cy="57" r="2.2" fill="#FFFFFF"/>
+  <circle cx="39" cy="57" r="1" fill="#E2E8F0"/>
+  <circle cx="81" cy="57" r="2.2" fill="#FFFFFF"/>
+  <circle cx="81" cy="57" r="1" fill="#E2E8F0"/>
+
+  <!-- Finely Arched Iconic Eyebrows -->
+  <path d="M45.5 45.5 C49 42.5 54 43.5 57 46" fill="none" stroke="#261A15" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M74.5 45.5 C71 42.5 66 43.5 63 46" fill="none" stroke="#261A15" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Almond Eyes with Classic Eyeliner / Kajal -->
+  <path d="M45.5 51.5 C48 49 53.5 49.5 55.5 52" fill="none" stroke="#0F172A" stroke-width="1.6"/>
+  <circle cx="50.5" cy="51.5" r="2.6" fill="#1C1917"/>
+  <circle cx="49.8" cy="50.7" r="0.8" fill="#FFFFFF"/>
+
+  <path d="M74.5 51.5 C72 49 66.5 49.5 64.5 52" fill="none" stroke="#0F172A" stroke-width="1.6"/>
+  <circle cx="69.5" cy="51.5" r="2.6" fill="#1C1917"/>
+  <circle cx="68.8" cy="50.7" r="0.8" fill="#FFFFFF"/>
+
+  <!-- Sculpted Nose -->
+  <path d="M60 46.5 L60 58.5 L63 58.5" fill="none" stroke="#C48356" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Elegant Iconic Red Lips -->
+  <path d="M53 66.5 C56 65 60 66 60 66 C60 66 64 65 67 66.5 C65 69.5 62 70.2 60 70.2 C58 70.2 55 69.5 53 66.5 Z" fill="#B91C1C"/>
+  <path d="M53 66.5 C57 67.5 63 67.5 67 66.5" fill="none" stroke="#991B1B" stroke-width="1"/>
+
+  <!-- Chin Definition -->
+  <path d="M56 73 C58 74 62 74 64 73" fill="none" stroke="#C48356" stroke-width="1.4" stroke-linecap="round"/>
+</svg>

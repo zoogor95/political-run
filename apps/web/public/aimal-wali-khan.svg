@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Background: ANP Red -->
+  <rect width="120" height="120" rx="28" fill="#FF0000"/>
+  <circle cx="60" cy="60" r="54" fill="none" stroke="#FFFFFF" stroke-width="1.8" opacity="0.35"/>
+  <path d="M0 90 C30 84 90 84 120 90 L120 120 L0 120 Z" fill="#B91C1C" opacity="0.7"/>
+
+  <!-- Shoulders: Light Kurta with Signature Dark Red / Charcoal Waistcoat -->
+  <path d="M16 120 C18 95 36 86 60 86 C84 86 102 95 104 120 Z" fill="#1C1917"/>
+  <!-- Crisp Light Grey Kurta Center -->
+  <polygon points="53,86 60,98 67,86" fill="#F1F5F9"/>
+  <polygon points="56,98 60,120 64,98" fill="#E2E8F0"/>
+  <!-- ANP Red Collar Accent & Pocket Square -->
+  <path d="M47 84 C55 88 65 88 73 84 L72 89 C65 92 55 92 48 89 Z" fill="#991B1B"/>
+  <rect x="76" y="98" width="10" height="4" rx="1" fill="#DC2626"/>
+
+  <!-- Neck -->
+  <rect x="52" y="69" width="16" height="20" rx="3" fill="#E8B896"/>
+  <path d="M52 77 C56 81 64 81 68 77" fill="none" stroke="#D39E77" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Ears -->
+  <ellipse cx="37" cy="54" rx="4.5" ry="7" fill="#F3C8A8"/>
+  <ellipse cx="83" cy="54" rx="4.5" ry="7" fill="#F3C8A8"/>
+  <ellipse cx="37" cy="54" rx="2" ry="4" fill="#E8B896"/>
+  <ellipse cx="83" cy="54" rx="2" ry="4" fill="#E8B896"/>
+
+  <!-- Head: Fair Pashtun Skin Tone, Defined Strong Jawline -->
+  <path d="M38 48 C38 34 47 27 60 27 C73 27 82 34 82 48 C82 62 76 74 68 76.5 C63 78 57 78 52 76.5 C44 74 38 62 38 48 Z" fill="#FADAC1"/>
+
+  <!-- Brown/Grey Hair, Neatly Styled with Side Part -->
+  <path d="M37 42 C36 29 46 22 60 22 C74 22 83 29 83 42 C82 31 73 25 60 25 C47 25 38 31 37 42 Z" fill="#33241C"/>
+  <path d="M37 38 C35 43 35 50 37 56 C39 52 39 45 40 40 Z" fill="#4A3B32"/>
+  <path d="M83 38 C85 43 85 50 83 56 C81 52 81 45 80 40 Z" fill="#4A3B32"/>
+  <!-- Silver/Grey Highlights -->
+  <path d="M42 32 C46 26 56 25 65 26 C73 27 79 31 82 37" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+  <path d="M45 36 C50 31 60 30 68 31 C74 33 78 37 80 41" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Resolute, Serious Eyebrows -->
+  <path d="M45 44 C48 42 53 42.5 56 44.5" fill="none" stroke="#261A15" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M75 44 C72 42 67 42.5 64 44.5" fill="none" stroke="#261A15" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Serious, Intense Eyes -->
+  <circle cx="50" cy="50.8" r="2.7" fill="#1C1917"/>
+  <circle cx="70" cy="50.8" r="2.7" fill="#1C1917"/>
+  <circle cx="49.2" cy="50" r="0.8" fill="#FFFFFF"/>
+  <circle cx="69.2" cy="50" r="0.8" fill="#FFFFFF"/>
+
+  <!-- High Pashtun Cheekbones -->
+  <path d="M41 55 C44 58 47 60 50 61" fill="none" stroke="#ECC0A0" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M79 55 C76 58 73 60 70 61" fill="none" stroke="#ECC0A0" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Straight Prominent Nose -->
+  <path d="M60 46 L60 58 L63 58" fill="none" stroke="#D39E77" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Distinctive Dark Mustache -->
+  <path d="M48 63.5 C52 61 56 61.5 60 63 C64 61.5 68 61 72 63.5 C73 66.5 69 67.5 60 66.5 C51 67.5 47 66.5 48 63.5 Z" fill="#261A15"/>
+  <path d="M50 63.5 C54 62.5 58 62.8 60 63.8 C62 62.8 66 62.5 70 63.5" fill="none" stroke="#4A3B32" stroke-width="1"/>
+
+  <!-- Serious, Resolute Mouth Expression -->
+  <path d="M53 69.5 C56 70.5 64 70.5 67 69.5" fill="none" stroke="#9E4444" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Firm Chin -->
+  <path d="M55 74.5 C58 76 62 76 65 74.5" fill="none" stroke="#D39E77" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

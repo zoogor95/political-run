@@ -1,0 +1,57 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <circle cx="60" cy="60" r="56" fill="#0015BC"/>
+  <circle cx="60" cy="60" r="53" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Slim-Cut 1960s Suit & Shoulders -->
+  <path d="M 22 110 C 25 94 38 88 50 86 L 70 86 C 82 88 95 94 98 110 C 88 116 74 118 60 118 C 46 118 32 116 22 110 Z" fill="#1C273C"/>
+  
+  <!-- Narrow 60s Collar & Tie -->
+  <polygon points="49,86 60,100 71,86 65,86 60,94 55,86" fill="#FFFFFF"/>
+  <polygon points="58,91 62,91 61,96 59,96" fill="#1E3A8A"/>
+  <polygon points="58,96 62,96 64,118 60,120 56,118" fill="#2563EB"/>
+
+  <!-- Neck -->
+  <rect x="52" y="74" width="16" height="15" fill="#E2A67B"/>
+  <ellipse cx="60" cy="76" rx="7" ry="2" fill="#D18F62"/>
+
+  <!-- Ears -->
+  <ellipse cx="37" cy="62" rx="4" ry="7" fill="#EDB790"/>
+  <ellipse cx="83" cy="62" rx="4" ry="7" fill="#EDB790"/>
+
+  <!-- Head Base with Athletic Jaw -->
+  <path d="M 39 48 C 39 36 81 36 81 48 L 79 66 L 73 78 L 47 78 L 41 66 Z" fill="#EDB790"/>
+  <ellipse cx="60" cy="76" rx="2" ry="1" fill="#D18F62"/>
+  <ellipse cx="48" cy="65" rx="5" ry="3" fill="#DF976B" opacity="0.4"/>
+  <ellipse cx="72" cy="65" rx="5" ry="3" fill="#DF976B" opacity="0.4"/>
+
+  <!-- Thick Windswept 1960s Brown Hair -->
+  <path d="M 35 46 C 34 26 44 17 60 17 C 76 17 86 26 85 46 C 83 38 78 30 68 30 C 52 28 42 36 35 46 Z" fill="#4E2B12"/>
+  <path d="M 36 43 C 40 25 56 20 74 24 C 84 27 87 36 85 46 C 81 36 74 30 60 30 C 48 30 42 36 36 43 Z" fill="#683A19"/>
+  <path d="M 40 36 C 48 24 64 22 78 28 C 82 32 84 40 82 46 C 79 38 72 32 60 32 C 48 32 44 35 40 36 Z" fill="#824E26"/>
+  <path d="M 46 25 Q 62 23 74 27" stroke="#A06436" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <rect x="38" y="44" width="3" height="13" fill="#4E2B12"/>
+  <rect x="79" y="44" width="3" height="13" fill="#4E2B12"/>
+
+  <!-- Eyebrows -->
+  <path d="M 44 49 Q 50 46 56 48" stroke="#4E2B12" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  <path d="M 64 48 Q 70 46 76 49" stroke="#4E2B12" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+
+  <!-- Handsome Confident Eyes -->
+  <ellipse cx="50" cy="56" rx="2.8" ry="2" fill="#FFFFFF"/>
+  <circle cx="50" cy="56" r="1.8" fill="#3B2616"/>
+  <circle cx="50.6" cy="55.3" r="0.6" fill="#FFFFFF"/>
+  <path d="M 46 55 Q 50 53.5 54 55" stroke="#26170B" stroke-width="1.2" fill="none"/>
+
+  <ellipse cx="70" cy="56" rx="2.8" ry="2" fill="#FFFFFF"/>
+  <circle cx="70" cy="56" r="1.8" fill="#3B2616"/>
+  <circle cx="70.6" cy="55.3" r="0.6" fill="#FFFFFF"/>
+  <path d="M 66 55 Q 70 53.5 74 55" stroke="#26170B" stroke-width="1.2" fill="none"/>
+
+  <!-- Nose -->
+  <path d="M 60 52 L 58 63 L 62 63" stroke="#D18F62" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Charismatic Smile -->
+  <path d="M 52 70 Q 60 77 68 70 Z" fill="#FFFFFF" stroke="#A84C4C" stroke-width="1.5"/>
+  <path d="M 54 71 Q 60 72.5 66 71" stroke="#A84C4C" stroke-width="1" fill="none"/>
+</svg>

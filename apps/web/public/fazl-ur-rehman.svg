@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Background: JUI-F Dark Green with Black & White Stripe Motif -->
+  <rect width="120" height="120" rx="28" fill="#006600"/>
+  <circle cx="60" cy="60" r="54" fill="none" stroke="#22C55E" stroke-width="1.5" opacity="0.3"/>
+  <!-- JUI-F Iconic Flag Stripes (Black & White) at Bottom Accent -->
+  <path d="M0 90 L120 90 L120 97 L0 97 Z" fill="#000000" opacity="0.8"/>
+  <path d="M0 97 L120 97 L120 104 L0 104 Z" fill="#FFFFFF" opacity="0.85"/>
+  <path d="M0 104 L120 104 L120 111 L0 111 Z" fill="#000000" opacity="0.8"/>
+  <path d="M0 111 L120 111 L120 120 L0 120 Z" fill="#FFFFFF" opacity="0.85"/>
+
+  <!-- Shoulders: Broad Traditional Vestment / Robe -->
+  <path d="M12 120 C14 93 33 84 60 84 C87 84 106 93 108 120 Z" fill="#1C1917"/>
+  <!-- Light Inner Robe / Kurta -->
+  <polygon points="50,84 60,98 70,84" fill="#F8FAFC"/>
+  <!-- Robe Lapel Fold -->
+  <path d="M38 104 C46 88 54 85 60 85 C66 85 74 88 82 104 L74 120 C68 106 64 102 60 102 C56 102 52 106 46 120 Z" fill="#292524"/>
+
+  <!-- Ears -->
+  <ellipse cx="36" cy="54" rx="4" ry="7" fill="#ECC09A"/>
+  <ellipse cx="84" cy="54" rx="4" ry="7" fill="#ECC09A"/>
+
+  <!-- Head: Round Heavy-Set Face -->
+  <path d="M36 48 C36 34 46 28 60 28 C74 28 84 34 84 48 C84 62 80 74 70 77 C65 79.5 55 79.5 50 77 C40 74 36 62 36 48 Z" fill="#F7CCA7"/>
+
+  <!-- MAULANA'S LARGE ICONIC WHITE TURBAN (Dastar / Pagri) -->
+  <!-- Base dome & wraps -->
+  <ellipse cx="60" cy="27" rx="31" ry="17" fill="#F8FAFC"/>
+  <!-- Turban Wrap Folds -->
+  <path d="M29 32 C34 20 48 13 60 13 C72 13 86 20 91 32 C85 24 74 20 60 20 C46 20 35 24 29 32 Z" fill="#E2E8F0"/>
+  <path d="M32 29 C40 22 50 20 60 20 C70 20 80 22 88 29 C82 32 72 34 60 34 C48 34 38 32 32 29 Z" fill="#FFFFFF"/>
+  <!-- Front Cross Wrap -->
+  <path d="M34 33 C42 27 54 27 64 34 C74 28 82 29 86 34 C80 38 68 40 60 40 C52 40 40 38 34 33 Z" fill="#F1F5F9"/>
+  <!-- Central Shamla / Top Crown Knot -->
+  <path d="M52 16 C55 10 65 10 68 16 C63 14 57 14 52 16 Z" fill="#CBD5E1"/>
+  <!-- Turban Fold Lines -->
+  <path d="M35 30 C45 25 55 26 65 31" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M55 31 C65 26 75 26 85 31" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Eyebrows Behind Glasses -->
+  <path d="M45 44 C48 42 53 43 56 45" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M75 44 C72 42 67 43 64 45" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Round Eyes -->
+  <circle cx="50" cy="50.5" r="2.5" fill="#1E293B"/>
+  <circle cx="70" cy="50.5" r="2.5" fill="#1E293B"/>
+  <circle cx="49.3" cy="49.8" r="0.8" fill="#FFFFFF"/>
+  <circle cx="69.3" cy="49.8" r="0.8" fill="#FFFFFF"/>
+
+  <!-- Round Spectacles -->
+  <circle cx="50" cy="50.5" r="7.5" fill="none" stroke="#475569" stroke-width="1.6"/>
+  <circle cx="70" cy="50.5" r="7.5" fill="none" stroke="#475569" stroke-width="1.6"/>
+  <line x1="57.5" y1="50.5" x2="62.5" y2="50.5" stroke="#475569" stroke-width="1.6"/>
+  <line x1="42.5" y1="50.5" x2="37" y2="52" stroke="#475569" stroke-width="1.4"/>
+  <line x1="77.5" y1="50.5" x2="83" y2="52" stroke="#475569" stroke-width="1.4"/>
+
+  <!-- Round Nose -->
+  <path d="M60 47 L60 57 C57 57 56 59 58 60.5 C60 61.5 62 61.5 63.5 60 C64.5 58.5 63 57 60 57" fill="none" stroke="#C9895B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- FULL ICONIC BUSHY WHITE BEARD & MUSTACHE -->
+  <!-- Wide White Beard covering jaw, chin and cheeks -->
+  <path d="M37 54 C35 68 40 85 60 85 C80 85 85 68 83 54 C81 60 76 65 72 65 C68 62 64 61.5 60 62 C56 61.5 52 62 48 65 C44 65 39 60 37 54 Z" fill="#F8FAFC"/>
+  <!-- Beard Volume & Texture Shading -->
+  <path d="M38 58 C37 70 42 84 60 84 C78 84 83 70 82 58 C80 66 74 72 60 72 C46 72 40 66 38 58 Z" fill="#E2E8F0"/>
+  <path d="M44 72 C48 81 54 84 60 84 C66 84 72 81 76 72 C71 78 65 80 60 80 C55 80 49 78 44 72 Z" fill="#CBD5E1"/>
+
+  <!-- White Mustache -->
+  <path d="M48 62 C52 59.5 56 60 60 61.5 C64 60 68 59.5 72 62 C73 65 68 66 60 65 C52 66 47 65 48 62 Z" fill="#F1F5F9"/>
+
+  <!-- Mouth line visible in beard -->
+  <path d="M54 67 C57 68 63 68 66 67" fill="none" stroke="#9A4848" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <circle cx="60" cy="60" r="56" fill="#ED1C24"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.3"/>
+  
+  <!-- Shoulders & Modern Sharp Navy Suit -->
+  <path d="M 18 96 C 26 82, 42 78, 60 78 C 78 78, 94 82, 102 96 C 93 109, 78 116, 60 116 C 42 116, 27 109, 18 96 Z" fill="#0F172A"/>
+  
+  <!-- Shirt & Slim Red Tie -->
+  <polygon points="60,95 48,78 72,78" fill="#FFFFFF"/>
+  <polygon points="58.5,84 61.5,84 63,112 60,116 57,112" fill="#DC2626"/>
+  <polygon points="46,80 54,98 46,98 34,84" fill="#1E293B"/>
+  <polygon points="74,80 66,98 74,98 86,84" fill="#1E293B"/>
+  
+  <!-- Neck -->
+  <rect x="53" y="66" width="14" height="15" rx="2" fill="#93542B"/>
+  
+  <!-- Ears -->
+  <ellipse cx="37" cy="51" rx="3.5" ry="6" fill="#B27244"/>
+  <ellipse cx="83" cy="51" rx="3.5" ry="6" fill="#B27244"/>
+  
+  <!-- Head & Chiselled Masculine Jaw -->
+  <ellipse cx="60" cy="51" rx="19" ry="21" fill="#B27244"/>
+  <path d="M 42 47 C 42 66, 49 73, 60 73 C 71 73, 78 66, 78 47 Z" fill="#B27244"/>
+  
+  <!-- Hair (Stylish Textured Swept-Back Pompadour / Modern Fade) -->
+  <path d="M 37 45 C 34 27, 44 16, 59 16 C 73 16, 83 23, 83 41 C 80 34, 75 24, 60 24 C 45 24, 39 34, 37 45 Z" fill="#0F172A"/>
+  <path d="M 38 36 C 39 20, 50 14, 62 14 C 74 14, 83 21, 84 37 C 79 27, 70 21, 59 21 C 48 21, 41 27, 38 36 Z" fill="#1E293B"/>
+  <path d="M 42 26 C 48 18, 59 17, 70 19 C 78 22, 81 29, 80 34 C 76 26, 67 23, 57 23 C 48 23, 43 25, 42 26 Z" fill="#475569"/>
+
+  <!-- Eyebrows (Strong, masculine, arched) -->
+  <path d="M 44 42 Q 51 39 56 42" stroke="#0F172A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <path d="M 76 42 Q 69 39 64 42" stroke="#0F172A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+
+  <!-- Magnetic Sharp Eyes -->
+  <circle cx="50.5" cy="48" r="2.2" fill="#0F172A"/>
+  <circle cx="51.5" cy="47.3" r="0.7" fill="#FFFFFF"/>
+  <circle cx="69.5" cy="48" r="2.2" fill="#0F172A"/>
+  <circle cx="70.5" cy="47.3" r="0.7" fill="#FFFFFF"/>
+
+  <!-- Straight Prominent Nose -->
+  <path d="M 59 46 L 61 55 L 57 56" stroke="#93542B" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Charismatic Smirk -->
+  <path d="M 53 63 Q 60 67 68 62" stroke="#78350F" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- Chin Dimple / Cleft -->
+  <line x1="60" y1="68" x2="60" y2="71" stroke="#93542B" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

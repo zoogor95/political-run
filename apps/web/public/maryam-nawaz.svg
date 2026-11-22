@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Background: PML-N Green -->
+  <rect width="120" height="120" rx="28" fill="#00A651"/>
+  <circle cx="60" cy="60" r="54" fill="none" stroke="#00C862" stroke-width="1.5" opacity="0.35"/>
+  <path d="M0 90 C30 84 90 84 120 90 L120 120 L0 120 Z" fill="#007B3E" opacity="0.6"/>
+
+  <!-- Outer Dupatta Draped over Shoulders -->
+  <path d="M16 120 C18 94 36 86 60 86 C84 86 102 94 104 120 Z" fill="#00582B"/>
+  <!-- Gold Border Accent on Shawl -->
+  <path d="M30 120 C36 100 48 91 60 91 C72 91 84 100 90 120" fill="none" stroke="#D4AF37" stroke-width="2.5"/>
+
+  <!-- Kameez Inner Neckline -->
+  <polygon points="53,87 60,99 67,87" fill="#E6FAF0"/>
+  <polygon points="56,87 60,94 64,87" fill="#008542"/>
+
+  <!-- Graceful Neck -->
+  <rect x="53" y="69" width="14" height="20" rx="3" fill="#ECC09E"/>
+  <path d="M53 76 C56 79 64 79 67 76" fill="none" stroke="#DDA880" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Headscarf/Dupatta Hood Behind Head -->
+  <ellipse cx="60" cy="50" rx="28" ry="31" fill="#006834"/>
+  <path d="M32 52 C32 30 44 20 60 20 C76 20 88 30 88 52 C88 74 81 87 60 87 C39 87 32 74 32 52 Z" fill="#00743A"/>
+  <!-- Dupatta Gold Trim along Face Edge -->
+  <path d="M36 50 C36 32 46 24 60 24 C74 24 84 32 84 50 C84 66 79 78 60 78 C41 78 36 66 36 50 Z" fill="none" stroke="#E5C158" stroke-width="1.8"/>
+
+  <!-- Face: Feminine Oval, Determined & Elegant -->
+  <path d="M41 52 C41 40 49 34 60 34 C71 34 79 40 79 52 C79 65 72 74 60 74 C48 74 41 65 41 52 Z" fill="#FCE0C8"/>
+
+  <!-- Dark Hair Peeking Gracefully from Forehead -->
+  <path d="M43 45 C47 38 53 36 60 38 C67 36 73 38 77 45 C73 40 67 38 60 40 C53 38 47 40 43 45 Z" fill="#261A15"/>
+
+  <!-- Delicate Ears Peeking with Pearl/Gold Studs -->
+  <ellipse cx="39" cy="55" rx="2.5" ry="4.5" fill="#F5CCA9"/>
+  <ellipse cx="81" cy="55" rx="2.5" ry="4.5" fill="#F5CCA9"/>
+  <circle cx="39" cy="58" r="1.8" fill="#FDE68A"/>
+  <circle cx="81" cy="58" r="1.8" fill="#FDE68A"/>
+
+  <!-- Distinctive Arched Eyebrows -->
+  <path d="M46 46 C49 43 54 44 57 46.5" fill="none" stroke="#2D1D16" stroke-width="2" stroke-linecap="round"/>
+  <path d="M74 46 C71 43 66 44 63 46.5" fill="none" stroke="#2D1D16" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Almond Eyes with Eyeliner -->
+  <path d="M46.5 52 C49 49.5 54 50 55.5 52.5" fill="none" stroke="#1F2937" stroke-width="1.4"/>
+  <circle cx="51" cy="52" r="2.5" fill="#1C1917"/>
+  <circle cx="50.2" cy="51.2" r="0.8" fill="#FFFFFF"/>
+
+  <path d="M73.5 52 C71 49.5 66 50 64.5 52.5" fill="none" stroke="#1F2937" stroke-width="1.4"/>
+  <circle cx="69" cy="52" r="2.5" fill="#1C1917"/>
+  <circle cx="68.2" cy="51.2" r="0.8" fill="#FFFFFF"/>
+
+  <!-- Elegant Nose -->
+  <path d="M60 47 L60 59 L62.5 59" fill="none" stroke="#DDA880" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Defined Rose Lips (Determined Expression) -->
+  <path d="M53 67 C56 65.5 60 66.5 60 66.5 C60 66.5 64 65.5 67 67 C65 70 62 70.5 60 70.5 C58 70.5 55 70 53 67 Z" fill="#C54854"/>
+  <path d="M53 67 C57 68 63 68 67 67" fill="none" stroke="#9E2B35" stroke-width="1"/>
+
+  <!-- Soft Chin Definition -->
+  <path d="M56 73 C58 74 62 74 64 73" fill="none" stroke="#DDA880" stroke-width="1.4" stroke-linecap="round"/>
+</svg>

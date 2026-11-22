@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Background: PPP Black with Tricolor Accents (Red & Green) -->
+  <rect width="120" height="120" rx="28" fill="#18181B"/>
+  <circle cx="60" cy="60" r="54" fill="none" stroke="#27272A" stroke-width="2"/>
+  <!-- PPP Tricolor Curves in Background -->
+  <path d="M0 94 C30 87 90 87 120 94 L120 106 C90 99 30 99 0 106 Z" fill="#DC2626" opacity="0.8"/>
+  <path d="M0 106 C30 99 90 99 120 106 L120 120 C90 113 30 113 0 120 Z" fill="#16A34A" opacity="0.8"/>
+
+  <!-- Shoulders: Crisp White Kurta with Black Waistcoat -->
+  <path d="M16 120 C18 95 36 86 60 86 C84 86 102 95 104 120 Z" fill="#09090B"/>
+  <!-- White Kurta Center Panel -->
+  <polygon points="53,86 60,98 67,86" fill="#F8FAFC"/>
+  <polygon points="56,98 60,120 64,98" fill="#F1F5F9"/>
+  <!-- Waistcoat Mandarin Collar -->
+  <path d="M47 84 C55 88 65 88 73 84 L72 89 C65 92 55 92 48 89 Z" fill="#27272A"/>
+  <!-- PPP Tricolor Pocket Square / Badge on Left Chest -->
+  <rect x="76" y="98" width="10" height="4" rx="1" fill="#DC2626"/>
+  <rect x="76" y="102" width="10" height="3" rx="1" fill="#16A34A"/>
+
+  <!-- Youthful Smooth Neck -->
+  <rect x="52" y="69" width="16" height="20" rx="3" fill="#D39263"/>
+  <path d="M52 77 C56 81 64 81 68 77" fill="none" stroke="#BD7B4C" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Ears -->
+  <ellipse cx="37" cy="54" rx="4.5" ry="7" fill="#E4A477"/>
+  <ellipse cx="83" cy="54" rx="4.5" ry="7" fill="#E4A477"/>
+  <ellipse cx="37" cy="54" rx="2" ry="4" fill="#D39263"/>
+  <ellipse cx="83" cy="54" rx="2" ry="4" fill="#D39263"/>
+
+  <!-- Head: Youthful, smooth contoured jaw -->
+  <path d="M38 49 C38 34 47 27 60 27 C73 27 82 34 82 49 C82 63 75 75 67 77 C62 78.5 58 78.5 53 77 C45 75 38 63 38 49 Z" fill="#EAB085"/>
+
+  <!-- Voluminous Jet Black Styled Hair with Side Part -->
+  <!-- Back / Volume -->
+  <path d="M36 43 C34 27 46 20 60 20 C74 20 86 27 84 43 C83 31 73 24 60 24 C47 24 37 31 36 43 Z" fill="#0C0A09"/>
+  <!-- Sideburns -->
+  <path d="M36 38 C34 42 34 49 36 55 C38 51 38 45 39 40 Z" fill="#1C1917"/>
+  <path d="M84 38 C86 42 86 49 84 55 C82 51 82 45 81 40 Z" fill="#1C1917"/>
+  <!-- Styled Pompadour / Swoop to right -->
+  <path d="M36 38 C38 27 48 23 58 22 C68 21 80 25 82 36 C78 28 68 25 58 26 C48 27 40 31 36 38 Z" fill="#292524"/>
+  <path d="M40 33 C45 28 54 26 63 27 C72 28 78 32 80 37" fill="none" stroke="#44403C" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Distinctive Dark Thick Eyebrows -->
+  <path d="M44 44.5 C48 42 53 43 56 45.5" fill="none" stroke="#1C1917" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M76 44.5 C72 42 67 43 64 45.5" fill="none" stroke="#1C1917" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Expressive Dark Eyes -->
+  <circle cx="50" cy="51.5" r="2.8" fill="#09090B"/>
+  <circle cx="70" cy="51.5" r="2.8" fill="#09090B"/>
+  <circle cx="49" cy="50.6" r="0.9" fill="#FFFFFF"/>
+  <circle cx="69" cy="50.6" r="0.9" fill="#FFFFFF"/>
+
+  <!-- Clean Well-Proportioned Nose -->
+  <path d="M60 47 L60 59 L63.5 59" fill="none" stroke="#BD7B4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Clean-Shaven, Charismatic Youthful Smile -->
+  <path d="M52 67.5 C56 70 64 70 68 67.5" fill="none" stroke="#A84848" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Full Lower Lip -->
+  <path d="M55 70 C58 71.5 62 71.5 65 70" fill="none" stroke="#BD7B4C" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Smooth Rounded Chin -->
+  <path d="M56 74 C58 75.5 62 75.5 64 74" fill="none" stroke="#D39263" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

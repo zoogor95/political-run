@@ -1,0 +1,57 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background with Purple Accent Ring -->
+  <circle cx="60" cy="60" r="56" fill="#808080"/>
+  <circle cx="60" cy="60" r="53" fill="none" stroke="#7C3AED" stroke-width="2.5"/>
+
+  <!-- Iconic Oversized Ears (Back/Projecting Out) -->
+  <ellipse cx="32" cy="60" rx="7.5" ry="13" fill="#F6D1B7"/>
+  <ellipse cx="33" cy="60" rx="4.5" ry="9" fill="#E5B292"/>
+  <ellipse cx="88" cy="60" rx="7.5" ry="13" fill="#F6D1B7"/>
+  <ellipse cx="87" cy="60" rx="4.5" ry="9" fill="#E5B292"/>
+
+  <!-- Slight Shoulders & 90s Suit -->
+  <path d="M 25 110 C 27 95 38 89 50 87 L 70 87 C 82 89 93 95 95 110 C 86 116 73 118 60 118 C 47 118 34 116 25 110 Z" fill="#22252A"/>
+  
+  <!-- Collar & Purple Accent Tie -->
+  <polygon points="49,87 60,102 71,87 66,87 60,95 54,87" fill="#FFFFFF"/>
+  <polygon points="57,91 63,91 62,96 58,96" fill="#5B21B6"/>
+  <polygon points="57,96 63,96 65,118 60,120 55,118" fill="#7C3AED"/>
+
+  <!-- Neck -->
+  <rect x="53" y="74" width="14" height="15" fill="#E8BFA3"/>
+  <ellipse cx="60" cy="76" rx="6" ry="2" fill="#D39F80"/>
+
+  <!-- Head Base -->
+  <path d="M 42 48 C 42 36 78 36 78 48 L 76 66 L 71 78 L 49 78 L 44 66 Z" fill="#F6D1B7"/>
+
+  <!-- 1990s Flat-Top Crew Cut Hair -->
+  <path d="M 40 44 L 40 32 L 80 32 L 80 44 C 77 36 72 34 60 34 C 48 34 43 36 40 44 Z" fill="#9CA3AF"/>
+  <rect x="40" y="30" width="40" height="4" fill="#D1D5DB"/>
+  <rect x="40" y="34" width="3" height="12" fill="#9CA3AF"/>
+  <rect x="77" y="34" width="3" height="12" fill="#9CA3AF"/>
+
+  <!-- Arched Energetic Eyebrows -->
+  <path d="M 45 47 Q 50 43 55 46" stroke="#6B7280" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  <path d="M 65 46 Q 70 43 75 47" stroke="#6B7280" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+
+  <!-- Sharp Beady Eyes & Crinkles -->
+  <circle cx="50" cy="54" r="2.2" fill="#1F2937"/>
+  <circle cx="50.6" cy="53.4" r="0.6" fill="#FFFFFF"/>
+  <circle cx="70" cy="54" r="2.2" fill="#1F2937"/>
+  <circle cx="70.6" cy="53.4" r="0.6" fill="#FFFFFF"/>
+  <line x1="44" y1="53" x2="47" y2="54" stroke="#DCA284" stroke-width="1.2"/>
+  <line x1="44" y1="56" x2="47" y2="55" stroke="#DCA284" stroke-width="1.2"/>
+  <line x1="76" y1="53" x2="73" y2="54" stroke="#DCA284" stroke-width="1.2"/>
+  <line x1="76" y1="56" x2="73" y2="55" stroke="#DCA284" stroke-width="1.2"/>
+
+  <!-- Perky Nose -->
+  <path d="M 60 50 L 57 62 L 63 62" stroke="#DCA284" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Energetic Wide Feisty Grin -->
+  <path d="M 50 68 Q 60 78 70 68 Z" fill="#FFFFFF" stroke="#991B1B" stroke-width="1.6"/>
+  <line x1="50" y1="69" x2="70" y2="69" stroke="#991B1B" stroke-width="1"/>
+  <line x1="57" y1="69" x2="57" y2="73" stroke="#DCA284" stroke-width="1"/>
+  <line x1="63" y1="69" x2="63" y2="73" stroke="#DCA284" stroke-width="1"/>
+  <path d="M 46 66 Q 47 70 48 74" stroke="#DCA284" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  <path d="M 74 66 Q 73 70 72 74" stroke="#DCA284" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+</svg>

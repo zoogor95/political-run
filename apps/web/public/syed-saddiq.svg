@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <circle cx="60" cy="60" r="56" fill="#000000"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#FFD700" stroke-width="2.5"/>
+  
+  <!-- Shoulders & MUDA Black Jacket -->
+  <path d="M 18 96 C 26 82, 42 78, 60 78 C 78 78, 94 82, 102 96 C 93 109, 78 116, 60 116 C 42 116, 27 109, 18 96 Z" fill="#18181B"/>
+  
+  <!-- MUDA Yellow Collar & Accent Stripe -->
+  <polygon points="60,95 48,78 53,78 60,89 67,78 72,78" fill="#FFD700"/>
+  <line x1="60" y1="89" x2="60" y2="116" stroke="#FFD700" stroke-width="2"/>
+  <polygon points="46,80 54,98 46,98 34,84" fill="#27272A"/>
+  <polygon points="74,80 66,98 74,98 86,84" fill="#27272A"/>
+  
+  <!-- Neck -->
+  <rect x="53" y="66" width="14" height="15" rx="2" fill="#B3764B"/>
+  
+  <!-- Ears -->
+  <ellipse cx="38" cy="51" rx="3.5" ry="6" fill="#CE9369"/>
+  <ellipse cx="82" cy="51" rx="3.5" ry="6" fill="#CE9369"/>
+  
+  <!-- Head & Sharp Youthful Jaw -->
+  <ellipse cx="60" cy="51" rx="18.5" ry="21" fill="#CE9369"/>
+  <path d="M 43 47 C 43 64, 51 72, 60 72 C 69 72, 77 64, 77 47 Z" fill="#CE9369"/>
+  
+  <!-- Hair (Modern Voluminous Jet-Black Pompadour / Quiff) -->
+  <path d="M 37 44 C 34 26, 44 14, 58 14 C 70 14, 83 20, 83 40 C 81 33, 76 24, 60 24 C 44 24, 39 34, 37 44 Z" fill="#09090B"/>
+  <path d="M 38 34 C 39 16, 52 11, 65 13 C 78 15, 84 26, 84 38 C 79 26, 70 20, 58 20 C 46 20, 40 26, 38 34 Z" fill="#18181B"/>
+  <path d="M 42 24 C 48 15, 60 14, 72 17 C 80 20, 82 28, 80 34 C 76 24, 66 21, 56 21 C 47 21, 43 23, 42 24 Z" fill="#27272A"/>
+
+  <!-- Eyebrows (Bold, sharp, dark) -->
+  <path d="M 45 42 Q 51 39 56 42" stroke="#09090B" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <path d="M 75 42 Q 69 39 64 42" stroke="#09090B" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+
+  <!-- Bright, Alert Youthful Eyes -->
+  <circle cx="51" cy="48" r="2.2" fill="#09090B"/>
+  <circle cx="51.8" cy="47.3" r="0.8" fill="#FFFFFF"/>
+  <circle cx="69" cy="48" r="2.2" fill="#09090B"/>
+  <circle cx="69.8" cy="47.3" r="0.8" fill="#FFFFFF"/>
+
+  <!-- Straight Defined Nose -->
+  <path d="M 59 46 L 61 55 L 57 56" stroke="#B3764B" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Confident Youthful Smile -->
+  <path d="M 53 63 Q 60 68 67 63" stroke="#9A3412" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- Sharp Chin Accent -->
+  <path d="M 57 69 Q 60 70 63 69" stroke="#B3764B" stroke-width="1.2" fill="none"/>
+</svg>

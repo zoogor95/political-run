@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <circle cx="60" cy="60" r="56" fill="#87CEEB"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity="0.4"/>
+  
+  <!-- Shoulders & Dark Charcoal Suit -->
+  <path d="M 18 96 C 26 82, 42 78, 60 78 C 78 78, 94 82, 102 96 C 93 109, 78 116, 60 116 C 42 116, 27 109, 18 96 Z" fill="#1E293B"/>
+  
+  <!-- Shirt & Warisan Sky Blue Tie -->
+  <polygon points="60,95 48,78 72,78" fill="#FFFFFF"/>
+  <polygon points="58,84 62,84 64,112 60,116 56,112" fill="#0284C7"/>
+  <polygon points="46,80 54,98 46,98 34,84" fill="#0F172A"/>
+  <polygon points="74,80 66,98 74,98 86,84" fill="#0F172A"/>
+  
+  <!-- Neck -->
+  <rect x="53" y="66" width="14" height="15" rx="2" fill="#965C32"/>
+  
+  <!-- Ears -->
+  <ellipse cx="37" cy="51" rx="3.5" ry="6" fill="#B9784B"/>
+  <ellipse cx="83" cy="51" rx="3.5" ry="6" fill="#B9784B"/>
+  
+  <!-- Head & Strong Sabahan Facial Structure -->
+  <ellipse cx="60" cy="51" rx="19" ry="21" fill="#B9784B"/>
+  <path d="M 42 47 C 42 65, 48 72, 60 72 C 72 72, 78 65, 78 47 Z" fill="#B9784B"/>
+  
+  <!-- Hair (Thick Wavy Silver/Grey Swept Back) -->
+  <path d="M 36 50 C 33 30, 44 19, 60 19 C 76 19, 87 30, 84 50 C 81 38, 74 24, 60 24 C 46 24, 39 38, 36 50 Z" fill="#64748B"/>
+  <path d="M 37 42 C 36 24, 47 18, 60 18 C 73 18, 84 24, 83 42 C 78 29, 71 25, 60 25 C 49 25, 42 29, 37 42 Z" fill="#94A3B8"/>
+  <path d="M 40 33 C 45 23, 56 22, 67 23 C 76 25, 80 31, 80 37 C 75 28, 68 26, 59 26 C 50 26, 44 29, 40 33 Z" fill="#CBD5E1"/>
+
+  <!-- Eyebrows (Strong, defined) -->
+  <path d="M 44 42 Q 51 39 56 42" stroke="#334155" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 76 42 Q 69 39 64 42" stroke="#334155" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- Eyes (Determined, charismatic) -->
+  <circle cx="50.5" cy="48" r="2.1" fill="#1E293B"/>
+  <circle cx="69.5" cy="48" r="2.1" fill="#1E293B"/>
+  <path d="M 45 49 Q 46 51 45 53" stroke="#965C32" stroke-width="1" fill="none"/>
+  <path d="M 75 49 Q 74 51 75 53" stroke="#965C32" stroke-width="1" fill="none"/>
+
+  <!-- Strong Defined Nose -->
+  <path d="M 59 46 L 61 55 L 56 56" stroke="#965C32" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Trimmed Mustache -->
+  <path d="M 50 59 Q 60 56 70 59 Q 65 63 60 62 Q 55 63 50 59 Z" fill="#475569"/>
+
+  <!-- Confident, Resolute Smile -->
+  <path d="M 53 64 Q 60 68 67 64" stroke="#78350F" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <!-- Chin cleft / jaw accent -->
+  <path d="M 55 69 Q 60 70 65 69" stroke="#965C32" stroke-width="1.2" fill="none"/>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%">
+  <!-- Outer Dark Accent Circle -->
+  <circle cx="60" cy="60" r="58" fill="#141C2E"/>
+  <!-- SNP Yellow Inner Background -->
+  <circle cx="60" cy="60" r="55" fill="#FFF95D"/>
+
+  <!-- Neck -->
+  <rect x="54" y="68" width="12" height="15" fill="#FCE4D6"/>
+  <polygon points="54,78 66,78 60,82" fill="#E8BEAA"/>
+
+  <!-- Suit / Body (Dark Scottish Navy) -->
+  <path d="M 22 101 C 26 86 42 80 60 80 C 78 80 94 86 98 101 A 56 56 0 0 1 22 101 Z" fill="#141C2E"/>
+
+  <!-- Shirt Collar -->
+  <polygon points="52,80 60,95 68,80" fill="#FFFFFF"/>
+
+  <!-- Navy & SNP Yellow Striped Tie -->
+  <polygon points="57,83 63,83 64,103 60,107 56,103" fill="#141C2E"/>
+  <polygon points="57,81 63,81 62,85 58,85" fill="#0C121E"/>
+  <line x1="57" y1="89" x2="63" y2="92" stroke="#FFF95D" stroke-width="1.6"/>
+  <line x1="57" y1="96" x2="63" y2="99" stroke="#FFF95D" stroke-width="1.6"/>
+
+  <!-- Lapels -->
+  <path d="M 38 82 L 50 97 L 46 98 L 33 85 Z" fill="#0E1422"/>
+  <path d="M 82 82 L 70 97 L 74 98 L 87 85 Z" fill="#0E1422"/>
+
+  <!-- Head & Ears (Tall Bald Scottish Head) -->
+  <ellipse cx="40" cy="53" rx="3" ry="5" fill="#FCE4D6"/>
+  <ellipse cx="80" cy="53" rx="3" ry="5" fill="#FCE4D6"/>
+  <ellipse cx="60" cy="52" rx="18" ry="23" fill="#FCE4D6"/>
+
+  <!-- Hair (Balding on Top, Grey Side Fringe) -->
+  <path d="M 40 44 C 38 49 39 58 41 62 C 40 56 40 48 42 45 Z" fill="#9CA3AF"/>
+  <path d="M 80 44 C 82 49 81 58 79 62 C 80 56 80 48 78 45 Z" fill="#9CA3AF"/>
+  <path d="M 38 48 C 38 38 43 32 48 31 C 45 34 43 39 42 45 Z" fill="#9CA3AF"/>
+  <path d="M 82 48 C 82 38 77 32 72 31 C 75 34 77 39 78 45 Z" fill="#9CA3AF"/>
+  <path d="M 42 40 Q 40 48 41 55" stroke="#CBD2DC" stroke-width="1.5" fill="none"/>
+  <path d="M 78 40 Q 80 48 79 55" stroke="#CBD2DC" stroke-width="1.5" fill="none"/>
+
+  <!-- Eyebrows -->
+  <line x1="44" y1="44" x2="56" y2="44" stroke="#8892A0" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="64" y1="44" x2="76" y2="44" stroke="#8892A0" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Glasses -->
+  <rect x="43" y="46" width="14" height="9" rx="2" fill="none" stroke="#252F3F" stroke-width="2"/>
+  <rect x="63" y="46" width="14" height="9" rx="2" fill="none" stroke="#252F3F" stroke-width="2"/>
+  <line x1="57" y1="50" x2="63" y2="50" stroke="#252F3F" stroke-width="2"/>
+  <line x1="43" y1="49" x2="40" y2="50" stroke="#252F3F" stroke-width="1.8"/>
+  <line x1="77" y1="49" x2="80" y2="50" stroke="#252F3F" stroke-width="1.8"/>
+
+  <!-- Eyes (Serious, Behind Glasses) -->
+  <circle cx="50" cy="50.5" r="1.6" fill="#141C2E"/>
+  <circle cx="70" cy="50.5" r="1.6" fill="#141C2E"/>
+  <circle cx="50.5" cy="50.1" r="0.5" fill="#FFFFFF"/>
+  <circle cx="70.5" cy="50.1" r="0.5" fill="#FFFFFF"/>
+
+  <!-- Nose -->
+  <path d="M 60 48 L 59 57 L 63 58" stroke="#DC9E7E" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+
+  <!-- Mouth (Serious Thin Line) -->
+  <line x1="54" y1="67" x2="66" y2="67" stroke="#9E4D3E" stroke-width="2" stroke-linecap="round"/>
+  <line x1="57" y1="70" x2="63" y2="70" stroke="#DC9E7E" stroke-width="1.4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Background: Jamaat-e-Islami Green with White Accents -->
+  <rect width="120" height="120" rx="28" fill="#008000"/>
+  <circle cx="60" cy="60" r="54" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.4"/>
+  <!-- JI White & Sky Blue Flag Accent Stripes at Bottom -->
+  <path d="M0 92 C30 85 90 85 120 92 L120 102 C90 95 30 95 0 102 Z" fill="#0284C7" opacity="0.85"/>
+  <path d="M0 102 C30 95 90 95 120 102 L120 120 C90 113 30 113 0 120 Z" fill="#FFFFFF" opacity="0.9"/>
+
+  <!-- Shoulders: White Kurta with Dark Charcoal / Navy Waistcoat -->
+  <path d="M16 120 C18 95 36 86 60 86 C84 86 102 95 104 120 Z" fill="#1E293B"/>
+  <!-- Crisp White Kurta Center -->
+  <polygon points="53,86 60,98 67,86" fill="#F8FAFC"/>
+  <polygon points="56,98 60,120 64,98" fill="#F1F5F9"/>
+  <!-- Waistcoat Collar -->
+  <path d="M47 84 C55 88 65 88 73 84 L72 89 C65 92 55 92 48 89 Z" fill="#334155"/>
+
+  <!-- Neck -->
+  <rect x="52" y="69" width="16" height="20" rx="3" fill="#D8996C"/>
+  <path d="M52 77 C56 81 64 81 68 77" fill="none" stroke="#C48356" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Ears -->
+  <ellipse cx="37" cy="54" rx="4.5" ry="7" fill="#E8AA7E"/>
+  <ellipse cx="83" cy="54" rx="4.5" ry="7" fill="#E8AA7E"/>
+  <ellipse cx="37" cy="54" rx="2" ry="4" fill="#D8996C"/>
+  <ellipse cx="83" cy="54" rx="2" ry="4" fill="#D8996C"/>
+
+  <!-- Head -->
+  <path d="M38 48 C38 34 47 28 60 28 C73 28 82 34 82 48 C82 62 76 74 68 77 C63 78.5 57 78.5 52 77 C44 74 38 62 38 48 Z" fill="#EEB78F"/>
+
+  <!-- WHITE PRAYER CAP (TOPI / KUFI) -->
+  <path d="M37 36 C37 22 47 16 60 16 C73 16 83 22 83 36 C83 38 80 40 60 40 C40 40 37 38 37 36 Z" fill="#F8FAFC"/>
+  <!-- Topi Geometric Texture / Mesh Lines -->
+  <path d="M41 28 C47 22 73 22 79 28" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+  <path d="M44 33 C50 28 70 28 76 33" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+  <line x1="50" y1="20" x2="50" y2="37" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="60" y1="18" x2="60" y2="38" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="70" y1="20" x2="70" y2="37" stroke="#CBD5E1" stroke-width="1"/>
+  <path d="M37 37 C45 35 75 35 83 37" fill="none" stroke="#CBD5E1" stroke-width="1.8"/>
+
+  <!-- Dark Hair at Temples peeking from under Topi -->
+  <path d="M37 38 C35 43 35 49 37 54 C39 50 39 45 40 40 Z" fill="#292524"/>
+  <path d="M83 38 C85 43 85 49 83 54 C81 50 81 45 80 40 Z" fill="#292524"/>
+
+  <!-- Eyebrows Behind Glasses -->
+  <path d="M45 44 C48 42 53 43 56 45" fill="none" stroke="#292524" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M75 44 C72 42 67 43 64 45" fill="none" stroke="#292524" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Focused Eyes -->
+  <circle cx="50" cy="51" r="2.5" fill="#1C1917"/>
+  <circle cx="70" cy="51" r="2.5" fill="#1C1917"/>
+  <circle cx="49.3" cy="50.3" r="0.8" fill="#FFFFFF"/>
+  <circle cx="69.3" cy="50.3" r="0.8" fill="#FFFFFF"/>
+
+  <!-- Rectangular / Modern Spectacles -->
+  <rect x="42" y="45.5" width="16" height="11" rx="2" fill="none" stroke="#334155" stroke-width="1.6"/>
+  <rect x="62" y="45.5" width="16" height="11" rx="2" fill="none" stroke="#334155" stroke-width="1.6"/>
+  <line x1="58" y1="50.5" x2="62" y2="50.5" stroke="#334155" stroke-width="1.6"/>
+  <line x1="42" y1="49.5" x2="37" y2="51.5" stroke="#334155" stroke-width="1.4"/>
+  <line x1="78" y1="49.5" x2="83" y2="51.5" stroke="#334155" stroke-width="1.4"/>
+  <!-- Glare -->
+  <line x1="44" y1="47.5" x2="48" y2="47.5" stroke="#FFFFFF" stroke-width="1" opacity="0.8"/>
+  <line x1="64" y1="47.5" x2="68" y2="47.5" stroke="#FFFFFF" stroke-width="1" opacity="0.8"/>
+
+  <!-- Nose -->
+  <path d="M60 48 L60 58.5 L63 58.5" fill="none" stroke="#C48356" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- NEATLY TRIMMED DARK BEARD & MUSTACHE -->
+  <!-- Mustache -->
+  <path d="M49 63 C52 61 56 61.5 60 62.8 C64 61.5 68 61 71 63 C72 65.5 68 66.5 60 65.5 C52 66.5 48 65.5 49 63 Z" fill="#292524"/>
+  <!-- Neatly Trimmed Beard contouring jawline -->
+  <path d="M38 56 C39 68 47 77 60 77 C73 77 81 68 82 56 C80 62 76 67 68 70 C63 71.5 57 71.5 52 70 C44 67 40 62 38 56 Z" fill="#292524"/>
+  <!-- Salt & pepper subtle highlights in beard -->
+  <path d="M44 68 C49 73 55 75 60 75 C65 75 71 73 76 68" fill="none" stroke="#57534E" stroke-width="1.4"/>
+
+  <!-- Mouth -->
+  <path d="M54 68 C57 69 63 69 66 68" fill="none" stroke="#A34A4A" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

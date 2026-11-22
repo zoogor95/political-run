@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <circle cx="60" cy="60" r="56" fill="#00BFFF"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.35"/>
+  
+  <!-- Shoulders & Smart Blazer -->
+  <path d="M 18 96 C 26 82, 42 78, 60 78 C 78 78, 94 82, 102 96 C 93 109, 78 116, 60 116 C 42 116, 27 109, 18 96 Z" fill="#1E3A8A"/>
+  
+  <!-- Outer Hijab / Tudung Drape (Pastel Light Blue) -->
+  <path d="M 34 50 C 33 24, 47 16, 60 16 C 73 16, 87 24, 86 50 C 86 74, 76 89, 60 89 C 44 89, 34 74, 34 50 Z" fill="#BAE6FD"/>
+  <!-- Hijab folds on shoulders -->
+  <path d="M 40 76 Q 60 88 80 76" stroke="#7DD3FC" stroke-width="2.5" fill="none"/>
+  <path d="M 44 84 Q 60 94 76 84" stroke="#7DD3FC" stroke-width="2.5" fill="none"/>
+  <path d="M 52 86 L 60 98 L 68 86" fill="#7DD3FC"/>
+
+  <!-- Face Opening & Skin -->
+  <path d="M 43 37 C 45 32, 54 31, 60 31 C 66 31, 75 32, 77 37 C 80 45, 80 57, 74 65 C 68 72, 52 72, 46 65 C 40 57, 40 45, 43 37 Z" fill="#D99C74"/>
+  
+  <!-- Inner Cap (Anak Tudung) Band -->
+  <path d="M 44 36 Q 60 33 76 36" stroke="#38BDF8" stroke-width="2.5" fill="none"/>
+
+  <!-- Graceful Arched Eyebrows -->
+  <path d="M 45 42 Q 51 39 56 42" stroke="#1E293B" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <path d="M 75 42 Q 69 39 64 42" stroke="#1E293B" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+
+  <!-- Feminine Almond Eyes with Eyelashes -->
+  <path d="M 45 46 Q 51 43 56 46" stroke="#0F172A" stroke-width="2" fill="none"/>
+  <path d="M 75 46 Q 69 43 64 46" stroke="#0F172A" stroke-width="2" fill="none"/>
+  <circle cx="51" cy="48" r="2.2" fill="#0F172A"/>
+  <circle cx="51.8" cy="47.3" r="0.7" fill="#FFFFFF"/>
+  <circle cx="69" cy="48" r="2.2" fill="#0F172A"/>
+  <circle cx="69.8" cy="47.3" r="0.7" fill="#FFFFFF"/>
+
+  <!-- Soft Blush on Cheeks -->
+  <ellipse cx="44" cy="54" rx="3.5" ry="2" fill="#F43F5E" opacity="0.2"/>
+  <ellipse cx="76" cy="54" rx="3.5" ry="2" fill="#F43F5E" opacity="0.2"/>
+
+  <!-- Delicate Nose -->
+  <path d="M 59 47 L 61 54 L 58 55" stroke="#B87B52" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Warm Radiant Smile with Rose Lips -->
+  <path d="M 52 62 Q 60 67 68 62" stroke="#BE123C" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <path d="M 54 62 Q 60 64 66 62" stroke="#FDA4AF" stroke-width="1.2" fill="none"/>
+</svg>

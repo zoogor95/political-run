@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%">
+  <!-- Background Circle (Conservative Blue) -->
+  <circle cx="60" cy="60" r="58" fill="#0087DC"/>
+  <circle cx="60" cy="60" r="55" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Hair Back (Shoulder Length Chestnut Brown) -->
+  <path d="M 33 48 C 30 64 31 82 35 91 C 39 95 44 94 46 88 C 44 76 43 64 43 54 Z" fill="#3D2314"/>
+  <path d="M 87 48 C 90 64 89 82 85 91 C 81 95 76 94 74 88 C 76 76 77 64 77 54 Z" fill="#3D2314"/>
+
+  <!-- Neck -->
+  <rect x="54" y="67" width="12" height="16" fill="#FCE2D4"/>
+  <polygon points="54,77 66,77 60,82" fill="#E8BBA8"/>
+
+  <!-- Suit / Body (Elegant Teal-Navy Blazer) -->
+  <path d="M 22 101 C 26 86 42 80 60 80 C 78 80 94 86 98 101 A 56 56 0 0 1 22 101 Z" fill="#153644"/>
+
+  <!-- Inner V Blouse & Gold Necklace -->
+  <polygon points="50,80 60,96 70,80" fill="#F8FAFC"/>
+  <path d="M 52 82 Q 60 88 68 82" stroke="#E5A93C" stroke-width="1.4" fill="none"/>
+  <circle cx="60" cy="88" r="1.5" fill="#E5A93C"/>
+
+  <!-- Lapels -->
+  <path d="M 36 82 L 52 97 L 46 99 L 30 86 Z" fill="#0E242E"/>
+  <path d="M 84 82 L 68 97 L 74 99 L 90 86 Z" fill="#0E242E"/>
+
+  <!-- Head & Ears -->
+  <ellipse cx="40" cy="53" rx="3" ry="5" fill="#FCE2D4"/>
+  <ellipse cx="80" cy="53" rx="3" ry="5" fill="#FCE2D4"/>
+  <circle cx="40" cy="54" r="2" fill="#FFFFFF"/>
+  <circle cx="80" cy="54" r="2" fill="#FFFFFF"/>
+  <ellipse cx="60" cy="52" rx="18" ry="22" fill="#FCE2D4"/>
+
+  <!-- Cheeks -->
+  <ellipse cx="46" cy="56" rx="3.5" ry="2" fill="#E89688" opacity="0.4"/>
+  <ellipse cx="74" cy="56" rx="3.5" ry="2" fill="#E89688" opacity="0.4"/>
+
+  <!-- Eyes & Lashes -->
+  <path d="M 46 47 Q 51 45 56 47" stroke="#331D12" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  <path d="M 64 47 Q 69 45 74 47" stroke="#331D12" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  <circle cx="51" cy="49" r="2" fill="#2E403B"/>
+  <circle cx="69" cy="49" r="2" fill="#2E403B"/>
+  <circle cx="51.6" cy="48.5" r="0.7" fill="#FFFFFF"/>
+  <circle cx="69.6" cy="48.5" r="0.7" fill="#FFFFFF"/>
+
+  <!-- Eyebrows -->
+  <path d="M 45 44 Q 51 41 56 44" stroke="#5D3720" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <path d="M 75 44 Q 69 41 64 44" stroke="#5D3720" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+  <!-- Nose -->
+  <path d="M 60 48 L 59 56 L 63 57" stroke="#DEAA94" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+
+  <!-- Mouth (Poised Elegant Smile) -->
+  <path d="M 53 65 Q 60 69 67 65" stroke="#B8493D" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  <path d="M 55 65 Q 60 67 65 65" stroke="#C95B4F" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Hair Front (Layered Chestnut Blowout) -->
+  <path d="M 37 46 C 36 30 45 22 60 22 C 74 22 83 29 83 46 C 80 40 76 36 70 34 C 62 32 54 35 47 38 C 42 40 39 43 37 46 Z" fill="#4E2E1B"/>
+  <path d="M 37 44 C 36 54 37 66 35 76 C 38 70 42 63 43 54 C 44 48 41 44 37 44 Z" fill="#5D3720"/>
+  <path d="M 83 44 C 84 54 83 66 85 76 C 82 70 78 63 77 54 C 76 48 79 44 83 44 Z" fill="#4E2E1B"/>
+  <path d="M 44 31 C 52 27 62 27 72 30" stroke="#75472B" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  <path d="M 48 36 C 56 33 64 35 70 39" stroke="#75472B" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+</svg>

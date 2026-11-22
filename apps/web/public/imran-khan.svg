@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Background: PTI Red with Green Accents -->
+  <rect width="120" height="120" rx="28" fill="#EF3340"/>
+  <circle cx="60" cy="60" r="54" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+  <!-- PTI Green Curved Accent in Background -->
+  <path d="M0 90 C30 84 90 84 120 90 L120 120 L0 120 Z" fill="#00A651" opacity="0.85"/>
+
+  <!-- Shoulders: Dark Kurta / Sherwani -->
+  <path d="M14 120 C16 93 34 85 60 85 C86 85 104 93 106 120 Z" fill="#18181B"/>
+
+  <!-- FAMOUS PTI RED & GREEN SCARF / MUFFLER AROUND NECK -->
+  <!-- Left Side Scarf (Red) -->
+  <path d="M42 85 C42 98 44 112 43 120 L53 120 C54 110 53 96 52 86 Z" fill="#DC2626"/>
+  <!-- Right Side Scarf (Green) -->
+  <path d="M68 86 C67 96 66 110 67 120 L77 120 C76 112 78 98 78 85 Z" fill="#16A34A"/>
+  <!-- Scarf Knot / Drape Across Collar -->
+  <path d="M40 85 C48 90 56 92 60 92 C64 92 72 90 80 85 L76 82 C68 86 64 87 60 87 C56 87 52 86 44 82 Z" fill="#00A651"/>
+  <path d="M40 85 C46 88 52 89 57 88 L55 83 C50 84 45 83 40 80 Z" fill="#DC2626"/>
+
+  <!-- Athletic Strong Neck -->
+  <rect x="52" y="68" width="16" height="20" rx="3" fill="#D8996C"/>
+  <path d="M51 77 C55 81 65 81 69 77" fill="none" stroke="#C48356" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Ears -->
+  <ellipse cx="36" cy="54" rx="4.5" ry="7" fill="#E8AA7E"/>
+  <ellipse cx="84" cy="54" rx="4.5" ry="7" fill="#E8AA7E"/>
+  <ellipse cx="36" cy="54" rx="2" ry="4" fill="#D8996C"/>
+  <ellipse cx="84" cy="54" rx="2" ry="4" fill="#D8996C"/>
+
+  <!-- Head: Chiseled Jawline, Athletic Strong Structure -->
+  <path d="M38 48 C38 34 47 27 60 27 C73 27 82 34 82 48 C82 62 76 74 68 77 C63 78.5 57 78.5 52 77 C44 74 38 62 38 48 Z" fill="#EEB78F"/>
+
+  <!-- SIGNATURE SWEPT-BACK GREY-WHITE / SILVER WAVY HAIR -->
+  <!-- Darker Under-hair -->
+  <path d="M35 43 C32 28 44 19 60 19 C76 19 88 28 85 43 C83 31 73 24 60 24 C47 24 37 31 35 43 Z" fill="#475569"/>
+  <!-- Voluminous Silver/Grey Swept Mane -->
+  <path d="M34 40 C32 25 45 17 60 17 C75 17 88 25 86 40 C84 27 74 21 60 21 C46 21 36 27 34 40 Z" fill="#CBD5E1"/>
+  <!-- Swept-back Wings over Temples & Ears -->
+  <path d="M34 38 C31 44 32 54 36 60 C37 54 37 47 38 42 Z" fill="#CBD5E1"/>
+  <path d="M86 38 C89 44 88 54 84 60 C83 54 83 47 82 42 Z" fill="#CBD5E1"/>
+  <!-- Flowing Silver/Grey Strands Sweeping Backwards -->
+  <path d="M38 32 C44 23 54 21 62 22 C72 23 80 27 83 35" fill="none" stroke="#F1F5F9" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M40 37 C46 28 56 26 66 27 C74 28 79 33 81 39" fill="none" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
+  <path d="M43 42 C48 34 58 32 68 33 C75 35 79 39 80 43" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Strong Eyebrows -->
+  <path d="M45 44 C48 41.5 53 42.5 56 45" fill="none" stroke="#334155" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M75 44 C72 41.5 67 42.5 64 45" fill="none" stroke="#334155" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Intense Focused Eyes -->
+  <circle cx="50" cy="50.8" r="2.7" fill="#0F172A"/>
+  <circle cx="70" cy="50.8" r="2.7" fill="#0F172A"/>
+  <circle cx="49.2" cy="50" r="0.8" fill="#FFFFFF"/>
+  <circle cx="69.2" cy="50" r="0.8" fill="#FFFFFF"/>
+  <!-- Subtle Eyelid Creases -->
+  <path d="M46 47.5 C48 46.5 52 46.5 54 47.5" fill="none" stroke="#C48356" stroke-width="1.2"/>
+  <path d="M66 47.5 C68 46.5 72 46.5 74 47.5" fill="none" stroke="#C48356" stroke-width="1.2"/>
+
+  <!-- High Cheekbone Shadows -->
+  <path d="M40 55 C43 59 47 62 50 63" fill="none" stroke="#E2A578" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M80 55 C77 59 73 62 70 63" fill="none" stroke="#E2A578" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Straight Prominent Aquiline Nose -->
+  <path d="M60 45 L60 58.5 L64 58.5" fill="none" stroke="#BD7B4C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Clean-Shaven, Resolute Expression -->
+  <path d="M52 67 C56 69 64 69 68 67" fill="none" stroke="#9A3C3C" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Under lip crease -->
+  <path d="M56 71 C58 72 62 72 64 71" fill="none" stroke="#BD7B4C" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Chiseled Cleft / Strong Chin -->
+  <path d="M54 75 C57 77 63 77 66 75" fill="none" stroke="#BD7B4C" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <circle cx="60" cy="60" r="56" fill="#800020"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#FBBF24" stroke-width="2" opacity="0.35"/>
+  
+  <!-- Shoulders & Iconic Standing Collar Bush Jacket -->
+  <path d="M 18 96 C 26 82, 42 78, 60 78 C 78 78, 94 82, 102 96 C 93 109, 78 116, 60 116 C 42 116, 27 109, 18 96 Z" fill="#334155"/>
+  
+  <!-- Safari Jacket Front Seam & Buttons -->
+  <line x1="60" y1="81" x2="60" y2="116" stroke="#1E293B" stroke-width="1.8"/>
+  <circle cx="60" cy="87" r="1.5" fill="#64748B"/>
+  <circle cx="60" cy="96" r="1.5" fill="#64748B"/>
+  <circle cx="60" cy="105" r="1.5" fill="#64748B"/>
+  <!-- Safari Pockets -->
+  <rect x="30" y="88" width="14" height="10" rx="1" fill="#1E293B"/>
+  <line x1="30" y1="91" x2="44" y2="91" stroke="#475569" stroke-width="1.5"/>
+  <rect x="76" y="88" width="14" height="10" rx="1" fill="#1E293B"/>
+  <line x1="76" y1="91" x2="90" y2="91" stroke="#475569" stroke-width="1.5"/>
+  
+  <!-- Standing Mandarin / Cekak Musang Collar Band -->
+  <rect x="52" y="75" width="16" height="7" rx="2" fill="#1E293B"/>
+  <circle cx="60" cy="78.5" r="1.2" fill="#FBBF24"/>
+  
+  <!-- Neck -->
+  <rect x="53" y="66" width="14" height="13" rx="2" fill="#915933"/>
+  
+  <!-- Ears -->
+  <ellipse cx="37" cy="51" rx="3.5" ry="6.5" fill="#B5784E"/>
+  <ellipse cx="83" cy="51" rx="3.5" ry="6.5" fill="#B5784E"/>
+  
+  <!-- Head & Venerable Elder Face -->
+  <ellipse cx="60" cy="51" rx="19" ry="21" fill="#B5784E"/>
+  <path d="M 43 47 C 43 65, 49 71, 60 71 C 71 71, 77 65, 77 47 Z" fill="#B5784E"/>
+  
+  <!-- Thinning Silver/White Hair (Combed to Side) -->
+  <path d="M 37 49 C 35 34, 45 23, 60 23 C 75 23, 85 34, 83 49 C 80 40, 75 28, 60 28 C 45 28, 39 40, 37 49 Z" fill="#CBD5E1"/>
+  <path d="M 39 42 C 40 28, 50 24, 60 24 C 70 24, 80 28, 81 42 C 77 33, 70 29, 60 29 C 50 29, 43 33, 39 42 Z" fill="#E2E8F0"/>
+  <path d="M 42 33 C 48 26, 56 25, 66 26 C 73 28, 77 33, 77 37 C 73 31, 67 29, 59 29 C 51 29, 45 31, 42 33 Z" fill="#F8FAFC"/>
+
+  <!-- Eyebrows (Distinctive Bushy Grey/White) -->
+  <path d="M 44 41 Q 51 38 56 41" stroke="#F1F5F9" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <path d="M 76 41 Q 69 38 64 41" stroke="#F1F5F9" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+
+  <!-- Hooded Piercing Eyes & Age Character -->
+  <path d="M 45 46 Q 51 44 56 46" stroke="#915933" stroke-width="1.4" fill="none"/>
+  <path d="M 75 46 Q 69 44 64 46" stroke="#915933" stroke-width="1.4" fill="none"/>
+  <circle cx="50.5" cy="48" r="2" fill="#1E293B"/>
+  <circle cx="69.5" cy="48" r="2" fill="#1E293B"/>
+  <!-- Elder cheek/eye lines -->
+  <path d="M 44 49 Q 45 53 44 55" stroke="#915933" stroke-width="1.2" fill="none"/>
+  <path d="M 76 49 Q 75 53 76 55" stroke="#915933" stroke-width="1.2" fill="none"/>
+  <path d="M 47 57 Q 49 61 48 64" stroke="#915933" stroke-width="1.2" fill="none"/>
+  <path d="M 73 57 Q 71 61 72 64" stroke="#915933" stroke-width="1.2" fill="none"/>
+
+  <!-- Prominent Straight Nose -->
+  <path d="M 59 45 L 61 56 L 56 57" stroke="#915933" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Iconic Knowing Smirk / Thin Resolute Lips -->
+  <path d="M 53 64 Q 60 63 67 64" stroke="#78350F" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 55 68 Q 60 69 65 68" stroke="#915933" stroke-width="1.2" fill="none"/>
+</svg>

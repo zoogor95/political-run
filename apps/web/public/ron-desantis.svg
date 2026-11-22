@@ -1,0 +1,46 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <circle cx="60" cy="60" r="56" fill="#E81B23"/>
+  <circle cx="60" cy="60" r="53" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Stocky Shoulders & Suit -->
+  <path d="M 20 112 C 22 92 36 86 48 85 L 72 85 C 84 86 98 92 100 112 C 88 116 74 118 60 118 C 46 118 32 116 20 112 Z" fill="#182230"/>
+  
+  <!-- Collar & Tie -->
+  <polygon points="46,85 60,102 74,85 66,85 60,95 54,85" fill="#FFFFFF"/>
+  <polygon points="57,91 63,91 62,96 58,96" fill="#991B1B"/>
+  <polygon points="57,96 63,96 65,118 60,120 55,118" fill="#E81B23"/>
+
+  <!-- Broad Neck -->
+  <rect x="50" y="73" width="20" height="15" fill="#E8BFA3"/>
+
+  <!-- Ears -->
+  <ellipse cx="36" cy="62" rx="4" ry="7" fill="#F4CBAD"/>
+  <ellipse cx="84" cy="62" rx="4" ry="7" fill="#F4CBAD"/>
+
+  <!-- Head Base with Square Jaw -->
+  <path d="M 39 48 C 39 36 81 36 81 48 L 81 66 L 75 78 L 45 78 L 39 66 Z" fill="#F4CBAD"/>
+  <path d="M 50 78 L 70 78 L 67 81 L 53 81 Z" fill="#DBA788"/>
+  <ellipse cx="60" cy="76" rx="5" ry="2" fill="#DBA788" opacity="0.4"/>
+
+  <!-- Dark Parted Hair -->
+  <path d="M 37 46 C 36 28 48 23 60 23 C 74 23 83 28 83 46 C 81 40 76 34 68 33 C 56 32 46 36 37 46 Z" fill="#241812"/>
+  <path d="M 38 42 C 45 32 60 29 80 34 C 82 38 82 46 80 50 C 77 42 70 38 58 37 C 48 37 42 41 38 46 Z" fill="#35241B"/>
+  <rect x="38" y="44" width="3" height="14" fill="#241812"/>
+  <rect x="79" y="44" width="3" height="14" fill="#241812"/>
+
+  <!-- Strong Eyebrows -->
+  <polygon points="43,51 56,49 56,52 43,53" fill="#241812"/>
+  <polygon points="77,51 64,49 64,52 77,53" fill="#241812"/>
+
+  <!-- Focused Eyes -->
+  <ellipse cx="50" cy="57" rx="2.5" ry="2" fill="#241812"/>
+  <ellipse cx="70" cy="57" rx="2.5" ry="2" fill="#241812"/>
+
+  <!-- Nose -->
+  <path d="M 60 53 L 58 64 L 63 64" stroke="#DBA788" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Determined Mouth -->
+  <path d="M 52 72 Q 60 74 68 72" stroke="#9A4E4D" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <path d="M 56 75 Q 60 76 64 75" stroke="#DBA788" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+</svg>
