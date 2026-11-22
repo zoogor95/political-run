@@ -10,7 +10,7 @@ import { type Board, type RegionFeature, type Shape, buildBoard, shiftLongitude 
 import { buildPakistan } from "./pakistan.ts";
 import { CACHE_DIR, MAPS_DIR } from "./paths.ts";
 import { source, US_ATLAS_CREDIT } from "./sources.ts";
-import { EXPECTED_SEATS, INDIA, MALAYSIA, MALAYSIA_EAST, UK, US } from "./tables.ts";
+import { EXPECTED_SEATS, INDIA, INDIA_CREDIT, INDIA_FROM_NE, INDIA_STATES, MALAYSIA, MALAYSIA_EAST, UK, US } from "./tables.ts";
 
 const read = (id: string) => JSON.parse(readFileSync(join(CACHE_DIR, source(id).file), "utf8")) as FeatureCollection;
 const admin1 = read("natural-earth-admin1");
@@ -34,10 +34,20 @@ const boards: Board[] = [];
 
 boards.push(buildBoard("uk", fromAdmin1("GBR", "region", UK), { width: 640, height: 760, pad: 20, weight: 1.2, speck: 8, small: 300 }, { credits: [ne] }));
 
+// India: the states come from state-assembly constituency outlines dissolved per state (data/india-states.geojson, see
+// data/README.md); the four small territories that have no assembly come from Natural Earth.
+const indiaStates = JSON.parse(readFileSync(new URL("../data/india-states.geojson", import.meta.url), "utf8")) as FeatureCollection;
+const indiaFeatures: RegionFeature[] = [];
+for (const f of indiaStates.features) {
+  const row = INDIA_STATES[String((f.properties as Props).state)];
+  if (!row) throw new Error(`India: no table row for ${String((f.properties as Props).state)}`);
+  indiaFeatures.push({ type: "Feature", properties: { id: row[0], name: row[1], seats: row[2] }, geometry: f.geometry as Shape });
+}
+indiaFeatures.push(...fromAdmin1("IND", "name", INDIA).filter((f) => INDIA_FROM_NE.includes(f.properties.id)));
 boards.push(
-  buildBoard("in", fromAdmin1("IND", "name", INDIA), { width: 760, height: 820, pad: 20, weight: 1.2, speck: 3, small: 260 }, {
-    credits: [ne],
-    notes: ["Placeholder outline for development only. The released India map must use official Survey of India boundaries."],
+  buildBoard("in", indiaFeatures, { width: 760, height: 820, pad: 20, weight: 1.2, speck: 3, small: 260 }, {
+    credits: [INDIA_CREDIT, ne],
+    notes: ["Not the Survey of India's official outline: state outlines are dissolved from assembly-constituency outlines, so areas India claims beyond its administered territory are not drawn. Chandigarh, Lakshadweep, the Andaman and Nicobar Islands and Dadra and Nagar Haveli and Daman and Diu come from Natural Earth."],
   }),
 );
 

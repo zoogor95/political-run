@@ -1,0 +1,713 @@
+{
+  "id": "in",
+  "name": "India",
+  "gameType": "parliamentary",
+  "currency": "₹",
+  "rules": {
+    "steps": 15,
+    "contentionAt": 3,
+    "firstEntryMax": 2,
+    "costGrowth": 1.1,
+    "costClampMin": 0.5,
+    "costClampMax": 1.5,
+    "baseIncome": 5400000,
+    "memberPickEvery": 5,
+    "memberSharePct": 20,
+    "freePipEvery": 3,
+    "secondRoundPipLoss": 5,
+    "turnCap": 40,
+    "moneyStep": 1000
+  },
+  "regions": [
+    {
+      "id": "jk",
+      "name": "Jammu and Kashmir",
+      "seats": 5,
+      "baseCost": 232000,
+      "voters": 8923000.0
+    },
+    {
+      "id": "la",
+      "name": "Ladakh",
+      "seats": 1,
+      "baseCost": 176000,
+      "voters": 1785000.0
+    },
+    {
+      "id": "hp",
+      "name": "Himachal Pradesh",
+      "seats": 4,
+      "baseCost": 218000,
+      "voters": 7138000.0
+    },
+    {
+      "id": "pb",
+      "name": "Punjab",
+      "seats": 13,
+      "baseCost": 345000,
+      "voters": 23199000.0
+    },
+    {
+      "id": "ch",
+      "name": "Chandigarh",
+      "seats": 1,
+      "baseCost": 176000,
+      "voters": 1784000.0
+    },
+    {
+      "id": "hr",
+      "name": "Haryana",
+      "seats": 10,
+      "baseCost": 302000,
+      "voters": 17845000.0
+    },
+    {
+      "id": "dl",
+      "name": "Delhi",
+      "seats": 7,
+      "baseCost": 260000,
+      "voters": 12492000.0
+    },
+    {
+      "id": "ut",
+      "name": "Uttarakhand",
+      "seats": 5,
+      "baseCost": 232000,
+      "voters": 8923000.0
+    },
+    {
+      "id": "rj",
+      "name": "Rajasthan",
+      "seats": 25,
+      "baseCost": 513000,
+      "voters": 44613000.0
+    },
+    {
+      "id": "up",
+      "name": "Uttar Pradesh",
+      "seats": 80,
+      "baseCost": 1285000,
+      "voters": 142762000.0
+    },
+    {
+      "id": "br",
+      "name": "Bihar",
+      "seats": 40,
+      "baseCost": 724000,
+      "voters": 71381000.0
+    },
+    {
+      "id": "jh",
+      "name": "Jharkhand",
+      "seats": 14,
+      "baseCost": 359000,
+      "voters": 24983000.0
+    },
+    {
+      "id": "mp",
+      "name": "Madhya Pradesh",
+      "seats": 29,
+      "baseCost": 569000,
+      "voters": 51751000.0
+    },
+    {
+      "id": "cg",
+      "name": "Chhattisgarh",
+      "seats": 11,
+      "baseCost": 316000,
+      "voters": 19630000.0
+    },
+    {
+      "id": "gj",
+      "name": "Gujarat",
+      "seats": 26,
+      "baseCost": 527000,
+      "voters": 46398000.0
+    },
+    {
+      "id": "dd",
+      "name": "Dadra and Nagar Haveli and Daman and Diu",
+      "seats": 2,
+      "baseCost": 190000,
+      "voters": 3569000.0
+    },
+    {
+      "id": "mh",
+      "name": "Maharashtra",
+      "seats": 48,
+      "baseCost": 836000,
+      "voters": 85657000.0
+    },
+    {
+      "id": "ga",
+      "name": "Goa",
+      "seats": 2,
+      "baseCost": 190000,
+      "voters": 3569000.0
+    },
+    {
+      "id": "ka",
+      "name": "Karnataka",
+      "seats": 28,
+      "baseCost": 555000,
+      "voters": 49967000.0
+    },
+    {
+      "id": "kl",
+      "name": "Kerala",
+      "seats": 20,
+      "baseCost": 443000,
+      "voters": 35691000.0
+    },
+    {
+      "id": "tn",
+      "name": "Tamil Nadu",
+      "seats": 39,
+      "baseCost": 710000,
+      "voters": 69597000.0
+    },
+    {
+      "id": "tg",
+      "name": "Telangana",
+      "seats": 17,
+      "baseCost": 401000,
+      "voters": 30337000.0
+    },
+    {
+      "id": "ap",
+      "name": "Andhra Pradesh",
+      "seats": 25,
+      "baseCost": 513000,
+      "voters": 44613000.0
+    },
+    {
+      "id": "py",
+      "name": "Puducherry",
+      "seats": 1,
+      "baseCost": 176000,
+      "voters": 1785000.0
+    },
+    {
+      "id": "ld",
+      "name": "Lakshadweep",
+      "seats": 1,
+      "baseCost": 176000,
+      "voters": 1785000.0
+    },
+    {
+      "id": "od",
+      "name": "Odisha",
+      "seats": 21,
+      "baseCost": 457000,
+      "voters": 37475000.0
+    },
+    {
+      "id": "wb",
+      "name": "West Bengal",
+      "seats": 42,
+      "baseCost": 752000,
+      "voters": 74950000.0
+    },
+    {
+      "id": "an",
+      "name": "Andaman and Nicobar",
+      "seats": 1,
+      "baseCost": 176000,
+      "voters": 1784000.0
+    },
+    {
+      "id": "as",
+      "name": "Assam",
+      "seats": 14,
+      "baseCost": 359000,
+      "voters": 24983000.0
+    },
+    {
+      "id": "ar",
+      "name": "Arunachal Pradesh",
+      "seats": 2,
+      "baseCost": 190000,
+      "voters": 3569000.0
+    },
+    {
+      "id": "mn",
+      "name": "Manipur",
+      "seats": 2,
+      "baseCost": 190000,
+      "voters": 3569000.0
+    },
+    {
+      "id": "ml",
+      "name": "Meghalaya",
+      "seats": 2,
+      "baseCost": 190000,
+      "voters": 3569000.0
+    },
+    {
+      "id": "mz",
+      "name": "Mizoram",
+      "seats": 1,
+      "baseCost": 176000,
+      "voters": 1785000.0
+    },
+    {
+      "id": "nl",
+      "name": "Nagaland",
+      "seats": 1,
+      "baseCost": 176000,
+      "voters": 1785000.0
+    },
+    {
+      "id": "sk",
+      "name": "Sikkim",
+      "seats": 1,
+      "baseCost": 176000,
+      "voters": 1785000.0
+    },
+    {
+      "id": "tr",
+      "name": "Tripura",
+      "seats": 2,
+      "baseCost": 190000,
+      "voters": 3569000.0
+    }
+  ],
+  "groups": [
+    {
+      "id": "north",
+      "name": "Northern states",
+      "kind": "state",
+      "regions": [
+        "jk",
+        "la",
+        "hp",
+        "pb",
+        "ch",
+        "hr",
+        "dl",
+        "ut"
+      ],
+      "income": 2235000
+    },
+    {
+      "id": "hindi-belt",
+      "name": "Hindi heartland",
+      "kind": "state",
+      "regions": [
+        "up",
+        "br",
+        "mp",
+        "rj",
+        "cg",
+        "jh"
+      ],
+      "income": 4305000
+    },
+    {
+      "id": "west",
+      "name": "Western states",
+      "kind": "state",
+      "regions": [
+        "gj",
+        "mh",
+        "ga",
+        "dd"
+      ],
+      "income": 2670000
+    },
+    {
+      "id": "south",
+      "name": "Southern states",
+      "kind": "state",
+      "regions": [
+        "ka",
+        "kl",
+        "tn",
+        "tg",
+        "ap",
+        "py",
+        "ld"
+      ],
+      "income": 3390000
+    },
+    {
+      "id": "east",
+      "name": "Eastern states",
+      "kind": "state",
+      "regions": [
+        "wb",
+        "od",
+        "an"
+      ],
+      "income": 2490000
+    },
+    {
+      "id": "northeast",
+      "name": "North East",
+      "kind": "state",
+      "regions": [
+        "as",
+        "ar",
+        "mn",
+        "ml",
+        "mz",
+        "nl",
+        "sk",
+        "tr"
+      ],
+      "income": 1950000
+    },
+    {
+      "id": "ganga",
+      "name": "Ganga plain",
+      "kind": "state",
+      "regions": [
+        "up",
+        "br",
+        "jh",
+        "wb"
+      ],
+      "income": 3990000
+    },
+    {
+      "id": "urban",
+      "name": "Urban voters",
+      "kind": "national",
+      "regions": [],
+      "income": 2160000,
+      "baseCost": 320000
+    },
+    {
+      "id": "farmers",
+      "name": "Farmers",
+      "kind": "national",
+      "regions": [],
+      "income": 2160000,
+      "baseCost": 320000
+    },
+    {
+      "id": "youth",
+      "name": "Young voters",
+      "kind": "national",
+      "regions": [],
+      "income": 2160000,
+      "baseCost": 320000
+    },
+    {
+      "id": "women",
+      "name": "Women voters",
+      "kind": "national",
+      "regions": [],
+      "income": 2160000,
+      "baseCost": 320000
+    },
+    {
+      "id": "business",
+      "name": "Business owners",
+      "kind": "national",
+      "regions": [],
+      "income": 2160000,
+      "baseCost": 320000
+    },
+    {
+      "id": "workers",
+      "name": "Factory and gig workers",
+      "kind": "national",
+      "regions": [],
+      "income": 2160000,
+      "baseCost": 320000
+    }
+  ],
+  "candidates": [
+    {
+      "id": "narendra-modi",
+      "name": "Narendra Modi",
+      "affiliation": "BJP",
+      "modifiers": {
+        "west": 10,
+        "hindi-belt": 10,
+        "south": -5
+      },
+      "notes": {
+        "west": "Former Chief Minister of Gujarat",
+        "hindi-belt": "BJP won most Hindi heartland seats in 2024",
+        "south": "BJP won few seats in the southern states in 2024"
+      }
+    },
+    {
+      "id": "amit-shah",
+      "name": "Amit Shah",
+      "affiliation": "BJP",
+      "modifiers": {
+        "west": 10,
+        "hindi-belt": 5,
+        "south": -5
+      },
+      "notes": {
+        "west": "Represents Gandhinagar in Gujarat",
+        "hindi-belt": "BJP won most Hindi heartland seats in 2024",
+        "south": "BJP won few seats in the southern states in 2024"
+      }
+    },
+    {
+      "id": "yogi-adityanath",
+      "name": "Yogi Adityanath",
+      "affiliation": "BJP",
+      "modifiers": {
+        "ganga": 10,
+        "hindi-belt": 10,
+        "south": -10
+      },
+      "notes": {
+        "ganga": "Chief Minister of Uttar Pradesh",
+        "hindi-belt": "Leads the largest Hindi heartland state",
+        "south": "BJP won few seats in the southern states in 2024"
+      }
+    },
+    {
+      "id": "rahul-gandhi",
+      "name": "Rahul Gandhi",
+      "affiliation": "INC",
+      "modifiers": {
+        "south": 10,
+        "ganga": 5,
+        "urban": -5
+      },
+      "notes": {
+        "south": "Congress won most of its 2024 gains in the south",
+        "ganga": "Represents Rae Bareli in Uttar Pradesh",
+        "urban": "Congress won few big-city seats in 2024"
+      }
+    },
+    {
+      "id": "priyanka-gandhi",
+      "name": "Priyanka Gandhi Vadra",
+      "affiliation": "INC",
+      "modifiers": {
+        "south": 10,
+        "ganga": 5,
+        "business": -5
+      },
+      "notes": {
+        "south": "Represents Wayanad in Kerala",
+        "ganga": "Led the Congress campaign in Uttar Pradesh in 2022",
+        "business": "Congress won few business-heavy seats in 2024"
+      }
+    },
+    {
+      "id": "mallikarjun-kharge",
+      "name": "Mallikarjun Kharge",
+      "affiliation": "INC",
+      "modifiers": {
+        "south": 10,
+        "workers": 10,
+        "urban": -5
+      },
+      "notes": {
+        "south": "From Kalaburagi in Karnataka",
+        "workers": "Began as a trade union leader",
+        "urban": "Congress won few big-city seats in 2024"
+      }
+    },
+    {
+      "id": "mamata-banerjee",
+      "name": "Mamata Banerjee",
+      "affiliation": "AITC",
+      "modifiers": {
+        "east": 15,
+        "ganga": 5,
+        "south": -10
+      },
+      "notes": {
+        "east": "Chief Minister of West Bengal since 2011",
+        "ganga": "The Trinamool Congress holds seats across Bengal",
+        "south": "The party has no seats in the southern states"
+      }
+    },
+    {
+      "id": "arvind-kejriwal",
+      "name": "Arvind Kejriwal",
+      "affiliation": "AAP",
+      "modifiers": {
+        "north": 15,
+        "urban": 10,
+        "south": -10
+      },
+      "notes": {
+        "north": "Former Chief Minister of Delhi; the party governs Punjab",
+        "urban": "AAP's base is in cities",
+        "south": "The party has no seats in the southern states"
+      }
+    },
+    {
+      "id": "mk-stalin",
+      "name": "M. K. Stalin",
+      "affiliation": "DMK",
+      "modifiers": {
+        "south": 15,
+        "hindi-belt": -10,
+        "west": -5
+      },
+      "notes": {
+        "south": "Chief Minister of Tamil Nadu",
+        "hindi-belt": "The DMK contests no seats in the Hindi heartland",
+        "west": "The DMK contests no seats in the western states"
+      }
+    },
+    {
+      "id": "akhilesh-yadav",
+      "name": "Akhilesh Yadav",
+      "affiliation": "SP",
+      "modifiers": {
+        "ganga": 10,
+        "hindi-belt": 10,
+        "south": -10
+      },
+      "notes": {
+        "ganga": "Former Chief Minister of Uttar Pradesh",
+        "hindi-belt": "The Samajwadi Party won 37 seats in Uttar Pradesh in 2024",
+        "south": "The party has no seats in the southern states"
+      }
+    },
+    {
+      "id": "nitish-kumar",
+      "name": "Nitish Kumar",
+      "affiliation": "JD(U)",
+      "modifiers": {
+        "ganga": 10,
+        "hindi-belt": 5,
+        "south": -10
+      },
+      "notes": {
+        "ganga": "Chief Minister of Bihar for most of 2005 to today",
+        "hindi-belt": "Bihar is a Hindi heartland state",
+        "south": "The party contests no seats in the southern states"
+      }
+    },
+    {
+      "id": "chandrababu-naidu",
+      "name": "N. Chandrababu Naidu",
+      "affiliation": "TDP",
+      "modifiers": {
+        "south": 15,
+        "urban": 5,
+        "hindi-belt": -10
+      },
+      "notes": {
+        "south": "Chief Minister of Andhra Pradesh",
+        "urban": "Promoted the Hyderabad technology hub",
+        "hindi-belt": "The TDP contests no seats in the Hindi heartland"
+      }
+    },
+    {
+      "id": "uddhav-thackeray",
+      "name": "Uddhav Thackeray",
+      "affiliation": "SS(UBT)",
+      "modifiers": {
+        "west": 10,
+        "urban": 10,
+        "hindi-belt": -10
+      },
+      "notes": {
+        "west": "Former Chief Minister of Maharashtra",
+        "urban": "The party's base is Mumbai",
+        "hindi-belt": "The party contests no seats in the Hindi heartland"
+      }
+    },
+    {
+      "id": "naveen-patnaik",
+      "name": "Naveen Patnaik",
+      "affiliation": "BJD",
+      "modifiers": {
+        "east": 15,
+        "south": -5,
+        "north": -5
+      },
+      "notes": {
+        "east": "Chief Minister of Odisha from 2000 to 2024",
+        "south": "The BJD contests no seats in the southern states",
+        "north": "The BJD contests no seats in the northern states"
+      }
+    },
+    {
+      "id": "manmohan-singh",
+      "name": "Manmohan Singh",
+      "affiliation": "INC",
+      "modifiers": {
+        "urban": 10,
+        "business": 10,
+        "farmers": -5
+      },
+      "notes": {
+        "urban": "Finance Minister who opened the economy in 1991",
+        "business": "Led the economic reforms of the 1990s",
+        "farmers": "Never held an elected seat in the Lok Sabha"
+      }
+    },
+    {
+      "id": "atal-bihari-vajpayee",
+      "name": "Atal Bihari Vajpayee",
+      "affiliation": "BJP",
+      "modifiers": {
+        "hindi-belt": 10,
+        "ganga": 10,
+        "south": -10
+      },
+      "notes": {
+        "hindi-belt": "Won Lucknow in Uttar Pradesh five times",
+        "ganga": "Won Lucknow in Uttar Pradesh five times",
+        "south": "The BJP won few southern seats in his time"
+      }
+    }
+  ],
+  "aiPartyNames": [
+    "Filter Coffee Party",
+    "Mishti Doi Party",
+    "Samosa Sabha",
+    "Pani Puri Party",
+    "Monsoon Front",
+    "Grand Tiffin Alliance",
+    "Masala Chai Front",
+    "Jalebi League"
+  ],
+  "callOrder": [
+    "jk",
+    "la",
+    "hp",
+    "pb",
+    "ch",
+    "hr",
+    "dl",
+    "ut",
+    "rj",
+    "up",
+    "br",
+    "jh",
+    "mp",
+    "cg",
+    "gj",
+    "dd",
+    "mh",
+    "ga",
+    "ka",
+    "kl",
+    "tn",
+    "tg",
+    "ap",
+    "py",
+    "ld",
+    "od",
+    "wb",
+    "an",
+    "as",
+    "ar",
+    "mn",
+    "ml",
+    "mz",
+    "nl",
+    "sk",
+    "tr"
+  ],
+  "customBudget": 8,
+  "customPrices": {}
+}

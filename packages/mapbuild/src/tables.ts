@@ -35,6 +35,21 @@ export const INDIA: Record<string, [string, number]> = {
   Puducherry: ["py", 1],
 };
 
+/** Dissolved state name (data/india-states.geojson) -> [id, game name, Lok Sabha seats]. */
+export const INDIA_STATES: Record<string, [string, string, number]> = {
+  "UTTAR PRADESH": ["up", "Uttar Pradesh", 80], MAHARASHTRA: ["mh", "Maharashtra", 48], "WEST BENGAL": ["wb", "West Bengal", 42], BIHAR: ["br", "Bihar", 40],
+  "TAMIL NADU": ["tn", "Tamil Nadu", 39], "MADHYA PRADESH": ["mp", "Madhya Pradesh", 29], KARNATAKA: ["ka", "Karnataka", 28], GUJARAT: ["gj", "Gujarat", 26],
+  "ANDHRA PRADESH": ["ap", "Andhra Pradesh", 25], RAJASTHAN: ["rj", "Rajasthan", 25], ODISHA: ["od", "Odisha", 21], KERALA: ["kl", "Kerala", 20],
+  TELANGANA: ["tg", "Telangana", 17], ASSAM: ["as", "Assam", 14], JHARKHAND: ["jh", "Jharkhand", 14], PUNJAB: ["pb", "Punjab", 13],
+  CHHATTISGARH: ["cg", "Chhattisgarh", 11], HARYANA: ["hr", "Haryana", 10], "NCT OF DELHI": ["dl", "Delhi", 7], "JAMMU AND KASHMIR": ["jk", "Jammu and Kashmir", 5],
+  UTTARAKHAND: ["ut", "Uttarakhand", 5], "HIMACHAL PRADESH": ["hp", "Himachal Pradesh", 4], "ARUNACHAL PRADESH": ["ar", "Arunachal Pradesh", 2], GOA: ["ga", "Goa", 2],
+  MANIPUR: ["mn", "Manipur", 2], MEGHALAYA: ["ml", "Meghalaya", 2], TRIPURA: ["tr", "Tripura", 2], MIZORAM: ["mz", "Mizoram", 1], NAGALAND: ["nl", "Nagaland", 1],
+  SIKKIM: ["sk", "Sikkim", 1], LADAKH: ["la", "Ladakh", 1], PUDUCHERRY: ["py", "Puducherry", 1],
+};
+/** Regions that have no assembly outline in the dissolved file and are taken from Natural Earth. */
+export const INDIA_FROM_NE = ["an", "ch", "dd", "ld"];
+export const INDIA_CREDIT = "State outlines: assembly-constituency outlines from the Indian Assembly Election Map (garudadevdataservices.github.io/indian_mlas), dissolved per state";
+
 /** Natural Earth state name -> [id, Dewan Rakyat seats]. */
 export const MALAYSIA: Record<string, [string, number]> = {
   Perlis: ["pls", 3], Kedah: ["kdh", 15], Kelantan: ["ktn", 14], Terengganu: ["trg", 8], "Pulau Pinang": ["png", 13],

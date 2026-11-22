@@ -70,7 +70,7 @@ describe("board specifics", () => {
     expect(provinceSeats).toEqual({ pb: 141, sd: 61, kp: 45, ba: 16, is: 3 });
   });
 
-  it("India is flagged as a placeholder until official boundaries are used", () => {
+  it("India says its outline is not the Survey of India's official one", () => {
     expect(load("in").notes.join(" ")).toMatch(/Survey of India/);
   });
 });
