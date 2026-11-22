@@ -27,3 +27,10 @@ describe("roster characters", () => {
     expect(keys.size).toBeGreaterThan(all.length * 0.8);
   });
 });
+
+describe("drawn characters", () => {
+  it("every roster politician has a character file, named by their id", async () => {
+    const { existsSync } = await import("node:fs");
+    for (const c of all) expect(existsSync(new URL(`../../public/characters/${c.id}.svg`, import.meta.url)), c.id).toBe(true);
+  });
+});

@@ -15,6 +15,8 @@ export interface Avatar {
   outfit: string;
   tie: boolean;
   bg: string;
+  /** A drawn character to show instead of building one from the parts above (the roster politicians have one each). */
+  image?: string;
 }
 
 export const DEFAULT_AVATAR: Avatar = { skin: "#d9a178", hair: "#2a1d16", hairStyle: "short", beard: false, glasses: false, outfit: "#2b3a67", tie: true, bg: "#2f6fdf" };
@@ -62,6 +64,7 @@ export function rosterAvatar(c: { id: string; affiliation?: string }): Avatar {
     outfit: pick(OUTFITS, party),
     tie: (h >>> 19) % 3 !== 0,
     bg: pick(BACKGROUNDS, party >>> 3),
+    image: `${import.meta.env.BASE_URL}characters/${c.id}.svg`,
   };
 }
 
@@ -92,6 +95,13 @@ export function toAvatar(data: Record<string, unknown> | undefined): Avatar {
 
 export function Portrait({ avatar, size = 96, label }: { avatar: Avatar; size?: number; label: string }) {
   const a = avatar;
+  if (a.image) {
+    return (
+      <svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label={label} style={{ display: "block", overflow: "visible", flexShrink: 0 }}>
+        <image href={a.image} x="0" y="0" width="100" height="100" />
+      </svg>
+    );
+  }
   const hijab = a.hairStyle === "hijab";
   // Head and ears, as in the design's default face.
   const ex1 = 35;
