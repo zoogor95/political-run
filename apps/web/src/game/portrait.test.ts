@@ -27,3 +27,13 @@ describe("roster characters", () => {
     expect(keys.size).toBeGreaterThan(all.length * 0.8);
   });
 });
+
+describe("drawn characters", () => {
+  it("every character file is named by a roster politician's id (politicians without one use the built portrait)", async () => {
+    const { readdirSync } = await import("node:fs");
+    const ids = new Set(all.map((c) => c.id));
+    const files = readdirSync(new URL("../../public/characters/", import.meta.url)).filter((f) => f.endsWith(".svg"));
+    expect(files.length).toBeGreaterThan(0);
+    for (const f of files) expect(ids.has(f.slice(0, -4)), f).toBe(true);
+  });
+});
