@@ -12,7 +12,7 @@ That downloads the pinned boundary files into `.cache/map-sources` (about 41 MB,
 |---|---|---|---|
 | `uk` | 12 nations and English regions | 650 | Real 2024 seat counts |
 | `pk` | 104 district groups | 266 | Districts merged so no province has more regions than seats. Karachi 22, Lahore 14 and Islamabad 3 are real; the rest are sample values. Jammu and Kashmir is grey and not in play. |
-| `in` | 36 states and union territories | 543 | Placeholder outline for development only; the released map must use official Survey of India boundaries |
+| `in` | 36 states and union territories | 543 | Dissolved from assembly-constituency outlines (not the Survey of India outline); see `packages/mapbuild/data/README.md` |
 | `my` | 16 states and territories | 222 | East Malaysia moved closer to the peninsula to fit the screen |
 | `us` | 50 states and DC | 538 | 2024 electoral votes; Alaska and Hawaii as insets; Maine and Nebraska played whole |
 

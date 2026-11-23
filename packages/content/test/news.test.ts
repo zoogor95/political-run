@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { HEADLINE_KINDS, PLACEHOLDERS, fillTemplate, type NewsTemplates } from "@majority-map/core";
+import inNews from "../news/in.json" with { type: "json" };
 import myNews from "../news/my.json" with { type: "json" };
 import pkNews from "../news/pk.json" with { type: "json" };
 import ukNews from "../news/uk.json" with { type: "json" };
@@ -12,6 +13,7 @@ const PACKS: [string, NewsTemplates][] = [
   ["UK", ukNews as NewsTemplates],
   ["Pakistan", pkNews as NewsTemplates],
   ["Malaysia", myNews as NewsTemplates],
+  ["India", inNews as NewsTemplates],
   ["US", usNews as NewsTemplates],
 ];
 

@@ -115,5 +115,6 @@ export const HOME_COUNTRIES = [
   { code: "GB", map: "uk" },
   { code: "PK", map: "pk" },
   { code: "MY", map: "my" },
+  { code: "IN", map: "in" },
   { code: "US", map: "us" },
 ] as const;

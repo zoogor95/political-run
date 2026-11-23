@@ -1,0 +1,574 @@
+{
+  "games": 4000,
+  "duels": {
+    "balanced": {
+      "games": 668,
+      "wins": 394,
+      "fair": 334
+    },
+    "big-regions": {
+      "games": 668,
+      "wins": 407,
+      "fair": 334
+    },
+    "small-regions": {
+      "games": 668,
+      "wins": 271,
+      "fair": 334
+    },
+    "groups": {
+      "games": 668,
+      "wins": 379,
+      "fair": 334
+    },
+    "rush": {
+      "games": 664,
+      "wins": 362,
+      "fair": 332
+    },
+    "hoard": {
+      "games": 664,
+      "wins": 187,
+      "fair": 332
+    }
+  },
+  "duelMatrix": {
+    "balanced": {
+      "big-regions": 66,
+      "small-regions": 91,
+      "groups": 69,
+      "rush": 68,
+      "hoard": 100
+    },
+    "big-regions": {
+      "balanced": 68,
+      "small-regions": 94,
+      "groups": 68,
+      "rush": 72,
+      "hoard": 105
+    },
+    "small-regions": {
+      "balanced": 43,
+      "big-regions": 40,
+      "groups": 48,
+      "rush": 52,
+      "hoard": 88
+    },
+    "groups": {
+      "balanced": 65,
+      "big-regions": 66,
+      "small-regions": 86,
+      "rush": 71,
+      "hoard": 91
+    },
+    "rush": {
+      "balanced": 65,
+      "big-regions": 61,
+      "small-regions": 81,
+      "groups": 62,
+      "hoard": 93
+    },
+    "hoard": {
+      "balanced": 33,
+      "big-regions": 28,
+      "small-regions": 45,
+      "groups": 42,
+      "rush": 39
+    }
+  },
+  "duelGames": {
+    "balanced": {
+      "big-regions": 134,
+      "small-regions": 134,
+      "groups": 134,
+      "rush": 133,
+      "hoard": 133
+    },
+    "big-regions": {
+      "balanced": 134,
+      "small-regions": 134,
+      "groups": 134,
+      "rush": 133,
+      "hoard": 133
+    },
+    "small-regions": {
+      "balanced": 134,
+      "big-regions": 134,
+      "groups": 134,
+      "rush": 133,
+      "hoard": 133
+    },
+    "groups": {
+      "balanced": 134,
+      "big-regions": 134,
+      "small-regions": 134,
+      "rush": 133,
+      "hoard": 133
+    },
+    "rush": {
+      "balanced": 133,
+      "big-regions": 133,
+      "small-regions": 133,
+      "groups": 133,
+      "hoard": 132
+    },
+    "hoard": {
+      "balanced": 133,
+      "big-regions": 133,
+      "small-regions": 133,
+      "groups": 133,
+      "rush": 132
+    }
+  },
+  "field": {
+    "rush": {
+      "games": 1298,
+      "wins": 353,
+      "fair": 324.76666666666307
+    },
+    "small-regions": {
+      "games": 1330,
+      "wins": 200,
+      "fair": 332.3333333333295
+    },
+    "big-regions": {
+      "games": 1326,
+      "wins": 451,
+      "fair": 337.7833333333297
+    },
+    "balanced": {
+      "games": 1347,
+      "wins": 349,
+      "fair": 338.31666666666234
+    },
+    "groups": {
+      "games": 1348,
+      "wins": 365,
+      "fair": 337.3499999999956
+    },
+    "hoard": {
+      "games": 1309,
+      "wins": 282,
+      "fair": 329.4499999999963
+    }
+  },
+  "leaders": {
+    "nitish-kumar": {
+      "games": 770,
+      "wins": 323,
+      "fair": 259.21666666666573
+    },
+    "narendra-modi": {
+      "games": 747,
+      "wins": 228,
+      "fair": 250.94999999999888
+    },
+    "mk-stalin": {
+      "games": 729,
+      "wins": 211,
+      "fair": 244.349999999999
+    },
+    "atal-bihari-vajpayee": {
+      "games": 759,
+      "wins": 352,
+      "fair": 250.63333333333236
+    },
+    "priyanka-gandhi": {
+      "games": 766,
+      "wins": 222,
+      "fair": 258.0999999999989
+    },
+    "akhilesh-yadav": {
+      "games": 745,
+      "wins": 350,
+      "fair": 247.44999999999916
+    },
+    "chandrababu-naidu": {
+      "games": 742,
+      "wins": 226,
+      "fair": 251.96666666666553
+    },
+    "mamata-banerjee": {
+      "games": 776,
+      "wins": 212,
+      "fair": 259.49999999999886
+    },
+    "arvind-kejriwal": {
+      "games": 753,
+      "wins": 244,
+      "fair": 249.2666666666655
+    },
+    "yogi-adityanath": {
+      "games": 742,
+      "wins": 373,
+      "fair": 251.3666666666656
+    },
+    "rahul-gandhi": {
+      "games": 736,
+      "wins": 209,
+      "fair": 242.5833333333323
+    },
+    "amit-shah": {
+      "games": 751,
+      "wins": 185,
+      "fair": 252.0666666666655
+    },
+    "uddhav-thackeray": {
+      "games": 722,
+      "wins": 195,
+      "fair": 241.63333333333225
+    },
+    "mallikarjun-kharge": {
+      "games": 732,
+      "wins": 250,
+      "fair": 246.73333333333252
+    },
+    "naveen-patnaik": {
+      "games": 750,
+      "wins": 188,
+      "fair": 252.31666666666544
+    },
+    "manmohan-singh": {
+      "games": 738,
+      "wins": 232,
+      "fair": 241.86666666666557
+    }
+  },
+  "seats": {
+    "2p seat 1": {
+      "games": 2000,
+      "wins": 1004,
+      "fair": 1000
+    },
+    "2p seat 2": {
+      "games": 2000,
+      "wins": 996,
+      "fair": 1000
+    },
+    "5p seat 1": {
+      "games": 650,
+      "wins": 195,
+      "fair": 130.00000000000117
+    },
+    "5p seat 2": {
+      "games": 650,
+      "wins": 126,
+      "fair": 130.00000000000117
+    },
+    "5p seat 3": {
+      "games": 650,
+      "wins": 113,
+      "fair": 130.00000000000117
+    },
+    "5p seat 4": {
+      "games": 650,
+      "wins": 110,
+      "fair": 130.00000000000117
+    },
+    "5p seat 5": {
+      "games": 650,
+      "wins": 106,
+      "fair": 130.00000000000117
+    },
+    "3p seat 1": {
+      "games": 692,
+      "wins": 240,
+      "fair": 230.66666666666885
+    },
+    "3p seat 2": {
+      "games": 692,
+      "wins": 232,
+      "fair": 230.66666666666885
+    },
+    "3p seat 3": {
+      "games": 692,
+      "wins": 220,
+      "fair": 230.66666666666885
+    },
+    "4p seat 1": {
+      "games": 658,
+      "wins": 175,
+      "fair": 164.5
+    },
+    "4p seat 2": {
+      "games": 658,
+      "wins": 174,
+      "fair": 164.5
+    },
+    "4p seat 3": {
+      "games": 658,
+      "wins": 152,
+      "fair": 164.5
+    },
+    "4p seat 4": {
+      "games": 658,
+      "wins": 157,
+      "fair": 164.5
+    }
+  },
+  "turns": {
+    "mean": 16.902000000000225,
+    "min": 6,
+    "max": 40
+  },
+  "secondRounds": 8,
+  "capped": 37,
+  "winnerSeatShare": 0.5725589318600359,
+  "majorityWins": 2840,
+  "lostShare": 0.33161586417530503,
+  "lineups": [
+    {
+      "levels": [
+        "normal",
+        "easy",
+        "easy"
+      ],
+      "games": 320,
+      "share": {
+        "normal": 0.871875,
+        "easy": 0.128125
+      },
+      "lost": 0.1041471432883204
+    },
+    {
+      "levels": [
+        "hard",
+        "easy",
+        "easy"
+      ],
+      "games": 320,
+      "share": {
+        "hard": 0.86875,
+        "easy": 0.13125
+      },
+      "lost": 0.10086654525625588
+    },
+    {
+      "levels": [
+        "hard",
+        "normal",
+        "normal"
+      ],
+      "games": 320,
+      "share": {
+        "hard": 0.359375,
+        "normal": 0.640625
+      },
+      "lost": 0.3228328822195515
+    },
+    {
+      "levels": [
+        "hard",
+        "hard",
+        "normal"
+      ],
+      "games": 320,
+      "share": {
+        "normal": 0.36875,
+        "hard": 0.63125
+      },
+      "lost": 0.32743623137724104
+    }
+  ],
+  "customs": [
+    {
+      "id": "custom-max-north",
+      "modifiers": {
+        "north": 15,
+        "hindi-belt": 5
+      },
+      "points": 8,
+      "tally": {
+        "games": 160,
+        "wins": 53,
+        "fair": 57.91666666666671
+      }
+    },
+    {
+      "id": "custom-max-hindi-belt",
+      "modifiers": {
+        "hindi-belt": 5,
+        "west": 5,
+        "north": 5
+      },
+      "points": 8,
+      "tally": {
+        "games": 160,
+        "wins": 45,
+        "fair": 57.91666666666671
+      }
+    },
+    {
+      "id": "custom-max-west",
+      "modifiers": {
+        "west": 15,
+        "east": 5
+      },
+      "points": 8,
+      "tally": {
+        "games": 160,
+        "wins": 43,
+        "fair": 57.91666666666671
+      }
+    },
+    {
+      "id": "custom-max-south",
+      "modifiers": {
+        "south": 10
+      },
+      "points": 8,
+      "tally": {
+        "games": 160,
+        "wins": 47,
+        "fair": 57.91666666666671
+      }
+    },
+    {
+      "id": "custom-max-east",
+      "modifiers": {
+        "east": 15,
+        "west": 5
+      },
+      "points": 8,
+      "tally": {
+        "games": 160,
+        "wins": 50,
+        "fair": 57.91666666666671
+      }
+    },
+    {
+      "id": "custom-max-northeast",
+      "modifiers": {
+        "northeast": 15,
+        "hindi-belt": 5
+      },
+      "points": 8,
+      "tally": {
+        "games": 160,
+        "wins": 53,
+        "fair": 57.91666666666671
+      }
+    },
+    {
+      "id": "custom-max-ganga",
+      "modifiers": {
+        "ganga": 5,
+        "west": 5,
+        "north": 5
+      },
+      "points": 8,
+      "tally": {
+        "games": 160,
+        "wins": 45,
+        "fair": 57.91666666666671
+      }
+    },
+    {
+      "id": "custom-max-urban",
+      "modifiers": {
+        "urban": 5,
+        "west": 5
+      },
+      "points": 8,
+      "tally": {
+        "games": 160,
+        "wins": 48,
+        "fair": 57.91666666666671
+      }
+    },
+    {
+      "id": "custom-max-farmers",
+      "modifiers": {
+        "farmers": 5,
+        "west": 5
+      },
+      "points": 8,
+      "tally": {
+        "games": 160,
+        "wins": 41,
+        "fair": 57.91666666666671
+      }
+    },
+    {
+      "id": "custom-max-youth",
+      "modifiers": {
+        "youth": 5,
+        "west": 5
+      },
+      "points": 8,
+      "tally": {
+        "games": 160,
+        "wins": 49,
+        "fair": 57.91666666666671
+      }
+    },
+    {
+      "id": "custom-max-women",
+      "modifiers": {
+        "women": 5,
+        "west": 5
+      },
+      "points": 8,
+      "tally": {
+        "games": 160,
+        "wins": 35,
+        "fair": 57.91666666666671
+      }
+    },
+    {
+      "id": "custom-max-business",
+      "modifiers": {
+        "business": 5,
+        "west": 5
+      },
+      "points": 8,
+      "tally": {
+        "games": 160,
+        "wins": 40,
+        "fair": 57.91666666666671
+      }
+    },
+    {
+      "id": "custom-max-workers",
+      "modifiers": {
+        "workers": 5,
+        "west": 5
+      },
+      "points": 8,
+      "tally": {
+        "games": 160,
+        "wins": 42,
+        "fair": 57.91666666666671
+      }
+    },
+    {
+      "id": "custom-penalties-1",
+      "modifiers": {
+        "urban": -15,
+        "farmers": 10,
+        "hindi-belt": 5
+      },
+      "points": 8,
+      "tally": {
+        "games": 160,
+        "wins": 59,
+        "fair": 57.91666666666671
+      }
+    },
+    {
+      "id": "custom-penalties-2",
+      "modifiers": {
+        "urban": -15,
+        "farmers": -15,
+        "youth": 15,
+        "women": 5
+      },
+      "points": 6,
+      "tally": {
+        "games": 160,
+        "wins": 72,
+        "fair": 57.91666666666671
+      }
+    }
+  ]
+}
