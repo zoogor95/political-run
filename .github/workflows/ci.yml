@@ -37,9 +37,16 @@ jobs:
         env:
           CI: "true"
 
+  # Computer-vs-computer matches on each pack, one job per pack so they run side by side; each fails if a strategy wins
+  # more than 60% of its duels (or a custom build beats the leader band). Report sizes match the committed reports.
   balance:
+    name: balance (${{ matrix.pack }})
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        pack: [uk, pk, my, us]
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -48,10 +55,6 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # Computer-vs-computer matches on each pack; fails if a strategy wins more than 60% of its duels.
-      - run: pnpm balance --out "$RUNNER_TEMP/uk.md"
-      # 4,000 Pakistan matches, the size of the committed report.
-      - run: pnpm balance --pack pk --games 4000 --out "$RUNNER_TEMP/pk.md"
-      - run: pnpm balance --pack my --games 4000 --out "$RUNNER_TEMP/my.md"
-      - run: cat "$RUNNER_TEMP/uk.md" "$RUNNER_TEMP/pk.md" "$RUNNER_TEMP/my.md" >> "$GITHUB_STEP_SUMMARY"
+      - run: pnpm balance --pack ${{ matrix.pack }} ${{ matrix.pack != 'uk' && '--games 4000' || '' }} --out "$RUNNER_TEMP/${{ matrix.pack }}.md"
+      - run: cat "$RUNNER_TEMP/${{ matrix.pack }}.md" >> "$GITHUB_STEP_SUMMARY"
         if: always()
