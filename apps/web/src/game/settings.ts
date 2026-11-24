@@ -12,10 +12,12 @@ export interface Settings {
   textScale: number;
   /** "system" follows the device's reduced-motion setting. */
   motion: "system" | "reduced" | "full";
+  /** Faded seat hexes on the board: off, tinted by who leads each region, or split by projected seats. */
+  seatHexes: "off" | "leader" | "split";
 }
 
 const KEY = "mm.settings.v1";
-export const DEFAULT_SETTINGS: Settings = { music: 0.3, sound: 0.7, showTicker: true, recapSpeed: 1, textScale: 1, motion: "system" };
+export const DEFAULT_SETTINGS: Settings = { music: 0.3, sound: 0.7, showTicker: true, recapSpeed: 1, textScale: 1, motion: "system", seatHexes: "leader" };
 
 export function loadSettings(): Settings {
   try {

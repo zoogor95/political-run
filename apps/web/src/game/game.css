@@ -7051,3 +7051,22 @@
     flex-direction: column;
   }
 }
+
+/* Seat hexes on the board: Leader (tinted by who leads), Split (by projected seats), or Off. */
+.hex-toggle {
+  position: absolute; left: 10px; bottom: 10px; z-index: 3; display: flex; align-items: center; gap: 0;
+  height: 40px; border: 3px solid #2b2440; border-radius: 12px; background: #fff7e2; box-shadow: 0 3px 0 #2b2440; overflow: hidden;
+}
+.hex-toggle > span { padding: 0 8px; font: 900 12px "Nunito", sans-serif; letter-spacing: 0.05em; color: #5a5270; text-transform: uppercase; }
+.hex-toggle button {
+  height: 100%; padding: 0 10px; border: 0; border-left: 3px solid #2b2440; background: #fff; color: #2b2440;
+  font: 900 13px "Nunito", sans-serif; cursor: pointer;
+}
+.hex-toggle button[aria-checked="true"] { background: #2b2440; color: #fff7e2; }
+/* A phone held sideways has little height: the toggle shrinks and drops its label so it stays off the map. */
+@media (max-height: 560px) {
+  .hex-toggle { height: 32px; bottom: 6px; border-width: 2px; border-radius: 10px; }
+  .hex-toggle > span { display: none; }
+  .hex-toggle button { padding: 0 8px; font-size: 12px; border-left-width: 2px; }
+  .hex-toggle button:first-of-type { border-left: 0; }
+}
