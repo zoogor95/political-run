@@ -702,19 +702,41 @@
   height: 100%;
 }
 
-/* The step control stays in view at the foot of a long card. */
+/* The step control stays in view at the foot of a long card, flush with the panel's bottom edge. */
 .region-card .planner {
   position: sticky;
   bottom: 0;
   z-index: 2;
   background: var(--cream);
   border-top: 3px solid var(--ink);
-  /* Pinned to the foot of the card at a fixed height, so notes appearing above it (or its own "not enough money"
-     line) never move the + button: someone pressing it quickly keeps hitting the same spot. */
+  /* Pinned to the foot of the card at a steady height (room for three lines of cost) with the stepper at the top of it,
+     so nothing appearing or wrapping moves the + button: someone pressing it quickly keeps hitting the same spot.
+     The "not enough money" note floats over the card instead of growing this box. */
   margin: auto 0 0;
-  min-height: 124px;
+  min-height: 94px;
   box-sizing: border-box;
-  padding: 10px 14px 14px;
+  padding: 10px 14px 12px;
+  align-items: flex-start;
+}
+
+/* The scrolling panel's own bottom padding would show the card scrolling past under the pinned control: a panel
+   holding a region card has none, so the control sits against the panel's edge. */
+.game-panel:has(.region-card) {
+  padding-bottom: 0;
+}
+
+.region-card .planner .short-money {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: calc(100% + 8px);
+  z-index: 3;
+  padding: 8px 10px;
+  background: #fde9e6;
+  border: 3px solid #a3221d;
+  border-radius: 12px;
+  box-shadow: 0 3px 0 rgba(43, 36, 64, 0.35);
+  pointer-events: none;
 }
 
 /* The card fills the panel, so the planner sits at the panel's foot whatever the card's content. */
@@ -755,7 +777,7 @@
 /* Phones: the panel is short, so the step control scrolls with the card rather than covering it. */
 @media (max-width: 760px) {
   .region-card .planner {
-    position: static;
+    position: relative;
     min-height: 0;
     margin: 0;
     border-top: 0;
@@ -4146,7 +4168,7 @@
   }
 
   .region-card .planner {
-    position: static;
+    position: relative;
     min-height: 0;
     margin: 0;
     border-top: 0;
@@ -6873,9 +6895,20 @@
 .match-stats { background: var(--cream); border: 4px solid var(--ink); border-radius: 18px; box-shadow: 0 5px 0 var(--ink); padding: 8px 12px 10px; }
 .match-stats h3 { margin: 0 0 4px; font: 900 13px "Nunito", sans-serif; letter-spacing: 0.05em; color: #6b6380; text-transform: uppercase; }
 .match-stats .stats-scroll { overflow-x: auto; }
-.match-stats table { width: 100%; font-size: 12px; white-space: nowrap; }
-.match-stats th { text-align: left; font-weight: 800; font-size: 11px; color: #6b6380; padding: 2px 6px 2px 0; }
-.match-stats td { padding: 3px 6px 3px 0; font-variant-numeric: tabular-nums; }
+.match-stats table { width: 100%; font-size: 12px; white-space: nowrap; table-layout: fixed; }
+.match-stats th, .match-stats td { overflow: hidden; text-overflow: ellipsis; }
+/* Seven columns with the luck factor: the party name takes what is left and shortens, so Luck is never pushed out of the card. */
+.match-stats table.with-luck th:nth-child(1) { width: 24%; }
+.match-stats table.with-luck th:nth-child(2) { width: 11%; }
+.match-stats table.with-luck th:nth-child(3) { width: 12%; }
+.match-stats table.with-luck th:nth-child(4) { width: 17%; }
+.match-stats table.with-luck th:nth-child(5) { width: 14%; }
+.match-stats table.with-luck th:nth-child(6) { width: 10%; }
+.match-stats table.with-luck th:nth-child(7) { width: 12%; }
+.match-stats table:not(.with-luck) th:nth-child(1) { width: 34%; }
+.match-stats .stats-party { display: block; overflow: hidden; text-overflow: ellipsis; }
+.match-stats th { text-align: left; font-weight: 800; font-size: 11px; color: #6b6380; padding: 2px 4px 2px 0; }
+.match-stats td { padding: 3px 4px 3px 0; font-variant-numeric: tabular-nums; }
 .match-stats td.good { color: #2f8f4a; font-weight: 900; }
 .match-stats td.bad { color: #c0392b; font-weight: 900; }
 .match-stats tr.you td:first-child { font-weight: 900; }
@@ -7070,3 +7103,4 @@
   .hex-toggle button { padding: 0 8px; font-size: 12px; border-left-width: 2px; }
   .hex-toggle button:first-of-type { border-left: 0; }
 }
+.match-stats th:first-child, .match-stats td:first-child { padding-right: 10px; }

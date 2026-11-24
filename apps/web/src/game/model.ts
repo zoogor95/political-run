@@ -25,6 +25,7 @@ import {
   meterOf,
   moveCost,
   pay,
+  payPlan,
   regionRanking,
   regionSeats,
   trackIds,
@@ -157,13 +158,15 @@ export interface PlanLine {
 export function planLines(state: GameState, plan: Plan, viewer: string): PlanLine[] {
   const payer = plannedPlayer(state, plan, viewer);
   const order = trackIds(pack);
-  return Object.entries(plan.steps ?? {})
+  const lines = Object.entries(plan.steps ?? {})
     .sort(([a], [b]) => order.indexOf(a) - order.indexOf(b))
     .map(([trackId, to]) => {
       const from = meterOf(state, trackId, viewer).steps;
-      const cost = moveCost(pack, payer, trackId, from, to);
-      return { trackId, from, to, cost, paidFrom: pay(pack, payer, trackId, cost) };
+      return { trackId, from, to, cost: moveCost(pack, payer, trackId, from, to) };
     });
+  // The same share-out the engine makes for the whole plan; when the plan can't be paid, each line is paid as far as the money allows.
+  const exact = payPlan(pack, payer, lines.map((l): [string, number] => [l.trackId, l.cost]));
+  return lines.map((l) => ({ ...l, paidFrom: exact ? exact[l.trackId]! : pay(pack, payer, l.trackId, l.cost) }));
 }
 
 /** Board colours from the match: each region in its leader's shade for their pips, pip bars for the top three. */

@@ -119,6 +119,25 @@ describe("income", () => {
 });
 
 describe("spending", () => {
+  it("shares the money out exactly when the usual order would strand it: a region must not use up the national wallet a national meter needs", () => {
+    const s = newMatch();
+    const a = s.players[0]!;
+    a.money = 0;
+    // Mainland money (40K) can pay only North, South and City; Trade unions money (30K) can pay anything. The usual order
+    // takes the smaller balance first, so North and South would drain the Trade unions wallet and leave its own meter unpaid.
+    a.wallets = { capital: 0, mainland: 40_000, unions: 30_000 };
+    const plan = { steps: { north: 1, south: 1, unions: 1 } };
+    expect(validatePlan(pack, s, "a", plan)).toEqual([]);
+    const moved = resolveTurn(pack, s, { a: plan }).events.filter((e) => e.type === "moved");
+    const paid = Object.fromEntries(moved.map((e) => [e.regionId, e.paidFrom]));
+    expect(paid.unions).toEqual({ unions: 30_000 });
+    expect(paid.north).toEqual({ mainland: 10_000 });
+    expect(paid.south).toEqual({ mainland: 10_000 });
+    // And a plan that really can't be paid is still refused.
+    a.wallets = { capital: 0, mainland: 10_000, unions: 30_000 };
+    expect(validatePlan(pack, s, "a", { steps: { north: 1, south: 1, unions: 1 } }).map((i) => i.code)).toContain("not_enough_money");
+  });
+
   it("pays from eligible group wallets, smallest balance first, then base money", () => {
     const s = newMatch();
     const a = s.players[0]!;
