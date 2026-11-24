@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Background: INC Cyan Blue -->
+  <circle cx="60" cy="60" r="56" fill="#19AAED"/>
+  <circle cx="60" cy="60" r="53" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Shoulders & Signature White Kurta/T-shirt -->
+  <path d="M 18 108 C 24 88 40 82 60 82 C 80 82 96 88 102 108 C 92 116 77 118 60 118 C 43 118 28 116 18 108 Z" fill="#F8FAFC"/>
+  <!-- White V/Collar Placket -->
+  <polygon points="54,82 60,94 66,82" fill="#E2E8F0"/>
+  <line x1="60" y1="94" x2="60" y2="108" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Neck -->
+  <rect x="52" y="68" width="16" height="16" fill="#D7976B"/>
+
+  <!-- Ears -->
+  <ellipse cx="37" cy="54" rx="4" ry="7" fill="#E2A67A"/>
+  <ellipse cx="83" cy="54" rx="4" ry="7" fill="#E2A67A"/>
+
+  <!-- Head Base -->
+  <ellipse cx="60" cy="51" rx="20" ry="22" fill="#EEB68B"/>
+
+  <!-- Dark Wavy Hair with touch of grey -->
+  <path d="M 37 46 C 34 28 44 21 60 21 C 76 21 86 28 83 46 C 80 30 71 25 60 25 C 49 25 40 30 37 46 Z" fill="#1E293B"/>
+  <path d="M 39 36 C 44 26 53 23 63 24 C 73 25 80 30 81 38 C 76 28 68 26 60 26 C 50 26 43 29 39 36 Z" fill="#334155"/>
+  <!-- Sideburns blending into beard -->
+  <path d="M 36 44 C 36 50 38 56 40 60 C 39 55 38 50 38 44 Z" fill="#334155"/>
+  <path d="M 84 44 C 84 50 82 56 80 60 C 81 55 82 50 82 44 Z" fill="#334155"/>
+
+  <!-- Strong Eyebrows -->
+  <path d="M 45 44 Q 51 42 56 45" stroke="#0F172A" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <path d="M 75 44 Q 69 42 64 45" stroke="#0F172A" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+
+  <!-- Focused Brown Eyes -->
+  <circle cx="50" cy="49" r="2.3" fill="#0F172A"/>
+  <circle cx="70" cy="49" r="2.3" fill="#0F172A"/>
+  <circle cx="49" cy="48" r="0.7" fill="#FFFFFF"/>
+  <circle cx="69" cy="48" r="0.7" fill="#FFFFFF"/>
+
+  <!-- Straight Nose -->
+  <path d="M 60 45 L 58 57 L 63 57" stroke="#C48356" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+
+  <!-- Signature Salt-and-Pepper Full Beard (Yatra look) -->
+  <!-- Mustache -->
+  <path d="M 50 62 Q 60 65 70 62 Q 60 60 50 62 Z" fill="#334155"/>
+  <!-- Full Beard encompassing jaw & chin -->
+  <path d="M 39 56 C 39 74 46 82 60 82 C 74 82 81 74 81 56 C 78 66 74 74 67 76 C 63 77 57 77 53 76 C 46 74 42 66 39 56 Z" fill="#334155"/>
+  <!-- Salt/Grey Highlights in Beard -->
+  <path d="M 43 66 C 47 74 54 78 60 78 C 66 78 73 74 77 66 C 73 71 67 74 60 74 C 53 74 47 71 43 66 Z" fill="#94A3B8"/>
+  <path d="M 54 76 Q 60 79 66 76" stroke="#E2E8F0" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+
+  <!-- Warm Smile within beard -->
+  <path d="M 53 66 Q 60 68 67 66" stroke="#DC2626" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+</svg>

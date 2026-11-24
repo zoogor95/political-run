@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Background: JD(U) Green -->
+  <circle cx="60" cy="60" r="56" fill="#138808"/>
+  <circle cx="60" cy="60" r="53" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Shoulders & Pure White Khadi Kurta -->
+  <path d="M 18 108 C 24 88 40 82 60 82 C 80 82 96 88 102 108 C 92 116 77 118 60 118 C 43 118 28 116 18 108 Z" fill="#F8FAFC"/>
+  <!-- Kurta Button Placket -->
+  <polygon points="56,82 60,94 64,82" fill="#E2E8F0"/>
+  <line x1="60" y1="84" x2="60" y2="118" stroke="#CBD5E1" stroke-width="1.8"/>
+  <circle cx="60" cy="92" r="1.2" fill="#94A3B8"/>
+  <circle cx="60" cy="102" r="1.2" fill="#94A3B8"/>
+
+  <!-- Slender Neck -->
+  <rect x="52" y="68" width="16" height="16" fill="#D7976B"/>
+
+  <!-- Ears -->
+  <ellipse cx="36" cy="54" rx="4" ry="7.5" fill="#E2A67A"/>
+  <ellipse cx="84" cy="54" rx="4" ry="7.5" fill="#E2A67A"/>
+
+  <!-- Head: Seasoned, calculating statesman face -->
+  <ellipse cx="60" cy="52" rx="20" ry="22" fill="#EEB68B"/>
+
+  <!-- Short Receding White/Grey Hair -->
+  <path d="M 36 48 C 34 32 44 22 60 22 C 76 22 86 32 84 48 C 81 36 73 28 60 28 C 47 28 39 36 36 48 Z" fill="#CBD5E1"/>
+  <path d="M 38 40 C 42 30 51 26 60 26 C 69 26 78 30 82 40 C 76 32 68 29 60 29 C 52 29 44 32 38 40 Z" fill="#F1F5F9"/>
+
+  <!-- Thin Eyebrows (Grey) -->
+  <path d="M 44 44 Q 50 42 56 45" stroke="#94A3B8" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <path d="M 76 44 Q 70 42 64 45" stroke="#94A3B8" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+
+  <!-- Shrewd Eyes -->
+  <circle cx="50" cy="49" r="2.2" fill="#1E293B"/>
+  <circle cx="70" cy="49" r="2.2" fill="#1E293B"/>
+
+  <!-- Signature Spectacles (Metal Rimmed) -->
+  <rect x="43" y="44" width="14" height="11" rx="3" fill="none" stroke="#475569" stroke-width="1.5"/>
+  <rect x="63" y="44" width="14" height="11" rx="3" fill="none" stroke="#475569" stroke-width="1.5"/>
+  <line x1="57" y1="49" x2="63" y2="49" stroke="#475569" stroke-width="1.5"/>
+  <line x1="36" y1="48" x2="43" y2="48" stroke="#475569" stroke-width="1.2"/>
+  <line x1="77" y1="48" x2="84" y2="48" stroke="#475569" stroke-width="1.2"/>
+
+  <!-- Straight Prominent Nose -->
+  <path d="M 60 45 L 58 57 L 63 57" stroke="#C48356" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+
+  <!-- Light White Stubble & Mustache -->
+  <path d="M 50 63 Q 60 65 70 63" stroke="#F1F5F9" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- Light stubble on chin -->
+  <path d="M 52 72 Q 60 74 68 72" stroke="#E2E8F0" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+
+  <!-- Shrewd, subtle smile -->
+  <path d="M 53 66 Q 60 67 67 66" stroke="#991B1B" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Background: Deep Saffron -->
+  <circle cx="60" cy="60" r="56" fill="#F97316"/>
+  <circle cx="60" cy="60" r="53" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Shoulders & Saffron Monastic Robes -->
+  <path d="M 18 108 C 24 88 40 80 60 80 C 80 80 96 88 102 108 C 92 116 77 118 60 118 C 43 118 28 116 18 108 Z" fill="#EA580C"/>
+  <!-- Draped Saffron Shawl / Angavastram -->
+  <path d="M 34 82 C 45 92 75 92 86 82 L 94 105 C 80 112 40 112 26 105 Z" fill="#C2410C"/>
+
+  <!-- Neck -->
+  <rect x="52" y="66" width="16" height="17" fill="#C6865A"/>
+
+  <!-- Distinctive Gold Kundal Earrings -->
+  <circle cx="34" cy="58" r="4.5" fill="none" stroke="#FBBF24" stroke-width="2.2"/>
+  <circle cx="86" cy="58" r="4.5" fill="none" stroke="#FBBF24" stroke-width="2.2"/>
+
+  <!-- Ears -->
+  <ellipse cx="36" cy="52" rx="4" ry="7" fill="#D39266"/>
+  <ellipse cx="84" cy="52" rx="4" ry="7" fill="#D39266"/>
+
+  <!-- Shaven Head (Smooth Dome) -->
+  <ellipse cx="60" cy="48" rx="21" ry="24" fill="#DFA074"/>
+  <path d="M 41 46 C 41 28 50 21 60 21 C 70 21 79 28 79 46 C 79 66 73 75 60 75 C 47 75 41 66 41 46 Z" fill="#DFA074"/>
+  <!-- Shaved head sheen -->
+  <ellipse cx="56" cy="30" rx="9" ry="4" fill="#E8B289" opacity="0.6"/>
+
+  <!-- Tilak (Red Tripundra / Urdhva Pundra mark on forehead) -->
+  <path d="M 57 28 L 60 38 L 63 28 Z" fill="#DC2626"/>
+  <circle cx="60" cy="40" r="1.5" fill="#FDE047"/>
+
+  <!-- Eyebrows (Strong, arched) -->
+  <path d="M 44 44 Q 50 41 56 44" stroke="#1E293B" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <path d="M 76 44 Q 70 41 64 44" stroke="#1E293B" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+
+  <!-- Piercing Eyes -->
+  <circle cx="50" cy="49" r="2.4" fill="#0F172A"/>
+  <circle cx="70" cy="49" r="2.4" fill="#0F172A"/>
+  <circle cx="49" cy="48" r="0.7" fill="#FFFFFF"/>
+  <circle cx="69" cy="48" r="0.7" fill="#FFFFFF"/>
+
+  <!-- Aquiline Nose -->
+  <path d="M 60 46 L 58 58 L 63 58" stroke="#B47246" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+
+  <!-- Clean-shaven, Firm Resolute Lips -->
+  <path d="M 52 66 Q 60 67 68 66" stroke="#991B1B" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <!-- Chin crease -->
+  <path d="M 56 71 Q 60 72 64 71" stroke="#B47246" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+</svg>

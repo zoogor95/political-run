@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Background: BJP Saffron -->
+  <circle cx="60" cy="60" r="56" fill="#FF9933"/>
+  <circle cx="60" cy="60" r="53" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Shoulders & Dark Bandhgala / Closed Collar Jacket -->
+  <path d="M 18 108 C 24 88 40 80 60 80 C 80 80 96 88 102 108 C 92 116 77 118 60 118 C 43 118 28 116 18 108 Z" fill="#1E293B"/>
+  <!-- Mandarin Collar with Gold Button -->
+  <rect x="52" y="76" width="16" height="8" rx="2" fill="#0F172A"/>
+  <circle cx="60" cy="80" r="1.3" fill="#FBBF24"/>
+  <line x1="60" y1="84" x2="60" y2="118" stroke="#0F172A" stroke-width="1.8"/>
+  <circle cx="60" cy="92" r="1.2" fill="#FBBF24"/>
+  <circle cx="60" cy="102" r="1.2" fill="#FBBF24"/>
+  <!-- Saffron Pocket Square -->
+  <polygon points="36,92 40,86 44,92" fill="#F97316"/>
+  <line x1="34" y1="92" x2="46" y2="92" stroke="#475569" stroke-width="1.5"/>
+
+  <!-- Neck -->
+  <rect x="52" y="66" width="16" height="14" fill="#D7986E"/>
+
+  <!-- Ears with elder lobes -->
+  <ellipse cx="36" cy="54" rx="4" ry="7.5" fill="#E2A67C"/>
+  <ellipse cx="84" cy="54" rx="4" ry="7.5" fill="#E2A67C"/>
+
+  <!-- Head Base: Distinguished round statesman face -->
+  <ellipse cx="60" cy="52" rx="21" ry="22" fill="#EEB58D"/>
+  <!-- Prominent double chin / jowls -->
+  <path d="M 44 65 C 44 76 50 78 60 78 C 70 78 76 76 76 65" stroke="#C48356" stroke-width="1.6" fill="none"/>
+
+  <!-- Signature White/Silver Hair (Neatly parted and swept sideways) -->
+  <path d="M 36 46 C 34 28 46 20 60 20 C 74 20 86 28 84 46 C 81 33 72 26 60 26 C 48 26 39 33 36 46 Z" fill="#CBD5E1"/>
+  <path d="M 38 38 C 42 27 52 23 62 23 C 72 23 80 27 82 38 C 76 29 68 26 60 26 C 50 26 43 29 38 38 Z" fill="#F1F5F9"/>
+  <!-- Side hair waves -->
+  <path d="M 35 44 C 34 52 36 58 39 61 C 38 56 37 50 37 44 Z" fill="#F1F5F9"/>
+  <path d="M 85 44 C 86 52 84 58 81 61 C 82 56 83 50 83 44 Z" fill="#F1F5F9"/>
+
+  <!-- Soft curved eyebrows -->
+  <path d="M 44 44 Q 50 42 56 45" stroke="#94A3B8" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <path d="M 76 44 Q 70 42 64 45" stroke="#94A3B8" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+
+  <!-- Warm, oratory expressive eyes with crinkles -->
+  <circle cx="50" cy="49" r="2.2" fill="#1E293B"/>
+  <circle cx="70" cy="49" r="2.2" fill="#1E293B"/>
+  <path d="M 44 51 Q 46 54 44 56" stroke="#C48356" stroke-width="1.2" fill="none"/>
+  <path d="M 76 51 Q 74 54 76 56" stroke="#C48356" stroke-width="1.2" fill="none"/>
+
+  <!-- Straight dignified nose -->
+  <path d="M 60 45 L 58 57 L 63 57" stroke="#C48356" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+
+  <!-- Poetic, gently smiling clean-shaven lips -->
+  <path d="M 52 65 Q 60 68 68 65" stroke="#A8433C" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+</svg>

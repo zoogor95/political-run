@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Background: TDP Yellow -->
+  <circle cx="60" cy="60" r="56" fill="#F7B500"/>
+  <circle cx="60" cy="60" r="53" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Shoulders: Signature Bright Yellow TDP Shirt -->
+  <path d="M 18 108 C 24 88 40 82 60 82 C 80 82 96 88 102 108 C 92 116 77 118 60 118 C 43 118 28 116 18 108 Z" fill="#EAB308"/>
+  <!-- Shirt Collar -->
+  <polygon points="46,82 54,94 60,84 66,94 74,82" fill="#CA8A04"/>
+  <line x1="60" y1="84" x2="60" y2="118" stroke="#A16207" stroke-width="1.8"/>
+  <circle cx="60" cy="92" r="1.2" fill="#FEF08A"/>
+  <circle cx="60" cy="102" r="1.2" fill="#FEF08A"/>
+
+  <!-- Neck -->
+  <rect x="52" y="68" width="16" height="16" fill="#D7976B"/>
+
+  <!-- Ears -->
+  <ellipse cx="36" cy="54" rx="4" ry="7.5" fill="#E2A67A"/>
+  <ellipse cx="84" cy="54" rx="4" ry="7.5" fill="#E2A67A"/>
+
+  <!-- Head Base -->
+  <ellipse cx="60" cy="52" rx="20" ry="22" fill="#EEB68B"/>
+
+  <!-- Grey/Black Hair with Volume -->
+  <path d="M 36 46 C 34 30 45 22 60 22 C 75 22 86 30 84 46 C 81 33 72 26 60 26 C 48 26 39 33 36 46 Z" fill="#334155"/>
+  <path d="M 38 38 C 42 28 52 25 62 25 C 72 25 80 29 82 38 C 76 30 68 28 60 28 C 50 28 43 31 38 38 Z" fill="#64748B"/>
+
+  <!-- Eyebrows -->
+  <path d="M 44 44 Q 50 42 56 45" stroke="#1E293B" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <path d="M 76 44 Q 70 42 64 45" stroke="#1E293B" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+
+  <!-- Alert Visionary Eyes -->
+  <circle cx="50" cy="49" r="2.2" fill="#0F172A"/>
+  <circle cx="70" cy="49" r="2.2" fill="#0F172A"/>
+
+  <!-- Signature Spectacles -->
+  <rect x="42" y="44" width="15" height="11" rx="3" fill="none" stroke="#334155" stroke-width="1.6"/>
+  <rect x="63" y="44" width="15" height="11" rx="3" fill="none" stroke="#334155" stroke-width="1.6"/>
+  <line x1="57" y1="49" x2="63" y2="49" stroke="#334155" stroke-width="1.5"/>
+  <line x1="36" y1="48" x2="42" y2="48" stroke="#334155" stroke-width="1.3"/>
+  <line x1="78" y1="48" x2="84" y2="48" stroke="#334155" stroke-width="1.3"/>
+
+  <!-- Nose -->
+  <path d="M 60 45 L 58 57 L 63 57" stroke="#C48356" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+
+  <!-- ICONIC FRENCH BEARD / GOATEE & MUSTACHE (Grey & Black) -->
+  <path d="M 49 61 Q 60 64 71 61 Q 65 65 60 65 Q 55 65 49 61 Z" fill="#334155"/>
+  <!-- Goatee around mouth connecting to chin -->
+  <path d="M 52 64 C 50 72 54 78 60 78 C 66 78 70 72 68 64 C 65 69 63 71 60 71 C 57 71 55 69 52 64 Z" fill="#475569"/>
+  <!-- Salt & pepper highlights in goatee -->
+  <path d="M 55 74 Q 60 76 65 74" stroke="#CBD5E1" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+  <!-- Smile in goatee -->
+  <path d="M 54 66 Q 60 68 66 66" stroke="#991B1B" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+</svg>

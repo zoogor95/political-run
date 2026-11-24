@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Background: BJP Saffron -->
+  <circle cx="60" cy="60" r="56" fill="#FF9933"/>
+  <circle cx="60" cy="60" r="53" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Shoulders: Modi Vest (Maroon/Navy) over White Kurta -->
+  <path d="M 18 108 C 24 90 38 82 60 82 C 82 82 96 90 102 108 C 92 116 77 118 60 118 C 43 118 28 116 18 108 Z" fill="#881337"/>
+  <!-- White Kurta Inner & Collar -->
+  <path d="M 48 82 L 60 96 L 72 82 Z" fill="#FFFFFF"/>
+  <polygon points="56,82 60,94 64,82" fill="#E2E8F0"/>
+  <!-- Modi Jacket Mandarin Collar -->
+  <rect x="50" y="78" width="20" height="7" rx="2" fill="#9F1239"/>
+  <circle cx="60" cy="81.5" r="1" fill="#FDE047"/>
+  <line x1="60" y1="85" x2="60" y2="118" stroke="#701A75" stroke-width="1.5"/>
+  <circle cx="60" cy="92" r="1.2" fill="#FFFFFF"/>
+  <circle cx="60" cy="102" r="1.2" fill="#FFFFFF"/>
+  <circle cx="60" cy="112" r="1.2" fill="#FFFFFF"/>
+
+  <!-- Neck -->
+  <rect x="52" y="68" width="16" height="14" fill="#D99B72"/>
+
+  <!-- Ears -->
+  <ellipse cx="37" cy="54" rx="4" ry="7" fill="#E2A67E"/>
+  <ellipse cx="83" cy="54" rx="4" ry="7" fill="#E2A67E"/>
+
+  <!-- Head Base -->
+  <ellipse cx="60" cy="52" rx="21" ry="23" fill="#EEB790"/>
+
+  <!-- Distinctive White Hair (Neatly groomed, swept back & sides) -->
+  <path d="M 37 48 C 34 32 44 21 60 21 C 76 21 86 32 83 48 C 80 34 72 26 60 26 C 48 26 40 34 37 48 Z" fill="#E2E8F0"/>
+  <path d="M 40 40 C 43 28 51 24 60 24 C 69 24 77 28 80 40 C 76 30 69 27 60 27 C 51 27 44 30 40 40 Z" fill="#F8FAFC"/>
+  <!-- Sideburns -->
+  <path d="M 36 46 C 36 53 38 58 40 60 C 39 55 38 50 38 46 Z" fill="#E2E8F0"/>
+  <path d="M 84 46 C 84 53 82 58 80 60 C 81 55 82 50 82 46 Z" fill="#E2E8F0"/>
+
+  <!-- Eyebrows (White/Silver) -->
+  <path d="M 44 45 Q 50 43 56 46" stroke="#F1F5F9" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M 76 45 Q 70 43 64 46" stroke="#F1F5F9" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+  <!-- Eyes -->
+  <circle cx="50" cy="50" r="2.2" fill="#1E293B"/>
+  <circle cx="70" cy="50" r="2.2" fill="#1E293B"/>
+
+  <!-- Signature Rimless/Wire Glasses -->
+  <rect x="43" y="45" width="14" height="10" rx="3" fill="none" stroke="#64748B" stroke-width="1.3"/>
+  <rect x="63" y="45" width="14" height="10" rx="3" fill="none" stroke="#64748B" stroke-width="1.3"/>
+  <line x1="57" y1="49" x2="63" y2="49" stroke="#64748B" stroke-width="1.3"/>
+  <line x1="38" y1="48" x2="43" y2="48" stroke="#64748B" stroke-width="1.2"/>
+  <line x1="77" y1="48" x2="82" y2="48" stroke="#64748B" stroke-width="1.2"/>
+
+  <!-- Nose -->
+  <path d="M 60 48 L 58 59 L 63 59" stroke="#C48356" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+  <!-- Signature White Trimmed Beard and Mustache -->
+  <!-- Mustache -->
+  <path d="M 50 63 Q 60 67 70 63 Q 60 61 50 63 Z" fill="#F8FAFC"/>
+  <!-- Full Trimmed White Beard Covering Jaw & Chin -->
+  <path d="M 40 58 C 40 73 47 80 60 80 C 73 80 80 73 80 58 C 77 65 74 72 68 74 C 64 75 56 75 52 74 C 46 72 43 65 40 58 Z" fill="#F8FAFC"/>
+  <path d="M 44 65 C 47 73 53 76 60 76 C 67 76 73 73 76 65 C 72 70 66 73 60 73 C 54 73 48 70 44 65 Z" fill="#E2E8F0"/>
+  <!-- Smile in beard -->
+  <path d="M 54 67 Q 60 69 66 67" stroke="#A8433C" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+</svg>

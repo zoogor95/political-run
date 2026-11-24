@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Background: BJD Deep Green -->
+  <circle cx="60" cy="60" r="56" fill="#0B6623"/>
+  <circle cx="60" cy="60" r="53" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Shoulders & Pristine White Khadi Kurta -->
+  <path d="M 18 108 C 24 88 40 82 60 82 C 80 82 96 88 102 108 C 92 116 77 118 60 118 C 43 118 28 116 18 108 Z" fill="#F8FAFC"/>
+  <!-- Simple Collarless Kurta Placket -->
+  <polygon points="56,82 60,94 64,82" fill="#E2E8F0"/>
+  <line x1="60" y1="84" x2="60" y2="118" stroke="#CBD5E1" stroke-width="1.8"/>
+
+  <!-- Slender Sloping Neck -->
+  <rect x="53" y="66" width="14" height="18" fill="#D7986E"/>
+
+  <!-- Ears with Elder Lobes -->
+  <ellipse cx="36" cy="54" rx="4" ry="7.5" fill="#E2A67C"/>
+  <ellipse cx="84" cy="54" rx="4" ry="7.5" fill="#E2A67C"/>
+
+  <!-- Elongated, Serene Patrician Face -->
+  <ellipse cx="60" cy="52" rx="20" ry="23" fill="#EEB58D"/>
+
+  <!-- Distinctive Wispy White Receding Hair -->
+  <path d="M 37 48 C 34 32 44 23 60 23 C 76 23 86 32 83 48 C 80 36 73 30 60 30 C 47 30 40 36 37 48 Z" fill="#E2E8F0"/>
+  <path d="M 39 40 C 43 32 51 28 60 28 C 69 28 77 32 81 40 C 76 34 68 31 60 31 C 52 31 44 34 39 40 Z" fill="#F8FAFC"/>
+  <!-- Thin wisps at side of ears -->
+  <path d="M 35 48 C 34 54 36 60 38 62 C 37 57 36 52 36 48 Z" fill="#E2E8F0"/>
+  <path d="M 85 48 C 86 54 84 60 82 62 C 83 57 84 52 84 48 Z" fill="#E2E8F0"/>
+
+  <!-- Soft White/Grey Eyebrows -->
+  <path d="M 44 44 Q 50 42 56 45" stroke="#CBD5E1" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <path d="M 76 44 Q 70 42 64 45" stroke="#CBD5E1" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+
+  <!-- Gentle, Enigmatic Calm Eyes -->
+  <circle cx="50" cy="49" r="2.2" fill="#1E293B"/>
+  <circle cx="70" cy="49" r="2.2" fill="#1E293B"/>
+  <!-- Elder eye creases -->
+  <path d="M 44 51 Q 46 54 44 56" stroke="#C48356" stroke-width="1.2" fill="none"/>
+  <path d="M 76 51 Q 74 54 76 56" stroke="#C48356" stroke-width="1.2" fill="none"/>
+
+  <!-- Aquiline Dignified Nose -->
+  <path d="M 60 45 L 58 57 L 63 57" stroke="#C48356" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+
+  <!-- Clean Shaven, Gentle Stoic Smile -->
+  <path d="M 53 66 Q 60 68 67 66" stroke="#991B1B" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- Soft chin definition -->
+  <path d="M 55 72 Q 60 74 65 72" stroke="#C48356" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+</svg>

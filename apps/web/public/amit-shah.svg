@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Background: BJP Saffron -->
+  <circle cx="60" cy="60" r="56" fill="#FF9933"/>
+  <circle cx="60" cy="60" r="53" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Shoulders & Attire: White Kurta with Saffron Angavastram/Shawl -->
+  <path d="M 16 110 C 22 88 40 80 60 80 C 80 80 98 88 104 110 C 93 117 78 119 60 119 C 42 119 27 117 16 110 Z" fill="#F8FAFC"/>
+  <!-- Saffron Border Shawl across left shoulder -->
+  <path d="M 22 96 C 30 84 45 82 52 82 L 44 118 C 30 115 24 106 22 96 Z" fill="#EA580C"/>
+  <line x1="48" y1="84" x2="40" y2="118" stroke="#FDE047" stroke-width="2"/>
+
+  <!-- Wide Neck -->
+  <rect x="50" y="68" width="20" height="16" fill="#D39268"/>
+
+  <!-- Ears -->
+  <ellipse cx="35" cy="54" rx="4.5" ry="7.5" fill="#DC9C72"/>
+  <ellipse cx="85" cy="54" rx="4.5" ry="7.5" fill="#DC9C72"/>
+
+  <!-- Broad Round Face -->
+  <ellipse cx="60" cy="52" rx="23" ry="23" fill="#EAA87E"/>
+
+  <!-- Receding Grey Hair (Bald Dome / Sides only) -->
+  <path d="M 36 50 C 34 36 42 25 60 25 C 78 25 86 36 84 50 C 82 38 74 31 60 31 C 46 31 38 38 36 50 Z" fill="#94A3B8"/>
+  <path d="M 35 48 C 34 56 36 62 38 64 C 37 59 36 53 36 48 Z" fill="#CBD5E1"/>
+  <path d="M 85 48 C 86 56 84 62 82 64 C 83 59 84 53 84 48 Z" fill="#CBD5E1"/>
+
+  <!-- Eyebrows (Dark with grey) -->
+  <path d="M 43 45 Q 49 43 55 46" stroke="#475569" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M 77 45 Q 71 43 65 46" stroke="#475569" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+  <!-- Eyes -->
+  <circle cx="49" cy="50" r="2.2" fill="#1E293B"/>
+  <circle cx="71" cy="50" r="2.2" fill="#1E293B"/>
+
+  <!-- Spectacles (Full Rim) -->
+  <rect x="42" y="44" width="15" height="11" rx="3" fill="none" stroke="#334155" stroke-width="1.6"/>
+  <rect x="63" y="44" width="15" height="11" rx="3" fill="none" stroke="#334155" stroke-width="1.6"/>
+  <line x1="57" y1="49" x2="63" y2="49" stroke="#334155" stroke-width="1.5"/>
+  <line x1="36" y1="48" x2="42" y2="48" stroke="#334155" stroke-width="1.4"/>
+  <line x1="78" y1="48" x2="84" y2="48" stroke="#334155" stroke-width="1.4"/>
+
+  <!-- Broad Nose -->
+  <path d="M 60 48 L 58 60 L 64 60" stroke="#BF7C52" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+
+  <!-- Trimmed Grey/White Beard & Mustache -->
+  <path d="M 50 64 Q 60 67 70 64 Q 60 62 50 64 Z" fill="#E2E8F0"/>
+  <!-- Full Jawline Beard -->
+  <path d="M 38 56 C 38 73 46 80 60 80 C 74 80 82 73 82 56 C 79 66 75 74 68 76 C 64 77 56 77 52 76 C 45 74 41 66 38 56 Z" fill="#F1F5F9"/>
+  <!-- Mouth line -->
+  <path d="M 53 68 Q 60 69 67 68" stroke="#991B1B" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Background: AAP Blue -->
+  <circle cx="60" cy="60" r="56" fill="#0072B8"/>
+  <circle cx="60" cy="60" r="53" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Shoulders & Blue Sweater / Formal Shirt -->
+  <path d="M 18 108 C 24 88 40 82 60 82 C 80 82 96 88 102 108 C 92 116 77 118 60 118 C 43 118 28 116 18 108 Z" fill="#1E3A8A"/>
+  <!-- Shirt Collar peeking out -->
+  <polygon points="50,82 60,94 70,82" fill="#FFFFFF"/>
+  <polygon points="54,82 60,90 66,82" fill="#E2E8F0"/>
+  <!-- Pen in pocket -->
+  <rect x="74" y="94" width="3" height="12" rx="1" fill="#DC2626"/>
+  <line x1="72" y1="94" x2="82" y2="94" stroke="#172554" stroke-width="1.8"/>
+
+  <!-- Neck -->
+  <rect x="52" y="68" width="16" height="16" fill="#D7976B"/>
+
+  <!-- Ears -->
+  <ellipse cx="36" cy="55" rx="4" ry="7" fill="#E2A67A"/>
+  <ellipse cx="84" cy="55" rx="4" ry="7" fill="#E2A67A"/>
+
+  <!-- Face -->
+  <ellipse cx="60" cy="53" rx="20" ry="22" fill="#EEB68B"/>
+
+  <!-- Neat Dark Hair with Side Parting -->
+  <path d="M 36 46 C 34 29 45 22 60 22 C 75 22 86 29 84 46 C 81 33 72 27 60 27 C 48 27 39 33 36 46 Z" fill="#1E293B"/>
+  <path d="M 38 38 C 42 28 52 25 62 25 C 72 25 80 29 82 38 C 76 30 68 28 60 28 C 50 28 43 31 38 38 Z" fill="#334155"/>
+
+  <!-- Eyebrows -->
+  <path d="M 44 45 Q 50 43 56 46" stroke="#0F172A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <path d="M 76 45 Q 70 43 64 46" stroke="#0F172A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+
+  <!-- Focused Eyes -->
+  <circle cx="50" cy="50" r="2.2" fill="#0F172A"/>
+  <circle cx="70" cy="50" r="2.2" fill="#0F172A"/>
+
+  <!-- Signature Rectangular Spectacles (Dark Rimmed) -->
+  <rect x="42" y="44" width="15" height="12" rx="3" fill="none" stroke="#0F172A" stroke-width="1.8"/>
+  <rect x="63" y="44" width="15" height="12" rx="3" fill="none" stroke="#0F172A" stroke-width="1.8"/>
+  <line x1="57" y1="49" x2="63" y2="49" stroke="#0F172A" stroke-width="1.8"/>
+  <line x1="36" y1="48" x2="42" y2="48" stroke="#0F172A" stroke-width="1.4"/>
+  <line x1="78" y1="48" x2="84" y2="48" stroke="#0F172A" stroke-width="1.4"/>
+
+  <!-- Nose -->
+  <path d="M 60 47 L 58 59 L 63 59" stroke="#C48356" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+
+  <!-- ICONIC THICK BUSHY DARK MUSTACHE -->
+  <path d="M 47 62 Q 60 67 73 62 Q 66 68 60 68 Q 54 68 47 62 Z" fill="#0F172A"/>
+
+  <!-- Earnest, common-man mouth line -->
+  <path d="M 52 70 Q 60 71 68 70" stroke="#991B1B" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+</svg>

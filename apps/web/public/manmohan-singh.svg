@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Background: INC Cyan Blue -->
+  <circle cx="60" cy="60" r="56" fill="#19AAED"/>
+  <circle cx="60" cy="60" r="53" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Shoulders & Dark Blue / Charcoal Bandhgala -->
+  <path d="M 18 108 C 24 88 40 80 60 80 C 80 80 96 88 102 108 C 92 116 77 118 60 118 C 43 118 28 116 18 108 Z" fill="#1E293B"/>
+  <rect x="52" y="77" width="16" height="7" rx="2" fill="#0F172A"/>
+  <circle cx="60" cy="80.5" r="1.2" fill="#FBBF24"/>
+  <line x1="60" y1="84" x2="60" y2="118" stroke="#0F172A" stroke-width="1.6"/>
+  <circle cx="60" cy="92" r="1.2" fill="#FBBF24"/>
+  <circle cx="60" cy="102" r="1.2" fill="#FBBF24"/>
+
+  <!-- Neck covered by beard -->
+  <rect x="52" y="68" width="16" height="14" fill="#D39268"/>
+
+  <!-- Ears covered / tucked by Turban -->
+  <ellipse cx="37" cy="56" rx="3.5" ry="6" fill="#DFA076"/>
+  <ellipse cx="83" cy="56" rx="3.5" ry="6" fill="#DFA076"/>
+
+  <!-- Head Base -->
+  <ellipse cx="60" cy="54" rx="20" ry="21" fill="#ECAE84"/>
+
+  <!-- ICONIC LIGHT BLUE SIKH TURBAN (DASTAR) -->
+  <!-- Turban Cone & Folds -->
+  <path d="M 32 44 C 30 26 42 15 60 15 C 78 15 90 26 88 44 C 84 46 80 47 78 45 C 74 38 68 33 60 33 C 52 33 46 38 42 45 C 40 47 36 46 32 44 Z" fill="#38BDF8"/>
+  <path d="M 33 42 C 38 27 48 20 60 20 C 72 20 82 27 87 42 C 80 34 71 28 60 28 C 49 28 40 34 33 42 Z" fill="#0284C7"/>
+  <!-- Central Peak Fold (Pugg) -->
+  <path d="M 46 38 L 60 24 L 74 38 L 60 34 Z" fill="#7DD3FC"/>
+  <!-- Turban rim wrap around forehead -->
+  <path d="M 36 43 Q 60 34 84 43 Q 60 38 36 43 Z" fill="#0369A1"/>
+
+  <!-- Gentle Eyebrows (White) -->
+  <path d="M 45 44 Q 50 42 55 45" stroke="#F1F5F9" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <path d="M 75 44 Q 70 42 65 45" stroke="#F1F5F9" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+
+  <!-- Gentle, Intellectual Eyes -->
+  <circle cx="50" cy="49" r="2.2" fill="#1E293B"/>
+  <circle cx="70" cy="49" r="2.2" fill="#1E293B"/>
+
+  <!-- Signature Spectacles -->
+  <rect x="43" y="44" width="14" height="11" rx="3" fill="none" stroke="#475569" stroke-width="1.4"/>
+  <rect x="63" y="44" width="14" height="11" rx="3" fill="none" stroke="#475569" stroke-width="1.4"/>
+  <line x1="57" y1="49" x2="63" y2="49" stroke="#475569" stroke-width="1.4"/>
+  <line x1="37" y1="48" x2="43" y2="48" stroke="#475569" stroke-width="1.2"/>
+  <line x1="77" y1="48" x2="83" y2="48" stroke="#475569" stroke-width="1.2"/>
+
+  <!-- Nose -->
+  <path d="M 60 46 L 58 57 L 63 57" stroke="#C48356" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+  <!-- ICONIC WHITE FLOWING SIKH BEARD AND MUSTACHE -->
+  <!-- Mustache neatly combed sideways -->
+  <path d="M 48 61 Q 60 64 72 61 Q 60 59 48 61 Z" fill="#FFFFFF"/>
+  <!-- Full flowing white beard -->
+  <path d="M 38 52 C 38 72 45 83 60 83 C 75 83 82 72 82 52 C 78 64 74 74 67 76 C 63 77 57 77 53 76 C 46 74 42 64 38 52 Z" fill="#FFFFFF"/>
+  <path d="M 44 65 C 48 76 54 80 60 80 C 66 80 72 76 76 65 C 72 72 66 76 60 76 C 54 76 48 72 44 65 Z" fill="#F1F5F9"/>
+
+  <!-- Gentle calm expression -->
+  <path d="M 54 65 Q 60 66 66 65" stroke="#991B1B" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+</svg>

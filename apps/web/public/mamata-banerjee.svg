@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Background: AITC Green/Teal -->
+  <circle cx="60" cy="60" r="56" fill="#20B2AA"/>
+  <circle cx="60" cy="60" r="53" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Shoulders: Iconic Simple White Cotton Tant Saree -->
+  <path d="M 18 108 C 24 90 40 84 60 84 C 80 84 96 90 102 108 C 92 116 77 118 60 118 C 43 118 28 116 18 108 Z" fill="#F8FAFC"/>
+  <!-- Thin Green Saree Border on shoulder -->
+  <path d="M 24 104 C 34 88 50 86 60 86 L 56 118 C 40 116 28 110 24 104 Z" fill="#15803D"/>
+  <line x1="28" y1="102" x2="58" y2="86" stroke="#22C55E" stroke-width="2"/>
+
+  <!-- Neck -->
+  <rect x="53" y="68" width="14" height="18" fill="#DCA078"/>
+
+  <!-- Face -->
+  <ellipse cx="60" cy="54" rx="19" ry="20" fill="#EBB089"/>
+
+  <!-- ICONIC WHITE SAREE PALLU OVER HEAD (Covering hair/ears) -->
+  <path d="M 33 58 C 30 38 40 24 60 24 C 80 24 90 38 87 58 C 84 46 80 34 60 34 C 40 34 36 46 33 58 Z" fill="#F8FAFC"/>
+  <path d="M 31 56 C 29 36 41 22 60 22 C 79 22 91 36 89 56 C 88 42 80 30 60 30 C 40 30 32 42 31 56 Z" fill="#F1F5F9"/>
+  <!-- Green Border running along the head pallu -->
+  <path d="M 33 56 C 35 38 44 30 60 30 C 76 30 85 38 87 56" stroke="#16A34A" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+
+  <!-- Eyebrows -->
+  <path d="M 45 46 Q 51 44 56 46" stroke="#334155" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 75 46 Q 69 44 64 46" stroke="#334155" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- Fierce, determined eyes -->
+  <circle cx="50" cy="51" r="2.2" fill="#1E293B"/>
+  <circle cx="70" cy="51" r="2.2" fill="#1E293B"/>
+
+  <!-- Reading Spectacles (Resting on nose) -->
+  <rect x="43" y="47" width="14" height="10" rx="3" fill="none" stroke="#475569" stroke-width="1.4"/>
+  <rect x="63" y="47" width="14" height="10" rx="3" fill="none" stroke="#475569" stroke-width="1.4"/>
+  <line x1="57" y1="52" x2="63" y2="52" stroke="#475569" stroke-width="1.4"/>
+  <line x1="36" y1="50" x2="43" y2="50" stroke="#475569" stroke-width="1.2"/>
+  <line x1="77" y1="50" x2="84" y2="50" stroke="#475569" stroke-width="1.2"/>
+
+  <!-- Nose -->
+  <path d="M 60 48 L 59 59 L 63 59" stroke="#C8855A" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+  <!-- Thin determined, impassioned lips -->
+  <path d="M 52 66 Q 60 67 68 66" stroke="#991B1B" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <!-- Chin -->
+  <path d="M 56 71 Q 60 72 64 71" stroke="#C8855A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+</svg>

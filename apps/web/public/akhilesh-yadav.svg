@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Background: SP Red -->
+  <circle cx="60" cy="60" r="56" fill="#E31E24"/>
+  <circle cx="60" cy="60" r="53" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Shoulders: Black Nehru Jacket over White Kurta -->
+  <path d="M 18 108 C 24 88 40 82 60 82 C 80 82 96 88 102 108 C 92 116 77 118 60 118 C 43 118 28 116 18 108 Z" fill="#18181B"/>
+  <polygon points="52,82 60,94 68,82" fill="#FFFFFF"/>
+  <rect x="52" y="78" width="16" height="7" rx="2" fill="#09090B"/>
+  <line x1="60" y1="85" x2="60" y2="118" stroke="#09090B" stroke-width="1.6"/>
+  <circle cx="60" cy="92" r="1.2" fill="#FFFFFF"/>
+  <circle cx="60" cy="102" r="1.2" fill="#FFFFFF"/>
+
+  <!-- Neck -->
+  <rect x="52" y="68" width="16" height="16" fill="#D7976B"/>
+
+  <!-- Ears -->
+  <ellipse cx="36" cy="55" rx="4" ry="7" fill="#E2A67A"/>
+  <ellipse cx="84" cy="55" rx="4" ry="7" fill="#E2A67A"/>
+
+  <!-- Head Base -->
+  <ellipse cx="60" cy="53" rx="20" ry="21" fill="#EEB68B"/>
+
+  <!-- ICONIC RED SP CAP (LAL TOPI) -->
+  <!-- Red Boat-shaped Gandhi / Socialist Topi -->
+  <path d="M 34 38 L 44 20 L 76 20 L 86 38 Q 60 42 34 38 Z" fill="#B91C1C"/>
+  <path d="M 40 38 L 48 22 L 72 22 L 80 38 Q 60 40 40 38 Z" fill="#DC2626"/>
+  <path d="M 34 38 Q 60 43 86 38" stroke="#991B1B" stroke-width="2.5" fill="none"/>
+
+  <!-- Dark Hair peeking below cap -->
+  <path d="M 35 40 C 34 48 36 54 38 56 C 37 51 36 46 36 40 Z" fill="#1E293B"/>
+  <path d="M 85 40 C 86 48 84 54 82 56 C 83 51 84 46 84 40 Z" fill="#1E293B"/>
+
+  <!-- Eyebrows -->
+  <path d="M 44 46 Q 50 44 56 47" stroke="#0F172A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <path d="M 76 46 Q 70 44 64 47" stroke="#0F172A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+
+  <!-- Friendly Alert Eyes -->
+  <circle cx="50" cy="51" r="2.2" fill="#0F172A"/>
+  <circle cx="70" cy="51" r="2.2" fill="#0F172A"/>
+  <circle cx="49" cy="50" r="0.7" fill="#FFFFFF"/>
+  <circle cx="69" cy="50" r="0.7" fill="#FFFFFF"/>
+
+  <!-- Characteristic Nose -->
+  <path d="M 60 47 L 57 59 L 63 59" stroke="#C48356" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+
+  <!-- Distinctive Dark Mustache -->
+  <path d="M 49 63 Q 60 66 71 63 Q 65 67 60 67 Q 55 67 49 63 Z" fill="#1E293B"/>
+
+  <!-- Warm, charismatic smile -->
+  <path d="M 52 70 Q 60 72 68 70" stroke="#991B1B" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>

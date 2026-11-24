@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Background: DMK Dual Tone (Red top / Black bottom) -->
+  <circle cx="60" cy="60" r="56" fill="#DC2626"/>
+  <path d="M 4 60 A 56 56 0 0 0 116 60 Z" fill="#18181B"/>
+  <circle cx="60" cy="60" r="53" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Shoulders & Crisp White Shirt -->
+  <path d="M 18 108 C 24 88 40 82 60 82 C 80 82 96 88 102 108 C 92 116 77 118 60 118 C 43 118 28 116 18 108 Z" fill="#F8FAFC"/>
+  <!-- Distinctive DMK Red and Black Bordered Angavastram over shoulder -->
+  <path d="M 28 92 C 34 84 44 82 48 82 L 40 118 C 30 116 26 106 28 92 Z" fill="#DC2626"/>
+  <path d="M 34 90 C 38 84 44 82 48 82 L 44 118 C 36 116 34 106 34 90 Z" fill="#18181B"/>
+
+  <!-- Neck -->
+  <rect x="52" y="68" width="16" height="16" fill="#C48356"/>
+
+  <!-- Ears -->
+  <ellipse cx="36" cy="54" rx="4" ry="7" fill="#D39266"/>
+  <ellipse cx="84" cy="54" rx="4" ry="7" fill="#D39266"/>
+
+  <!-- Head Base -->
+  <ellipse cx="60" cy="52" rx="20" ry="22" fill="#E2A276"/>
+
+  <!-- Jet Black Hair with Voluminous Side Sweep -->
+  <path d="M 35 44 C 33 26 44 18 60 18 C 76 18 87 26 85 44 C 82 28 73 23 60 23 C 47 23 38 28 35 44 Z" fill="#09090B"/>
+  <path d="M 36 34 C 42 22 54 19 64 20 C 74 21 82 26 83 36 C 77 25 68 23 60 23 C 49 23 41 27 36 34 Z" fill="#18181B"/>
+  <!-- Signature hairline wave -->
+  <path d="M 40 30 Q 56 22 76 30" stroke="#27272A" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- Strong Eyebrows -->
+  <path d="M 44 44 Q 50 42 56 45" stroke="#09090B" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <path d="M 76 44 Q 70 42 64 45" stroke="#09090B" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+
+  <!-- Sharp, Confident Eyes -->
+  <circle cx="50" cy="49" r="2.3" fill="#09090B"/>
+  <circle cx="70" cy="49" r="2.3" fill="#09090B"/>
+  <circle cx="49" cy="48" r="0.7" fill="#FFFFFF"/>
+  <circle cx="69" cy="48" r="0.7" fill="#FFFFFF"/>
+
+  <!-- Strong Straight Nose -->
+  <path d="M 60 45 L 58 57 L 63 57" stroke="#A86338" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+
+  <!-- SIGNATURE DENSE BLACK MUSTACHE (Curved cleanly along upper lip) -->
+  <path d="M 48 61 Q 60 65 72 61 Q 66 67 60 67 Q 54 67 48 61 Z" fill="#09090B"/>
+
+  <!-- Firm Smiling Expression -->
+  <path d="M 52 69 Q 60 71 68 69" stroke="#991B1B" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- Chin cleft -->
+  <path d="M 56 75 Q 60 76 64 75" stroke="#A86338" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+</svg>
