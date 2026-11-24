@@ -29,11 +29,11 @@ describe("roster characters", () => {
 });
 
 describe("drawn characters", () => {
-  it("every character file is named by a roster politician's id (politicians without one use the built portrait)", async () => {
+  it("every roster politician has a character file named by their id, and every file belongs to a politician", async () => {
     const { readdirSync } = await import("node:fs");
     const ids = new Set(all.map((c) => c.id));
-    const files = readdirSync(new URL("../../public/characters/", import.meta.url)).filter((f) => f.endsWith(".svg"));
-    expect(files.length).toBeGreaterThan(0);
-    for (const f of files) expect(ids.has(f.slice(0, -4)), f).toBe(true);
+    const files = new Set(readdirSync(new URL("../../public/characters/", import.meta.url)).filter((f) => f.endsWith(".svg")).map((f) => f.slice(0, -4)));
+    expect([...ids].filter((id) => !files.has(id))).toEqual([]);
+    expect([...files].filter((f) => !ids.has(f))).toEqual([]);
   });
 });
