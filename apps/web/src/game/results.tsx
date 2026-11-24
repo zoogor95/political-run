@@ -216,11 +216,12 @@ function MatchStats({ game }: { game: GameApi }) {
     <section className="match-stats" data-testid="match-stats">
       <h3>Match stats</h3>
       <div className="stats-scroll">
-        <table className="list">
+        <table className={`list${luck ? " with-luck" : ""}`}>
           <thead>
             <tr>
               <th>Party</th>
-              <th>{presidential() ? "Votes" : "Seats"}</th>
+              <th title={luck ? "Seats the party secured in the count" : undefined}>{luck ? "Secured" : presidential() ? "Votes" : "Seats"}</th>
+              {luck && <th title="Seats the party's pips were worth in the draw (reserved seats included), before luck">Expected</th>}
               <th>Spent</th>
               <th title="Money lost in clashes">Lost</th>
               <th title={`${place} locked`}>Locked</th>
@@ -240,6 +241,7 @@ function MatchStats({ game }: { game: GameApi }) {
                     </span>
                   </td>
                   <td>{result.seats[id] ?? 0}</td>
+                  {l && <td title={`${l.expected.toFixed(1)} general seats from pips${(result.seats[id] ?? 0) - l.actual > 0 ? `, plus ${(result.seats[id] ?? 0) - l.actual} reserved` : ""}`}>{(l.expected + (result.seats[id] ?? 0) - l.actual).toFixed(1)}</td>}
                   <td>{money(p.spent)}</td>
                   <td>{money(lostBy(id))}</td>
                   <td>{lockedBy(id)}</td>
@@ -256,7 +258,7 @@ function MatchStats({ game }: { game: GameApi }) {
         </table>
       </div>
       {luck ? (
-        <p className="small muted">Luck is how far a party's general seats landed above (+) or below (−) the number its pips were worth in the draw.</p>
+        <p className="small muted">Secured is the seats a party won; Expected is what its pips were worth in the draw. Luck is how far the general seats landed above (+) or below (−) that number.</p>
       ) : (
         !presidential() && <p className="small muted">The luck factor was off, so seats followed pips exactly.</p>
       )}

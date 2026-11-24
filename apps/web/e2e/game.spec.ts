@@ -515,6 +515,31 @@ test("the step control stays where it is while you plan: notes appearing above i
   expect(Math.abs((await plus.boundingBox())!.y - y0)).toBeLessThan(1);
 });
 
+test("with eight parties the region card scrolls and the step control stays flush at the foot of the panel, with the money note over it", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "one run is enough");
+  await page.goto("/?seed=1&ai=easy&players=8");
+  await page.waitForFunction(() => Boolean((window as unknown as HookWindow).__game?.ready), null, { timeout: 30_000 });
+  await page.getByTestId("find-region").selectOption("sco");
+  const planner = page.locator(".region-card .planner");
+  await expect(planner).toBeVisible();
+  const gap = await page.evaluate(() => {
+    const p = document.querySelector(".region-card .planner")!.getBoundingClientRect();
+    const panel = document.querySelector(".game-panel")!.getBoundingClientRect();
+    return panel.bottom - p.bottom;
+  });
+  // Only the panel's own border is below it: no strip where the meters scroll past.
+  expect(gap).toBeLessThanOrEqual(6);
+  const y = (await page.getByTestId("step-up").boundingBox())!.y;
+  for (const r of ["lon", "se", "nw", "wm", "ee", "yh", "em"]) {
+    if ((await page.getByTestId("short-money").count()) > 0) break;
+    await page.getByRole("button", { name: "Close" }).click();
+    await page.getByTestId("find-region").selectOption(r);
+    for (let i = 0; i < 2 && !(await page.getByTestId("step-up").isDisabled()); i++) await page.getByTestId("step-up").click();
+  }
+  await expect(page.getByTestId("short-money")).toBeVisible();
+  expect(Math.abs((await page.getByTestId("step-up").boundingBox())!.y - y)).toBeLessThan(1);
+});
+
 test("groups where your leader has a bonus or penalty are marked in the list", async ({ page }) => {
   await start(page);
   await page.getByTestId("tab-groups").click();
@@ -534,6 +559,14 @@ test("the results show every party's match stats, with how lucky each was when t
   const stats = page.getByTestId("match-stats");
   await stats.scrollIntoViewIfNeeded();
   await expect(stats.locator("tbody tr")).toHaveCount(3);
+  // Secured seats against the seats the pips were worth, and every column inside the card (the luck column isn't pushed out).
+  await expect(stats).toContainText("Secured");
+  await expect(stats).toContainText("Expected");
+  const fits = await stats.evaluate((el) => {
+    const box = el.getBoundingClientRect();
+    return [...el.querySelectorAll("th, td")].every((c) => c.getBoundingClientRect().right <= box.right + 1);
+  });
+  expect(fits).toBe(true);
   const cells = await stats.locator('[data-testid^="luck-"]').allTextContents();
   expect(cells).toHaveLength(3);
   for (const c of cells) expect(c).toMatch(/^[+-]?\d+\.\d%$/);

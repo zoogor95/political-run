@@ -61,6 +61,82 @@ export function pay(pack: MapPack, player: PlayerState, trackId: string, amount:
   return paidFrom;
 }
 
+/** Takes an allocation made by payPlan (wallet id, or "base", to amount) out of the player's money, changing the player. */
+export function applyPayment(player: PlayerState, paidFrom: Record<string, number>): void {
+  for (const [id, amount] of Object.entries(paidFrom)) {
+    if (id === "base") player.money -= amount;
+    else player.wallets[id] = (player.wallets[id] ?? 0) - amount;
+  }
+}
+
+/**
+ * How a whole turn's moves are paid, or null when they can't be. Each track is first paid in the usual order (pay):
+ * pack order, smallest group wallet first, then base money. That order can strand money, though: a region may use up a
+ * national group's wallet that only a national meter could have spent, and the plan then looks unaffordable although
+ * every wallet could have been spent somewhere. When that happens the moves are shared out exactly instead, spending as
+ * much group money as possible (so the least base money), by the largest flow from wallets to the tracks they may pay.
+ */
+export function payPlan(pack: MapPack, player: PlayerState, costs: [string, number][]): Record<string, Record<string, number>> | null {
+  const trial = structuredClone(player);
+  const sequential: Record<string, Record<string, number>> = {};
+  let ok = true;
+  for (const [track, cost] of costs) {
+    const paid = pay(pack, trial, track, cost);
+    if (paid === null) {
+      ok = false;
+      break;
+    }
+    sequential[track] = paid;
+  }
+  if (ok) return sequential;
+  return exactPayment(pack, player, costs);
+}
+
+function exactPayment(pack: MapPack, player: PlayerState, costs: [string, number][]): Record<string, Record<string, number>> | null {
+  const wallets = Object.keys(player.wallets).filter((id) => (player.wallets[id] ?? 0) > 0);
+  const n = 2 + wallets.length + costs.length;
+  const SRC = 0, SINK = 1;
+  const wallet = (i: number) => 2 + i;
+  const track = (j: number) => 2 + wallets.length + j;
+  const cap: number[][] = Array.from({ length: n }, () => new Array<number>(n).fill(0));
+  wallets.forEach((id, i) => (cap[SRC]![wallet(i)] = player.wallets[id]!));
+  costs.forEach(([t, cost], j) => {
+    cap[track(j)]![SINK] = cost;
+    const eligible = eligibleWallets(pack, t);
+    wallets.forEach((id, i) => {
+      if (eligible.includes(id)) cap[wallet(i)]![track(j)] = Number.MAX_SAFE_INTEGER;
+    });
+  });
+  const flow: number[][] = Array.from({ length: n }, () => new Array<number>(n).fill(0));
+  // Augmenting paths (breadth first, in a fixed order, so the answer is always the same).
+  for (;;) {
+    const prev = new Array<number>(n).fill(-1);
+    prev[SRC] = SRC;
+    const queue = [SRC];
+    while (queue.length > 0 && prev[SINK] === -1) {
+      const u = queue.shift()!;
+      for (let v = 0; v < n; v++) if (prev[v] === -1 && cap[u]![v]! - flow[u]![v]! > 0) { prev[v] = u; queue.push(v); }
+    }
+    if (prev[SINK] === -1) break;
+    let push = Infinity;
+    for (let v = SINK; v !== SRC; v = prev[v]!) push = Math.min(push, cap[prev[v]!]![v]! - flow[prev[v]!]![v]!);
+    for (let v = SINK; v !== SRC; v = prev[v]!) { flow[prev[v]!]![v]! += push; flow[v]![prev[v]!]! -= push; }
+  }
+  const out: Record<string, Record<string, number>> = {};
+  let base = 0;
+  costs.forEach(([t, cost], j) => {
+    const paid: Record<string, number> = {};
+    let got = 0;
+    wallets.forEach((id, i) => {
+      const f = flow[wallet(i)]![track(j)]!;
+      if (f > 0) { paid[id] = f; got += f; }
+    });
+    if (got < cost) { paid["base"] = cost - got; base += cost - got; }
+    out[t] = paid;
+  });
+  return base <= player.money ? out : null;
+}
+
 export const MAX_PLAYERS = 8;
 
 /**

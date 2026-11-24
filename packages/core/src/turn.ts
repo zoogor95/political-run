@@ -1,5 +1,5 @@
 import { moveCost, playerById } from "./costs.js";
-import { baseIncomeFor, controlChanges, controllers, grantIncome, isRegion, MAX_PLAYERS, pay, trackIds } from "./economy.js";
+import { applyPayment, baseIncomeFor, controlChanges, controllers, grantIncome, isRegion, MAX_PLAYERS, pay, payPlan, trackIds } from "./economy.js";
 import { seedRng } from "./rng.js";
 import { allInContention, inContention, meterOf } from "./standing.js";
 import type { GameState, MapPack, Plan, PlayerSetup, TurnEvent } from "./types.js";
@@ -141,7 +141,7 @@ export function validatePlan(pack: MapPack, state: GameState, playerId: string, 
   payer.members = members.map((candidateId) => ({ candidateId, regionId: null, assignedTurn: null }));
   const tracks = trackIds(pack);
   let total = 0;
-  let short = false;
+  const costs: [string, number][] = [];
   const ordered = Object.entries(plan.steps ?? {}).sort(([a], [b]) => tracks.indexOf(a) - tracks.indexOf(b));
   for (const [regionId, target] of ordered) {
     if (!tracks.includes(regionId)) {
@@ -156,10 +156,10 @@ export function validatePlan(pack: MapPack, state: GameState, playerId: string, 
     else {
       const cost = moveCost(pack, payer, regionId, meter.steps, target);
       total += cost;
-      if (pay(pack, payer, regionId, cost) === null) short = true;
+      costs.push([regionId, cost]);
     }
   }
-  if (short) add("not_enough_money", `This plan costs ${total}, more than the money you can spend in those places`);
+  if (payPlan(pack, payer, costs) === null) add("not_enough_money", `This plan costs ${total}, more than the money you can spend in those places`);
 
   const usedRegions = new Set(player.members.map((m) => m.regionId).filter((r): r is string => r !== null));
   for (const [candidateId, regionId] of Object.entries(plan.assign ?? {})) {
@@ -214,7 +214,14 @@ export function resolveTurn(pack: MapPack, before: GameState, plans: Record<stri
   }
 
   // 2. Paid moves, revealed together, on regions and national group meters. Costs use the start-of-turn steps plus
-  // this turn's picks; each player pays track by track in pack order, matching validatePlan.
+  // this turn's picks. How each player's whole plan is paid is worked out once, exactly as validatePlan does, then taken
+  // track by track in pack order.
+  const payments: Record<string, Record<string, Record<string, number>>> = {};
+  for (const player of state.players) {
+    const steps = plans[player.id]?.steps ?? {};
+    const costs = tracks.filter((t) => steps[t] !== undefined).map((t): [string, number] => [t, moveCost(pack, player, t, meterOf(state, t, player.id).steps, steps[t]!)]);
+    payments[player.id] = payPlan(pack, player, costs) ?? {};
+  }
   for (const region of tracks.map((id) => ({ id }))) {
     const moves = state.players
       .map((p) => ({ player: p, target: plans[p.id]?.steps?.[region.id] }))
@@ -228,7 +235,11 @@ export function resolveTurn(pack: MapPack, before: GameState, plans: Record<stri
       for (const { player } of group) {
         const meter = meterOf(state, region.id, player.id);
         const cost = moveCost(pack, player, region.id, meter.steps, target);
-        paid[player.id] = pay(pack, player, region.id, cost)!;
+        const planned = payments[player.id]?.[region.id];
+        if (planned) {
+          applyPayment(player, planned);
+          paid[player.id] = planned;
+        } else paid[player.id] = pay(pack, player, region.id, cost)!;
         player.spent += cost;
         costs[player.id] = cost;
         meter.entered = true;
