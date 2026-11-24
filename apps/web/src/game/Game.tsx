@@ -3,7 +3,7 @@ import { BoardView } from "@majority-map/board";
 import { controllers, regionSeats, reservedScope } from "@majority-map/core";
 import { board, boardStyles, electionStyles, pack, playerOf, presidential, votesWord } from "./model";
 import { play } from "./audio";
-import { useSettings } from "./settings";
+import { updateSettings, useSettings } from "./settings";
 import { Countdown } from "./Online";
 import { ElectionNightView, type NightPhase } from "./election";
 import { RankCards, ReplayStrip, ResultsBanner, ResultsBar, ResultsPanel } from "./results";
@@ -124,20 +124,21 @@ export function Game({ start, onMenu, onSettings }: { start: GameStart; onMenu: 
     setNightPhase("done");
   }, [night]);
 
+  const hexMode = settings.seatHexes;
   const styles = useMemo(() => {
-    if (onNight) return electionStyles(night.state, night.calls, called);
+    if (onNight) return electionStyles(night.state, night.calls, called, hexMode);
     if (game.stage === "results" && night) {
-      if (replay >= game.boards.length - 1) return electionStyles(night.state, night.calls, night.calls.length);
-      return boardStyles(game.boards[replay]!, {}, null, null);
+      if (replay >= game.boards.length - 1) return electionStyles(night.state, night.calls, night.calls.length, hexMode);
+      return boardStyles(game.boards[replay]!, {}, null, null, null, hexMode);
     }
     // Pass and play: the hand-off screen shows the board but nobody's plan.
-    if (game.stage === "handoff") return boardStyles(game.state, {}, null, null);
-    if (!recapping) return boardStyles(game.state, game.plan, highlight, game.viewer, focusRegions);
-    const before = boardStyles(report.before, {}, null, null);
-    const after = boardStyles(report.after, {}, null, null);
+    if (game.stage === "handoff") return boardStyles(game.state, {}, null, null, null, hexMode);
+    if (!recapping) return boardStyles(game.state, game.plan, highlight, game.viewer, focusRegions, hexMode);
+    const before = boardStyles(report.before, {}, null, null, null, hexMode);
+    const after = boardStyles(report.after, {}, null, null, null, hexMode);
     const shown = new Set(recapRegions.slice(0, recapIndex + 1));
     return Object.fromEntries(board.regions.map((r) => [r.id, shown.has(r.id) ? after[r.id]! : before[r.id]!]));
-  }, [recapping, report, recapRegions, recapIndex, game.state, game.plan, highlight, focusRegions, onNight, night, called, game.stage, game.boards, replay]);
+  }, [recapping, report, recapRegions, recapIndex, game.state, game.plan, highlight, focusRegions, onNight, night, called, game.stage, game.boards, replay, hexMode]);
   const endBreaking = useCallback(() => setBreakingDone(true), []);
 
   // The seat map: regions fill as they are declared; in the results, the replay slider shows the seats each turn's board
@@ -298,6 +299,16 @@ export function Game({ start, onMenu, onSettings }: { start: GameStart; onMenu: 
                   ⤢
                 </button>
               )}
+            </div>
+          )}
+          {!showSeats && (
+            <div className="hex-toggle" role="radiogroup" aria-label="Seat hexes on the board" data-testid="hex-toggle">
+              <span>Seats</span>
+              {(["leader", "split", "off"] as const).map((m) => (
+                <button key={m} type="button" role="radio" aria-checked={hexMode === m} onClick={() => updateSettings({ seatHexes: m })} data-testid={`hex-${m}`}>
+                  {m === "leader" ? "Leader" : m === "split" ? "Split" : "Off"}
+                </button>
+              ))}
             </div>
           )}
           {showSeats && seatMap && (

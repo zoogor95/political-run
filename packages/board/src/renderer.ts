@@ -10,6 +10,7 @@ import { Application, Container, Graphics, Text } from "pixi.js";
 import { layoutBoard, type BadgeLayout, type BoardLayout, type LayoutOptions, type PieceLayout } from "./layout.js";
 import { CREAM, EMPTY, GOLD, GREY_LAND, INK } from "./palette.js";
 import { parseRings, parseShapes, type Shape } from "./path.js";
+import { hexCorners, regionHexes, type RegionHexes } from "./regionhexes.js";
 import type { BoardData, Point, RegionStyle } from "./types.js";
 
 export interface BoardViewOptions extends LayoutOptions {
@@ -38,6 +39,8 @@ export class BoardView {
   private readonly marks = new Container();
   private readonly faces = new Map<string, Graphics>();
   private readonly enlarged = new Map<string, Graphics>();
+  /** The faded seat hexes of each region (inside the enlarged copy for small regions). */
+  private readonly hexLayers = new Map<string, Graphics>();
   private readonly badgeViews = new Map<string, { root: Container; bar: Graphics; flags: Graphics; text: Text; layout: BadgeLayout }>();
   private readonly lift = new Container();
   private readonly liftShadow = new Graphics();
@@ -123,6 +126,7 @@ export class BoardView {
       this.paint(this.faces.get(p.id)!, p.shapes, fill, this.opts.lineWidth, outlined);
       const big = this.enlarged.get(p.id);
       if (big) this.paint(big, p.shapes, fill, this.opts.lineWidth / p.enlarge!.k + 0.4, outlined);
+      this.paintHexes(this.hexLayers.get(p.id), p, styles[p.id]);
     }
     for (const [id, v] of this.badgeViews) this.drawBadgeExtras(v.bar, v.flags, v.layout, styles[id]);
     if (this.selected) this.drawLift(this.selected);
@@ -361,6 +365,38 @@ export class BoardView {
     g.stroke({ width, color: INK, join: "round" });
   }
 
+  /** The hexes of a region as they should be drawn on g, which is in the region's own units (scaled by `to` for the lifted copy). */
+  private paintHexes(g: Graphics | undefined, p: PieceLayout, style: RegionStyle | undefined, to?: { cx: number; cy: number; k: number }) {
+    if (!g) return;
+    g.clear();
+    if (!style?.hexes) return;
+    const region = this.board.regions.find((r) => r.id === p.id)!;
+    const h = regionHexes(p, region.seats, region.label);
+    this.drawHexes(g, h, style.hexes, region.seats, to);
+  }
+
+  private drawHexes(g: Graphics, h: RegionHexes, groups: { color: number; count: number }[], seats: number, to?: { cx: number; cy: number; k: number }) {
+    // Colours centre-first; when fewer hexes fit than seats, each group keeps its share of the hexes.
+    const n = h.cells.length;
+    const total = groups.reduce((a, x) => a + x.count, 0);
+    const colors: (number | null)[] = [];
+    let used = 0;
+    for (const grp of groups) {
+      const upTo = Math.min(n, Math.round(((used + grp.count) / Math.max(total, seats)) * n));
+      while (colors.length < upTo) colors.push(grp.color);
+      used += grp.count;
+    }
+    while (colors.length < n) colors.push(null);
+    const size = h.size * 0.9;
+    h.cells.forEach(([x, y], i) => {
+      const [cx, cy, sz] = to ? [to.cx + (x - to.cx) * to.k, to.cy + (y - to.cy) * to.k, size * to.k] : [x, y, size];
+      const color = colors[i];
+      g.poly(hexCorners(cx, cy, sz), true);
+      if (color === null || color === undefined) g.stroke({ width: Math.max(0.5, sz * 0.09), color: INK, alpha: 0.16 });
+      else g.fill({ color, alpha: 0.4 }).stroke({ width: Math.max(0.5, sz * 0.09), color, alpha: 0.6 });
+    });
+  }
+
   private drawStatic() {
     const { depth } = this.opts;
     // The dark sides of the raised pieces: every shape again, pushed down.
@@ -383,6 +419,14 @@ export class BoardView {
       this.makeTappable(g, p.id);
       this.faces.set(p.id, g);
       this.base.addChild(g);
+    }
+    // Faded seat hexes sit on the faces and under the area borders. Small regions draw theirs in the enlarged copy.
+    for (const p of this.layout.pieces) {
+      if (p.enlarge) continue;
+      const hexes = new Graphics();
+      hexes.eventMode = "none";
+      this.hexLayers.set(p.id, hexes);
+      this.base.addChild(hexes);
     }
 
     if (this.board.areaBorders) {
@@ -413,7 +457,10 @@ export class BoardView {
       const face = new Graphics();
       this.makeTappable(face, p.id);
       this.enlarged.set(p.id, face);
-      holder.addChild(halo, side, face);
+      const hexes = new Graphics();
+      hexes.eventMode = "none";
+      this.hexLayers.set(p.id, hexes);
+      holder.addChild(halo, side, face, hexes);
       this.base.addChild(holder);
     }
     this.setStyles({});
@@ -496,6 +543,11 @@ export class BoardView {
     for (let dy = this.opts.depth; dy > -LIFT; dy -= 1.5) at(dy);
     this.liftShadow.fill({ color: INK });
     this.paint(this.liftFace, shapes, fill, this.opts.lineWidth);
+    const style = this.styles[id];
+    if (style?.hexes) {
+      const region = this.board.regions.find((r) => r.id === id)!;
+      this.drawHexes(this.liftFace, regionHexes(p, region.seats, region.label), style.hexes, region.seats, p.enlarge);
+    }
     this.trace(this.liftFace, shapes);
     this.liftFace.stroke({ width: (this.opts.lineWidth * 2.2) / Math.sqrt(k), color: GOLD, join: "round", alignment: 1 });
     this.makeTappableOnce(this.liftFace, id);

@@ -654,6 +654,14 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
           />
           <span>Fast turn recaps</span>
         </label>
+        <label className="pick-row">
+          <span>Seat hexes on the board</span>
+          <select value={s.seatHexes} onChange={(e) => set({ seatHexes: e.target.value as "off" | "leader" | "split" })} data-testid="setting-hexes">
+            <option value="leader">Tinted by who leads</option>
+            <option value="split">Split by projected seats</option>
+            <option value="off">Off</option>
+          </select>
+        </label>
         <PushSetting />
         <label className="pick-row">
           <span>Text size</span>

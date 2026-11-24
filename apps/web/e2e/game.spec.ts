@@ -313,8 +313,30 @@ test("the seat map fills as regions are declared and lights up the called region
   await page.getByTestId("seatmap-toggle").click();
   await expect(map).toHaveCount(0);
   await expect(page.getByTestId("board")).not.toHaveClass(/under/);
+  // The campaign board in the results has the faded seat hexes, with the same toggle as in the campaign.
+  await expect(page.getByTestId("hex-toggle")).toBeVisible();
+  await page.getByTestId("hex-split").click();
+  await expect(page.getByTestId("hex-split")).toHaveAttribute("aria-checked", "true");
   await page.getByTestId("seatmap-toggle").click();
   await expect(page.getByTestId("seat-map")).toBeVisible();
+  await expect(page.getByTestId("hex-toggle")).toHaveCount(0);
+});
+
+test("seat hexes on the board: tinted by the leader at first, then split by projected seats or off, and remembered", async ({ page }) => {
+  const errors = await start(page);
+  await expect(page.getByTestId("hex-toggle")).toBeVisible();
+  await expect(page.getByTestId("hex-leader")).toHaveAttribute("aria-checked", "true");
+  await page.getByTestId("hex-split").click();
+  await expect(page.getByTestId("hex-split")).toHaveAttribute("aria-checked", "true");
+  await expect(page.getByTestId("hex-leader")).toHaveAttribute("aria-checked", "false");
+  // A selected region lifts with its hexes, and playing on keeps working.
+  await page.getByTestId("find-region").selectOption("nw");
+  await page.getByTestId("hex-off").click();
+  await expect(page.getByTestId("hex-off")).toHaveAttribute("aria-checked", "true");
+  await page.reload();
+  await page.waitForFunction(() => Boolean((window as unknown as HookWindow).__game?.ready), null, { timeout: 30_000 });
+  await expect(page.getByTestId("hex-off")).toHaveAttribute("aria-checked", "true");
+  expect(errors).toEqual([]);
 });
 
 test("luck factor: the odds show on regions, every seat is a draw on election night, and the result says so", async ({ page }) => {
