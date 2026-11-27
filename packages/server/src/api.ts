@@ -24,6 +24,11 @@ export interface Env {
   VAPID_PRIVATE_KEY?: string;
   /** The game's web address: links in notifications open it, and push services see it as the sender. */
   SITE_URL?: string;
+  /** Sign-in from inside Discord (the game as a Discord Activity): the Discord application's ID (a var) and its client secret (a secret). Without them, no Discord sign-in. */
+  DISCORD_CLIENT_ID?: string;
+  DISCORD_CLIENT_SECRET?: string;
+  /** Discord's API address; only the end-to-end tests set it, to a stand-in Discord on this computer. */
+  DISCORD_API?: string;
 }
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -52,7 +57,9 @@ function corsHeaders(req: Request, env: Env): Record<string, string> {
   const local = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
   // "*" lets any site call the API. Safe enough because sign-in is a bearer token the page holds, never a cookie a
   // browser would attach on its own; list the game's own hosts instead once they're fixed.
-  if (!local && !allowed.includes("*") && !allowed.includes(origin)) return {};
+  // The game running as a Discord Activity is served from <application id>.discordsays.com.
+  const discord = env.DISCORD_CLIENT_ID ? origin === `https://${env.DISCORD_CLIENT_ID}.discordsays.com` : false;
+  if (!local && !discord && !allowed.includes("*") && !allowed.includes(origin)) return {};
   return {
     "access-control-allow-origin": origin,
     "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
@@ -94,6 +101,51 @@ function cleanUsername(name: unknown): string {
 function cleanPassword(password: unknown): string {
   if (typeof password !== "string" || password.length < 8 || password.length > 128) throw new ApiError(400, "bad_password", "A password is 8 to 128 characters");
   return password;
+}
+
+const DISCORD_API = "https://discord.com/api";
+
+/** A Discord display name made safe to show to other players: no control or text-direction characters, and short enough to be a game name. */
+function discordName(user: { global_name?: unknown; username?: unknown }): string {
+  for (const v of [user.global_name, user.username]) {
+    if (typeof v !== "string") continue;
+    const clean = v.replace(/[\p{Cc}\u202a-\u202e\u2066-\u2069]/gu, "").replace(/\s+/g, " ").trim();
+    let name = "";
+    for (const ch of clean) {
+      if ((name + ch).length > LIMITS.name) break;
+      name += ch;
+    }
+    if (name.trim()) return name.trim();
+  }
+  return `Player ${1000 + Math.floor(Math.random() * 9000)}`;
+}
+
+/** Trades the login code the Discord Activity got for the player's Discord id and name, asking Discord itself (never trusting the page). */
+async function discordUser(env: Env, code: string): Promise<{ id: string; name: string; accessToken: string }> {
+  const down = () => new ApiError(502, "discord_down", "Couldn't reach Discord. Try again in a minute");
+  const ask = async (url: string, init: RequestInit): Promise<Record<string, unknown>> => {
+    let res: Response;
+    try {
+      res = await fetch(url, init);
+    } catch {
+      throw down();
+    }
+    // Discord refusing the code (used twice, expired, made for another app) is the player's to retry; anything else is Discord's.
+    if (res.status === 400 || res.status === 401) throw new ApiError(401, "bad_code", "Discord didn't accept that sign-in. Close the game and open it again");
+    const data = (await res.json().catch(() => null)) as Record<string, unknown> | null;
+    if (!res.ok || !data) throw down();
+    return data;
+  };
+  const api = env.DISCORD_API ?? DISCORD_API;
+  const token = await ask(`${api}/oauth2/token`, {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ client_id: env.DISCORD_CLIENT_ID!, client_secret: env.DISCORD_CLIENT_SECRET!, grant_type: "authorization_code", code }),
+  });
+  if (typeof token.access_token !== "string") throw down();
+  const user = await ask(`${api}/users/@me`, { headers: { authorization: `Bearer ${token.access_token}` } });
+  if (typeof user.id !== "string" || !/^\d{5,25}$/.test(user.id)) throw down();
+  return { id: user.id, name: discordName(user), accessToken: token.access_token };
 }
 
 /** The country each map is about, as the two-letter code a profile keeps for where its player lives. */
@@ -434,6 +486,39 @@ async function route(req: Request, env: Env, now: number): Promise<Response> {
     }
     const token = await newSession(env, accountId, label, now);
     return json({ token, created, ...(await profile(env, accountId)) }, created ? 201 : 200);
+  }
+
+  // Sign in from inside Discord: the Activity sends the login code Discord gave it, the server checks it with Discord, and
+  // the Discord account is the player's account here (a new one the first time, the same one every time after). The name
+  // starts as their Discord name; it's theirs to change afterwards. Only the Discord user id is kept, never the token.
+  if (at("POST", "/api/accounts/discord")) {
+    if (!env.DISCORD_CLIENT_ID || !env.DISCORD_CLIENT_SECRET) throw new ApiError(404, "no_discord", "Sign-in with Discord isn't set up here");
+    const b = await body<{ code?: unknown; deviceLabel?: unknown }>(req);
+    if (typeof b.code !== "string" || b.code.length < 8 || b.code.length > 256) throw new ApiError(400, "bad_code", "A Discord login code is needed");
+    const label = optionalText(b.deviceLabel, "deviceLabel", 64);
+    const user = await discordUser(env, b.code);
+    const found = await env.DB.prepare("SELECT a.id, a.status FROM identities i JOIN accounts a ON a.id = i.account_id WHERE i.provider = 'discord' AND i.provider_user_id = ?")
+      .bind(user.id)
+      .first<{ id: string; status: string }>();
+    if (found && found.status !== "active") throw new ApiError(403, "account_closed", "This account can't sign in");
+    let accountId = found?.id;
+    const created = !accountId;
+    if (!accountId) {
+      accountId = uuidv7(now);
+      try {
+        await env.DB.batch([
+          env.DB.prepare("INSERT INTO accounts (id, display_name, created_at, last_seen_at) VALUES (?, ?, ?, ?)").bind(accountId, user.name, now, now),
+          env.DB.prepare("INSERT INTO identities (id, account_id, provider, provider_user_id, created_at) VALUES (?, ?, 'discord', ?, ?)").bind(uuidv7(now), accountId, user.id, now),
+        ]);
+      } catch (e) {
+        // Two launches at once made the account twice: the unique index let one win, so use that one.
+        const winner = await env.DB.prepare("SELECT account_id FROM identities WHERE provider = 'discord' AND provider_user_id = ?").bind(user.id).first<string>("account_id");
+        if (!winner) throw e;
+        accountId = winner;
+      }
+    }
+    const token = await newSession(env, accountId, label, now);
+    return json({ token, created, discordAccessToken: user.accessToken, ...(await profile(env, accountId)) }, created ? 201 : 200);
   }
 
   // Username and password accounts. Registering while signed in (a guest profile with progress) adds a username and password to

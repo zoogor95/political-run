@@ -7110,3 +7110,27 @@
 /* Setup: the slider for when party members come. */
 .member-turn { display: flex; flex-direction: column; gap: 4px; }
 .member-turn input[type="range"] { width: 100%; accent-color: var(--ink); }
+
+/* Opening inside Discord: signing in, or the choice when that didn't work. */
+.discord-boot {
+  min-height: 100%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  padding: 24px 16px;
+  text-align: center;
+  font-family: "Lilita One", sans-serif;
+  font-size: 22px;
+  color: var(--ink);
+}
+.discord-boot p {
+  margin: 0;
+  max-width: 28em;
+}
+.discord-boot-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}

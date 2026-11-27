@@ -1,0 +1,115 @@
+/**
+ * The game running as a Discord Activity: the same web game, opened inside Discord. Discord adds frame_id, instance_id
+ * and platform to the address; with those present the game signs the player in with their Discord account and sends its
+ * network calls through Discord's proxy (an Activity can't reach any other address).
+ */
+import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { API_URL, CloudError, signInWithDiscord, startCloud } from "./cloud";
+
+/** The path under the Activity's own address that Discord forwards to the game's server (set in the Discord Developer Portal). */
+export const API_PREFIX = "/mm";
+
+/** True inside a Discord Activity. */
+export function inDiscord(search: string = location.search): boolean {
+  const p = new URLSearchParams(search);
+  return p.has("frame_id") && p.has("instance_id") && p.has("platform");
+}
+
+/** The Discord application's id: an Activity is always served from <application id>.discordsays.com. */
+export function applicationId(host: string = location.hostname): string | null {
+  return /^(\d{5,25})\.discordsays\.com$/.exec(host)?.[1] ?? null;
+}
+
+/** What Discord's SDK is told so calls to the game's server go through the proxy: the server's host, under API_PREFIX. */
+export function urlMappings(apiUrl: string = API_URL): { prefix: string; target: string }[] {
+  return [{ prefix: API_PREFIX, target: new URL(apiUrl).host }];
+}
+
+/** Tests run the game "inside Discord" on this computer with the SDK's stand-in; never on a real site. */
+function standIn(): boolean {
+  try {
+    return /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && localStorage.getItem("mm.discordMock") === "1";
+  } catch {
+    return false;
+  }
+}
+
+let signingIn: Promise<void> | null = null;
+
+/** Sets the game up for Discord and signs the player in with their Discord account. Safe to call twice; a failure can be retried. */
+export function startDiscord(): Promise<void> {
+  signingIn ??= connect().catch((e: unknown) => {
+    signingIn = null;
+    throw e;
+  });
+  return signingIn;
+}
+
+async function connect(): Promise<void> {
+  const sdk = await import("@discord/embedded-app-sdk");
+  const mock = standIn();
+  const clientId = mock ? "1234567890" : applicationId();
+  if (!clientId) throw new CloudError("This isn't running inside Discord.");
+  // Before anything else asks the server for something.
+  if (!mock) sdk.patchUrlMappings(urlMappings());
+  const discord = mock ? new sdk.DiscordSDKMock(clientId, null, null, null) : new sdk.DiscordSDK(clientId);
+  try {
+    await discord.ready();
+    const { code } = await discord.commands.authorize({ client_id: clientId, response_type: "code", state: "", prompt: "none", scope: ["identify"] });
+    const accessToken = await signInWithDiscord(code);
+    await discord.commands.authenticate({ access_token: accessToken });
+  } catch (e) {
+    if (e instanceof CloudError) throw e;
+    throw new CloudError("Discord didn't finish signing you in. Try again.");
+  }
+}
+
+/**
+ * Wraps the game: outside Discord it just shows the game; inside, it signs the player in first. If that fails (Discord
+ * or the game's server is down) the player can try again or play without signing in.
+ */
+export function DiscordGate({ children }: { children: ReactNode }) {
+  const [state, setState] = useState<{ step: "signing" } | { step: "ready" } | { step: "failed"; message: string }>(inDiscord() ? { step: "signing" } : { step: "ready" });
+  const attempt = useCallback(() => {
+    setState({ step: "signing" });
+    startDiscord().then(
+      () => {
+        startCloud();
+        setState({ step: "ready" });
+      },
+      (e: unknown) => setState({ step: "failed", message: e instanceof CloudError ? e.message : "Couldn't sign in with Discord." }),
+    );
+  }, []);
+  useEffect(() => {
+    if (inDiscord()) attempt();
+  }, [attempt]);
+  if (state.step === "ready") return <>{children}</>;
+  return (
+    <main className="discord-boot" data-testid="discord-boot" role="status">
+      {state.step === "signing" ? (
+        <p>Signing in with Discord…</p>
+      ) : (
+        <>
+          <p role="alert" data-testid="discord-failed">
+            {state.message}
+          </p>
+          <div className="discord-boot-actions">
+            <button type="button" className="primary" onClick={attempt} data-testid="discord-retry">
+              Try again
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                startCloud();
+                setState({ step: "ready" });
+              }}
+              data-testid="discord-offline"
+            >
+              Play without signing in
+            </button>
+          </div>
+        </>
+      )}
+    </main>
+  );
+}

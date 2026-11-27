@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { Miniflare } from "miniflare";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { handle, type Env } from "../src/api.js";
 
 /** A fresh local D1 database (Miniflare) with every migration applied, as on Cloudflare. */
@@ -491,5 +491,124 @@ describe("username and password accounts", () => {
     // Wrong current passwords lock it like signing in does.
     for (let i = 0; i < 5; i++) await put(first.data.token, { current: "wrong guess!!", next: "new password!" });
     expect((await put(first.data.token, { current: "new password!", next: "another one!!" })).status).toBe(429);
+  });
+});
+
+describe("sign-in from inside Discord", () => {
+  const withDiscord = () => {
+    env = { ...env, DISCORD_CLIENT_ID: "1234567890", DISCORD_CLIENT_SECRET: "shh" };
+  };
+  /** Stands in for Discord's own servers (the account database is local and unaffected). */
+  function discord(user: Record<string, unknown> | "reject" | "down" = { id: "80351110224678912", username: "zoogor", global_name: "Zoogor" }) {
+    const calls: { url: string; body: string }[] = [];
+    const real = globalThis.fetch;
+    vi.stubGlobal("fetch", async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input instanceof Request ? input.url : input);
+      if (!url.startsWith("https://discord.com/")) return real(input, init);
+      calls.push({ url, body: String(init?.body ?? "") });
+      if (user === "down") throw new TypeError("network");
+      if (url.endsWith("/oauth2/token")) return user === "reject" ? new Response("{}", { status: 400 }) : Response.json({ access_token: "discord-access" });
+      return Response.json(user);
+    });
+    return calls;
+  }
+  afterEach(() => vi.unstubAllGlobals());
+  const login = (code = "a-real-looking-code") => call("POST", "/api/accounts/discord", { body: { code } });
+
+  it("is off until the Discord application is configured", async () => {
+    const res = await login();
+    expect(res.status).toBe(404);
+    expect(res.data.error.code).toBe("no_discord");
+  });
+
+  it("makes an account from the Discord name the first time and the same account every time after", async () => {
+    withDiscord();
+    const calls = discord({ id: "80351110224678912", username: "zoogor", global_name: "Zoogor 🗳️" });
+    const first = await login("code-one-xyz");
+    expect(first.status).toBe(201);
+    expect(first.data.created).toBe(true);
+    expect(first.data.account.displayName).toBe("Zoogor 🗳️");
+    expect(first.data.discordAccessToken).toBe("discord-access");
+    // The code is traded at Discord with the application's id and secret.
+    const exchange = new URLSearchParams(calls[0]!.body);
+    expect(Object.fromEntries(exchange)).toEqual({ client_id: "1234567890", client_secret: "shh", grant_type: "authorization_code", code: "code-one-xyz" });
+    // The new session works like any other.
+    expect((await call("GET", "/api/me", { token: first.data.token })).data.account.id).toBe(first.data.account.id);
+
+    await call("PUT", "/api/me", { token: first.data.token, body: { displayName: "Renamed" } });
+    const again = await login("code-two-xyz");
+    expect(again.status).toBe(200);
+    expect(again.data.created).toBe(false);
+    expect(again.data.account.id).toBe(first.data.account.id);
+    expect(again.data.account.displayName).toBe("Renamed"); // the Discord name is only the starting name
+    expect(again.data.token).not.toBe(first.data.token);
+  });
+
+  it("keeps only the Discord user id: never the Discord token or the secret", async () => {
+    withDiscord();
+    discord();
+    const { data } = await login();
+    const rows = await env.DB.prepare("SELECT provider, provider_user_id FROM identities WHERE account_id = ?").bind(data.account.id).all();
+    expect(rows.results).toEqual([{ provider: "discord", provider_user_id: "80351110224678912" }]);
+    const dump = JSON.stringify([(await env.DB.prepare("SELECT * FROM sessions").all()).results, (await env.DB.prepare("SELECT * FROM accounts").all()).results]);
+    expect(dump).not.toContain("discord-access");
+    expect(dump).not.toContain("shh");
+  });
+
+  it("falls back to the username, strips control and direction characters, and fits the name limit", async () => {
+    withDiscord();
+    discord({ id: "111111111111111111", username: "plain_user", global_name: null });
+    expect((await login()).data.account.displayName).toBe("plain_user");
+    discord({ id: "222222222222222222", username: "x", global_name: "‮Evil\u0000  Name\n" });
+    expect((await login()).data.account.displayName).toBe("Evil Name");
+    discord({ id: "333333333333333333", username: "x", global_name: "🗳️".repeat(40) });
+    const long = (await login()).data.account.displayName as string;
+    expect(long.length).toBeLessThanOrEqual(28);
+    expect(long.length).toBeGreaterThan(0);
+    discord({ id: "444444444444444444", username: "\u0000\u0001", global_name: "   " });
+    expect((await login()).data.account.displayName).toMatch(/^Player \d{4}$/);
+  });
+
+  it("refuses a code Discord rejects, and says so plainly when Discord is down", async () => {
+    withDiscord();
+    discord("reject");
+    const bad = await login();
+    expect(bad.status).toBe(401);
+    expect(bad.data.error.code).toBe("bad_code");
+    discord("down");
+    const down = await login();
+    expect(down.status).toBe(502);
+    expect(down.data.error.code).toBe("discord_down");
+    expect((await env.DB.prepare("SELECT COUNT(*) AS n FROM accounts").first<{ n: number }>())!.n).toBe(0);
+  });
+
+  it("rejects a missing or oversized code before asking Discord anything, and a bad user id from Discord", async () => {
+    withDiscord();
+    const calls = discord();
+    expect((await call("POST", "/api/accounts/discord", { body: {} })).status).toBe(400);
+    expect((await login("x".repeat(300))).status).toBe(400);
+    expect(calls).toHaveLength(0);
+    discord({ id: "not-a-snowflake", username: "x" });
+    expect((await login()).status).toBe(502);
+  });
+
+  it("won't sign in a suspended account", async () => {
+    withDiscord();
+    discord();
+    const { data } = await login();
+    await env.DB.prepare("UPDATE accounts SET status = 'suspended' WHERE id = ?").bind(data.account.id).run();
+    const res = await login();
+    expect(res.status).toBe(403);
+    expect(res.data.error.code).toBe("account_closed");
+  });
+
+  it("lets the game's own Discord address call the API when only listed origins are allowed", async () => {
+    const origin = "https://1234567890.discordsays.com";
+    const before = await call("GET", "/api/health", { origin });
+    expect(before.headers.get("access-control-allow-origin")).toBeNull();
+    withDiscord();
+    expect((await call("GET", "/api/health", { origin })).headers.get("access-control-allow-origin")).toBe(origin);
+    // Another Discord application's address is not the game's.
+    expect((await call("GET", "/api/health", { origin: "https://999.discordsays.com" })).headers.get("access-control-allow-origin")).toBeNull();
   });
 });

@@ -10,6 +10,9 @@ workers_dev = true
 ALLOWED_ORIGINS = "*"
 # The game's web address: notification links open it, and push services see it as the sender.
 SITE_URL = "https://majority-map.muhammademadk.workers.dev"
+# Sign-in from inside Discord (the game as a Discord Activity): the Discord application's ID. Its client secret is a secret
+# (wrangler secret put DISCORD_CLIENT_SECRET); without it, Discord sign-in is off.
+DISCORD_CLIENT_ID = "1575976327570522263"
 # Push notifications: the public half of the game's VAPID key. The private half is a secret (wrangler secret put
 # VAPID_PRIVATE_KEY).
 VAPID_PUBLIC_KEY = "BFNCeNfxT4ntIgAhWsdPHnLp-2lOhNSeACvvcrRyiQagMurGzGGe0ZVRHDyzI8UCVg17a3bmxd3UwR7xiatwe_o"

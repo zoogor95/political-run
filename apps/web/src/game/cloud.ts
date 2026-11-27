@@ -38,6 +38,8 @@ interface Saved {
   code: string;
   /** The login name, once this profile has one. */
   username?: string;
+  /** Set when this device is signed in by Discord (the game running as a Discord Activity). */
+  via?: "discord";
   token: string;
   /** What was last sent, part by part, so only changes go up and a name edited offline wins over the server's. */
   sent: { name?: string; settings?: string; stats?: string; unlocked?: string };
@@ -46,7 +48,7 @@ interface Saved {
 
 export type CloudStatus =
   | { state: "off" }
-  | { state: "syncing" | "synced" | "offline"; syncedAt: number | null; code: string; username: string | null };
+  | { state: "syncing" | "synced" | "offline"; syncedAt: number | null; code: string; username: string | null; discord: boolean };
 
 let saved: Saved | null = readSaved();
 let busy = false;
@@ -76,7 +78,7 @@ function writeSaved(v: Saved | null) {
 
 function computeStatus(): CloudStatus {
   if (!saved) return { state: "off" };
-  return { state: busy ? "syncing" : failed ? "offline" : "synced", syncedAt: saved.syncedAt, code: saved.code, username: saved.username ?? null };
+  return { state: busy ? "syncing" : failed ? "offline" : "synced", syncedAt: saved.syncedAt, code: saved.code, username: saved.username ?? null, discord: saved.via === "discord" };
 }
 
 function changed() {
@@ -116,7 +118,7 @@ async function api<T>(method: string, path: string, body?: unknown, token = save
       throw new CloudError("This device was signed out of the online backup. Restore with your recovery code to turn it back on.");
     }
     // Sign-in and registration errors are worded for the player by the server (taken name, wrong password, locked out…).
-    if (data?.error && ["username_taken", "bad_login", "locked", "bad_username", "bad_password", "already_registered", "no_password"].includes(data.error.code)) throw new CloudError(data.error.message);
+    if (data?.error && ["username_taken", "bad_login", "locked", "bad_username", "bad_password", "already_registered", "no_password", "bad_code", "discord_down", "account_closed"].includes(data.error.code)) throw new CloudError(data.error.message);
     throw new CloudError(data?.error?.code === "no_account" ? "No profile has that recovery code. Check it and try again." : "The game's server had a problem. Try again in a minute.");
   }
   return data as T;
@@ -244,6 +246,20 @@ export async function signIn(username: string, password: string): Promise<void> 
     writeSaved({ code: "", username: res.account.username ?? username, token: res.token!, sent: {}, syncedAt: null });
     applyRemote(res, false);
     await push();
+  });
+}
+
+/**
+ * Signs this device in with the login code the Discord Activity got from Discord: the Discord account is the profile here
+ * (a new one the first time). Returns Discord's own access token, which the Discord SDK wants back to finish signing in.
+ */
+export async function signInWithDiscord(code: string): Promise<string> {
+  return run(async () => {
+    const res = await api<ServerProfile & { discordAccessToken: string }>("POST", "/api/accounts/discord", { code, deviceLabel: "Discord" }, "");
+    writeSaved({ code: "", via: "discord", token: res.token!, sent: {}, syncedAt: null });
+    applyRemote(res, false);
+    await push();
+    return res.discordAccessToken;
   });
 }
 

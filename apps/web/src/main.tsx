@@ -2,6 +2,7 @@ import { StrictMode, useCallback, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { initAudio } from "./game/audio";
 import { startCloud } from "./game/cloud";
+import { DiscordGate, inDiscord } from "./game/discord";
 import { Game } from "./game/Game";
 import { SettingsPanel, SetupScreen } from "./game/Menu";
 import { MainMenu } from "./game/MainMenu";
@@ -22,6 +23,7 @@ import { Lab } from "./Lab";
 import { RotateNotice } from "./game/Rotate";
 import { LobbyScreen, OngoingScreen, OnlineHub } from "./game/Online";
 import { MatchLink, normalizeInvite, openLobby, type RoomView } from "./game/online";
+import "./fonts.css";
 import "./styles.css";
 import "./game/game.css";
 
@@ -169,6 +171,17 @@ function App() {
 
 initAudio();
 const lab = new URLSearchParams(location.search).has("lab");
-if (!lab) startCloud();
+// Inside Discord the game signs in with Discord first (DiscordGate), then starts the online backup.
+if (!lab && !inDiscord()) startCloud();
 registerServiceWorker();
-createRoot(document.getElementById("root")!).render(<StrictMode>{lab ? <Lab /> : <App />}</StrictMode>);
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    {lab ? (
+      <Lab />
+    ) : (
+      <DiscordGate>
+        <App />
+      </DiscordGate>
+    )}
+  </StrictMode>,
+);
