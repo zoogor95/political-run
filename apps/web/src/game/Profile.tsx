@@ -1,6 +1,6 @@
 /** The profile screen (name, stats, achievements) and the toast that announces a new achievement. */
 import { useEffect, useState } from "react";
-import { ACHIEVEMENTS } from "./achievements";
+import { ACHIEVEMENT_GROUPS, ACHIEVEMENTS } from "./achievements";
 import { play } from "./audio";
 import { backUp, CloudError, deleteBackup, restore, sessionToken, stopBackup, syncNow, useCloud } from "./cloud";
 import { allCountries, HOME_COUNTRIES, myRatings, setHome } from "./quick";
@@ -20,6 +20,7 @@ export function ProfileScreen({ onBack, onParty, onLogin }: { onBack: () => void
     ["Wins", String(s.wins)],
     ["Majorities", String(s.majorities)],
     ["Best win, share of seats", s.wins ? `${Math.round(s.bestShare * 100)}%` : "–"],
+    ["Average share of seats", s.shareMatches ? `${Math.round((s.shareSum / s.shareMatches) * 100)}%` : "–"],
     ["Hardest beaten", hardest ? LEVEL[hardest] : "–"],
     ["Pass and play", String(s.passAndPlay)],
     ["Regions locked", String(s.regionsLocked)],
@@ -86,23 +87,35 @@ export function ProfileScreen({ onBack, onParty, onLogin }: { onBack: () => void
       <h2 className="ach-title">
         Achievements · {got} of {ACHIEVEMENTS.length}
       </h2>
-      <ul className="ach-grid" data-testid="achievements">
-        {ACHIEVEMENTS.map((a) => {
-          const at = p.unlocked[a.id];
+      <div data-testid="achievements">
+        {ACHIEVEMENT_GROUPS.map((group) => {
+          const list = ACHIEVEMENTS.filter((a) => a.group === group);
           return (
-            <li key={a.id} className={at ? "ach on" : "ach"} data-testid={`ach-${a.id}`} aria-label={`${a.name}: ${at ? "unlocked" : "locked"}`}>
-              <span className="ach-badge" aria-hidden="true">
-                {at ? "★" : "☆"}
-              </span>
-              <span>
-                <b>{a.name}</b>
-                <small>{a.about}</small>
-                {at && <small className="ach-date">Unlocked {new Date(at).toLocaleDateString(undefined, { dateStyle: "medium" })}</small>}
-              </span>
-            </li>
+            <section key={group} className="ach-group" aria-label={group}>
+              <h3>
+                {group} · {list.filter((a) => a.id in p.unlocked).length} of {list.length}
+              </h3>
+              <ul className="ach-grid">
+                {list.map((a) => {
+                  const at = p.unlocked[a.id];
+                  return (
+                    <li key={a.id} className={at ? "ach on" : "ach"} data-testid={`ach-${a.id}`} aria-label={`${a.name}: ${at ? "unlocked" : "locked"}`}>
+                      <span className="ach-badge" aria-hidden="true">
+                        {at ? "★" : "☆"}
+                      </span>
+                      <span>
+                        <b>{a.name}</b>
+                        <small>{a.about}</small>
+                        {at && <small className="ach-date">Unlocked {new Date(at).toLocaleDateString(undefined, { dateStyle: "medium" })}</small>}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
           );
         })}
-      </ul>
+      </div>
     </main>
   );
 }

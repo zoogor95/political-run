@@ -110,6 +110,8 @@ export interface RoomData {
   deadline: number | null;
   /** Turns missed in a row, by seat. */
   missed: Record<string, number>;
+  /** Turns missed in all, by seat. Absent in older rooms. */
+  missedTotal?: Record<string, number>;
   /** Seats the computer is playing for after too many missed turns. */
   autopilot: string[];
   /** Seats whose person resigned: the computer (Normal) plays them for the rest of the match. Absent in older rooms. */
@@ -137,6 +139,8 @@ export interface RoomView {
   result: ElectionResult | null;
   deadline: number | null;
   missed: Record<string, number>;
+  /** Turns missed in all, by seat (for an achievement: finishing a timed match without missing one). */
+  missedTotal: Record<string, number>;
   autopilot: string[];
   resigned: string[];
   /** Names of the people watching without a seat (spectators), as connected right now. */
@@ -214,6 +218,7 @@ export function view(room: RoomData, accountId: string, now = Date.now(), watche
     result: room.result,
     deadline: room.deadline,
     missed: room.missed,
+    missedTotal: room.missedTotal ?? {},
     autopilot: room.autopilot,
     resigned: room.resigned ?? [],
     watchers,
@@ -370,6 +375,7 @@ export function timeout(room: RoomData, now = Date.now()): SubmitOutcome {
   if (room.status !== "active" || !room.state || room.deadline === null || now < room.deadline) return { turns: [], finished: false };
   for (const id of waitingOn(room)) {
     room.missed[id] = (room.missed[id] ?? 0) + 1;
+    room.missedTotal = { ...room.missedTotal, [id]: (room.missedTotal?.[id] ?? 0) + 1 };
     if (room.missed[id]! >= AUTOPILOT_AFTER) room.autopilot.push(id);
     else room.plans[id] = {};
   }

@@ -223,6 +223,7 @@ describe("turn timers", () => {
     expect(out.turns[0]!.plans.p2).toEqual({});
     expect(out.turns[0]!.plans.p1).toEqual(plan);
     expect(room.missed).toMatchObject({ p2: 1 });
+    expect(room.missedTotal).toEqual({ p2: 1 });
     expect(room.state!.turn).toBe(2);
   });
 
@@ -244,6 +245,9 @@ describe("turn timers", () => {
     submit(room, "friend", room.state!.turn, {}, clock);
     expect(room.autopilot).toEqual([]);
     expect(room.missed.p2).toBe(0);
+    // The run of misses is over, but the total is kept (an achievement is for a match with none).
+    expect(room.missedTotal).toEqual({ p2: 3 });
+    expect(view(room, "friend").missedTotal).toEqual({ p2: 3 });
   });
 
   it("waits for the clock, not for nobody, when every person is on autopilot", () => {

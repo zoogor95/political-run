@@ -327,6 +327,16 @@ export function useGame(start: GameStart): GameApi {
         ai: config.seats.filter((s) => s.kind === "ai").map((s) => s.level),
         passAndPlay: humans.length > 1,
         ownCandidate: humans.some((h) => pack.candidates.some((c) => c.id === playerOf(state, h).leaderId && "custom" in c)),
+        ...(online
+          ? {
+              online: {
+                people: cfg.seats.filter((s) => s.kind === "human").length,
+                mode: online.view.setup.mode ?? "private",
+                timed: Boolean(online.view.setup.turnSeconds),
+                missedTurns: online.link.view?.missedTotal?.[online.view.you!] ?? 0,
+              },
+            }
+          : {}),
       };
       const turn = afterTurn(table, resolved.state, events, loadProfile().stats);
       let stats = turn.stats;
