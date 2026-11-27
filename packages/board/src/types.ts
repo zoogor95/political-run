@@ -50,10 +50,10 @@ export interface RegionStyle {
   /** Part of the group being looked at: a thick gold outline, whatever colour the region is. */
   outlined?: boolean;
   /**
-   * Faded seat hexes inside the region, one per seat, filled centre-first: each group's colour for its count, biggest
-   * first. An empty list draws the empty hexes only; leaving it out draws none.
+   * Faded seat dots inside the region, one per seat, filled centre-first: each group's colour for its count, biggest
+   * first. An empty list draws the empty dots only; leaving it out draws none.
    */
-  hexes?: { color: number; count: number }[];
+  dots?: { color: number; count: number }[];
 }
 
 export interface Point {

@@ -323,29 +323,29 @@ test("the seat map fills as regions are declared and lights up the called region
   await page.getByTestId("seatmap-toggle").click();
   await expect(map).toHaveCount(0);
   await expect(page.getByTestId("board")).not.toHaveClass(/under/);
-  // The campaign board in the results has the faded seat hexes, with the same toggle as in the campaign.
-  await expect(page.getByTestId("hex-toggle")).toBeVisible();
-  await page.getByTestId("hex-split").click();
-  await expect(page.getByTestId("hex-split")).toHaveAttribute("aria-checked", "true");
+  // The campaign board in the results has the faded seat dots, with the same toggle as in the campaign.
+  await expect(page.getByTestId("dots-toggle")).toBeVisible();
+  await page.getByTestId("dots-split").click();
+  await expect(page.getByTestId("dots-split")).toHaveAttribute("aria-checked", "true");
   await page.getByTestId("seatmap-toggle").click();
   await expect(page.getByTestId("seat-map")).toBeVisible();
-  await expect(page.getByTestId("hex-toggle")).toHaveCount(0);
+  await expect(page.getByTestId("dots-toggle")).toHaveCount(0);
 });
 
-test("seat hexes on the board: tinted by the leader at first, then split by projected seats or off, and remembered", async ({ page }) => {
+test("seat dots on the board: tinted by the leader at first, then split by projected seats or off, and remembered", async ({ page }) => {
   const errors = await start(page);
-  await expect(page.getByTestId("hex-toggle")).toBeVisible();
-  await expect(page.getByTestId("hex-leader")).toHaveAttribute("aria-checked", "true");
-  await page.getByTestId("hex-split").click();
-  await expect(page.getByTestId("hex-split")).toHaveAttribute("aria-checked", "true");
-  await expect(page.getByTestId("hex-leader")).toHaveAttribute("aria-checked", "false");
-  // A selected region lifts with its hexes, and playing on keeps working.
+  await expect(page.getByTestId("dots-toggle")).toBeVisible();
+  await expect(page.getByTestId("dots-leader")).toHaveAttribute("aria-checked", "true");
+  await page.getByTestId("dots-split").click();
+  await expect(page.getByTestId("dots-split")).toHaveAttribute("aria-checked", "true");
+  await expect(page.getByTestId("dots-leader")).toHaveAttribute("aria-checked", "false");
+  // A selected region lifts with its dots, and playing on keeps working.
   await page.getByTestId("find-region").selectOption("nw");
-  await page.getByTestId("hex-off").click();
-  await expect(page.getByTestId("hex-off")).toHaveAttribute("aria-checked", "true");
+  await page.getByTestId("dots-off").click();
+  await expect(page.getByTestId("dots-off")).toHaveAttribute("aria-checked", "true");
   await page.reload();
   await page.waitForFunction(() => Boolean((window as unknown as HookWindow).__game?.ready), null, { timeout: 30_000 });
-  await expect(page.getByTestId("hex-off")).toHaveAttribute("aria-checked", "true");
+  await expect(page.getByTestId("dots-off")).toHaveAttribute("aria-checked", "true");
   expect(errors).toEqual([]);
 });
 
@@ -523,6 +523,14 @@ test("the step control stays where it is while you plan: notes appearing above i
   }
   await page.getByTestId("step-down").click();
   expect(Math.abs((await plus.boundingBox())!.y - y0)).toBeLessThan(1);
+});
+
+test("a seat-hexes choice saved before the hexes became dots carries over", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "one run is enough");
+  await page.addInitScript(() => localStorage.setItem("mm.settings.v1", JSON.stringify({ seatHexes: "split" })));
+  await page.goto("/?seed=42&ai=easy");
+  await page.waitForFunction(() => Boolean((window as unknown as HookWindow).__game?.ready), null, { timeout: 30_000 });
+  await expect(page.getByTestId("dots-split")).toHaveAttribute("aria-checked", "true");
 });
 
 test("with eight parties the region card scrolls and the step control stays flush at the foot of the panel, with the money note over it", async ({ page }, info) => {

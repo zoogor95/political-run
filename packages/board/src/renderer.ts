@@ -10,7 +10,7 @@ import { Application, Container, Graphics, Text } from "pixi.js";
 import { layoutBoard, type BadgeLayout, type BoardLayout, type LayoutOptions, type PieceLayout } from "./layout.js";
 import { CREAM, EMPTY, GOLD, GREY_LAND, INK } from "./palette.js";
 import { parseRings, parseShapes, type Shape } from "./path.js";
-import { hexCorners, regionHexes, type RegionHexes } from "./regionhexes.js";
+import { DOT_OF_PITCH, regionDots, type RegionDots } from "./regiondots.js";
 import type { BoardData, Point, RegionStyle } from "./types.js";
 
 export interface BoardViewOptions extends LayoutOptions {
@@ -39,8 +39,8 @@ export class BoardView {
   private readonly marks = new Container();
   private readonly faces = new Map<string, Graphics>();
   private readonly enlarged = new Map<string, Graphics>();
-  /** The faded seat hexes of each region (inside the enlarged copy for small regions). */
-  private readonly hexLayers = new Map<string, Graphics>();
+  /** The faded seat dots of each region (inside the enlarged copy for small regions). */
+  private readonly dotLayers = new Map<string, Graphics>();
   private readonly badgeViews = new Map<string, { root: Container; bar: Graphics; flags: Graphics; text: Text; layout: BadgeLayout }>();
   private readonly lift = new Container();
   private readonly liftShadow = new Graphics();
@@ -126,7 +126,7 @@ export class BoardView {
       this.paint(this.faces.get(p.id)!, p.shapes, fill, this.opts.lineWidth, outlined);
       const big = this.enlarged.get(p.id);
       if (big) this.paint(big, p.shapes, fill, this.opts.lineWidth / p.enlarge!.k + 0.4, outlined);
-      this.paintHexes(this.hexLayers.get(p.id), p, styles[p.id]);
+      this.paintDots(this.dotLayers.get(p.id), p, styles[p.id]);
     }
     for (const [id, v] of this.badgeViews) this.drawBadgeExtras(v.bar, v.flags, v.layout, styles[id]);
     if (this.selected) this.drawLift(this.selected);
@@ -365,19 +365,38 @@ export class BoardView {
     g.stroke({ width, color: INK, join: "round" });
   }
 
-  /** The hexes of a region as they should be drawn on g, which is in the region's own units (scaled by `to` for the lifted copy). */
-  private paintHexes(g: Graphics | undefined, p: PieceLayout, style: RegionStyle | undefined, to?: { cx: number; cy: number; k: number }) {
+  /** The dots of a region as they should be drawn on g, which is in the region's own units. */
+  private paintDots(g: Graphics | undefined, p: PieceLayout, style: RegionStyle | undefined) {
     if (!g) return;
     g.clear();
-    if (!style?.hexes) return;
+    if (!style?.dots) return;
     const region = this.board.regions.find((r) => r.id === p.id)!;
-    const h = regionHexes(p, region.seats, region.label);
-    this.drawHexes(g, h, style.hexes, region.seats, to);
+    this.drawDots(g, regionDots(p, region.seats, region.label), style.dots, region.seats, p.enlarge);
   }
 
-  private drawHexes(g: Graphics, h: RegionHexes, groups: { color: number; count: number }[], seats: number, to?: { cx: number; cy: number; k: number }) {
-    // Colours centre-first; when fewer hexes fit than seats, each group keeps its share of the hexes.
-    const n = h.cells.length;
+  private uniformDot: number | null = null;
+  /** One dot radius for the whole board, in screen-fitted board units: from the typical region's pitch (a quarter of the regions are tighter). */
+  private dotRadius(): number {
+    if (this.uniformDot === null) {
+      const pitches = this.layout.pieces
+        .map((p) => {
+          const r = this.board.regions.find((x) => x.id === p.id)!;
+          return regionDots(p, r.seats, r.label).pitch * (p.enlarge?.k ?? 1);
+        })
+        .sort((a, b) => a - b);
+      this.uniformDot = 0.43 * pitches[Math.floor(pitches.length * 0.25)]!;
+    }
+    return this.uniformDot;
+  }
+
+  /**
+   * Draws a region's dots, all the same size on the screen: the board's dot radius, or less in a region too tight for it.
+   * `scale` places the dots on a copy of the region drawn larger or smaller (the lifted piece); the enlarged copy of a
+   * small region is drawn inside a holder that already scales it.
+   */
+  private drawDots(g: Graphics, d: RegionDots, groups: { color: number; count: number }[], seats: number, scale?: { cx: number; cy: number; k: number }, lifted = false) {
+    // Colours centre-first; when fewer dots fit than seats, each group keeps its share of the dots.
+    const n = d.cells.length;
     const total = groups.reduce((a, x) => a + x.count, 0);
     const colors: (number | null)[] = [];
     let used = 0;
@@ -387,13 +406,16 @@ export class BoardView {
       used += grp.count;
     }
     while (colors.length < n) colors.push(null);
-    const size = h.size * 0.9;
-    h.cells.forEach(([x, y], i) => {
-      const [cx, cy, sz] = to ? [to.cx + (x - to.cx) * to.k, to.cy + (y - to.cy) * to.k, size * to.k] : [x, y, size];
+    const k = scale?.k ?? 1;
+    // On screen the radius is the board's, or the region's own limit; in the region's own units that is divided by k when drawn in the holder.
+    const display = Math.min(this.dotRadius(), DOT_OF_PITCH * d.pitch * k);
+    const radius = lifted ? display : display / k;
+    d.cells.forEach(([x, y], i) => {
+      const [cx, cy] = lifted && scale ? [scale.cx + (x - scale.cx) * scale.k, scale.cy + (y - scale.cy) * scale.k] : [x, y];
       const color = colors[i];
-      g.poly(hexCorners(cx, cy, sz), true);
-      if (color === null || color === undefined) g.stroke({ width: Math.max(0.5, sz * 0.09), color: INK, alpha: 0.16 });
-      else g.fill({ color, alpha: 0.4 }).stroke({ width: Math.max(0.5, sz * 0.09), color, alpha: 0.6 });
+      g.circle(cx, cy, radius);
+      if (color === null || color === undefined) g.stroke({ width: Math.max(0.4, radius * 0.15), color: INK, alpha: 0.16 });
+      else g.fill({ color, alpha: 0.7 });
     });
   }
 
@@ -420,13 +442,13 @@ export class BoardView {
       this.faces.set(p.id, g);
       this.base.addChild(g);
     }
-    // Faded seat hexes sit on the faces and under the area borders. Small regions draw theirs in the enlarged copy.
+    // Faded seat dots sit on the faces and under the area borders. Small regions draw theirs in the enlarged copy.
     for (const p of this.layout.pieces) {
       if (p.enlarge) continue;
-      const hexes = new Graphics();
-      hexes.eventMode = "none";
-      this.hexLayers.set(p.id, hexes);
-      this.base.addChild(hexes);
+      const dots = new Graphics();
+      dots.eventMode = "none";
+      this.dotLayers.set(p.id, dots);
+      this.base.addChild(dots);
     }
 
     if (this.board.areaBorders) {
@@ -457,10 +479,10 @@ export class BoardView {
       const face = new Graphics();
       this.makeTappable(face, p.id);
       this.enlarged.set(p.id, face);
-      const hexes = new Graphics();
-      hexes.eventMode = "none";
-      this.hexLayers.set(p.id, hexes);
-      holder.addChild(halo, side, face, hexes);
+      const dots = new Graphics();
+      dots.eventMode = "none";
+      this.dotLayers.set(p.id, dots);
+      holder.addChild(halo, side, face, dots);
       this.base.addChild(holder);
     }
     this.setStyles({});
@@ -544,9 +566,9 @@ export class BoardView {
     this.liftShadow.fill({ color: INK });
     this.paint(this.liftFace, shapes, fill, this.opts.lineWidth);
     const style = this.styles[id];
-    if (style?.hexes) {
+    if (style?.dots) {
       const region = this.board.regions.find((r) => r.id === id)!;
-      this.drawHexes(this.liftFace, regionHexes(p, region.seats, region.label), style.hexes, region.seats, p.enlarge);
+      this.drawDots(this.liftFace, regionDots(p, region.seats, region.label), style.dots, region.seats, p.enlarge ?? { cx: 0, cy: 0, k: 1 }, true);
     }
     this.trace(this.liftFace, shapes);
     this.liftFace.stroke({ width: (this.opts.lineWidth * 2.2) / Math.sqrt(k), color: GOLD, join: "round", alignment: 1 });

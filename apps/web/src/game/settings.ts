@@ -12,17 +12,21 @@ export interface Settings {
   textScale: number;
   /** "system" follows the device's reduced-motion setting. */
   motion: "system" | "reduced" | "full";
-  /** Faded seat hexes on the board: off, tinted by who leads each region, or split by projected seats. */
-  seatHexes: "off" | "leader" | "split";
+  /** Faded seat dots on the board: off, tinted by who leads each region, or split by projected seats. */
+  seatDots: "off" | "leader" | "split";
 }
 
 const KEY = "mm.settings.v1";
-export const DEFAULT_SETTINGS: Settings = { music: 0.3, sound: 0.7, showTicker: true, recapSpeed: 1, textScale: 1, motion: "system", seatHexes: "leader" };
+export const DEFAULT_SETTINGS: Settings = { music: 0.3, sound: 0.7, showTicker: true, recapSpeed: 1, textScale: 1, motion: "system", seatDots: "leader" };
 
 export function loadSettings(): Settings {
   try {
     const raw = localStorage.getItem(KEY);
-    return raw ? { ...DEFAULT_SETTINGS, ...(JSON.parse(raw) as Partial<Settings>) } : DEFAULT_SETTINGS;
+    if (!raw) return DEFAULT_SETTINGS;
+    const saved = JSON.parse(raw) as Partial<Settings> & { seatHexes?: Settings["seatDots"] };
+    // The choice was saved as seatHexes while the seats were drawn as hexes.
+    if (saved.seatDots === undefined && saved.seatHexes !== undefined) saved.seatDots = saved.seatHexes;
+    return { ...DEFAULT_SETTINGS, ...saved };
   } catch {
     return DEFAULT_SETTINGS;
   }

@@ -173,11 +173,11 @@ export function planLines(state: GameState, plan: Plan, viewer: string): PlanLin
 /** A blank region in the region group picked in the Groups tab: light gold, so the group stands out on an empty board. */
 const FOCUS_FILL = 0xffe08a;
 
-/** Faded seat hexes on the board: none, one colour for the region's leader, or the projected split of its seats. */
-export type HexMode = "off" | "leader" | "split";
+/** Faded seat dots on the board: none, one colour for the region's leader, or the projected split of its seats. */
+export type DotMode = "off" | "leader" | "split";
 
-/** The hex colours for one region: nothing for off, the leader's colour on every seat, or each party's projected seats. */
-function hexGroups(mode: HexMode, seats: number, leader: number | null, split: [number, number][]): { color: number; count: number }[] | undefined {
+/** The dot colours for one region: nothing for off, the leader's colour on every seat, or each party's projected seats. */
+function dotGroups(mode: DotMode, seats: number, leader: number | null, split: [number, number][]): { color: number; count: number }[] | undefined {
   if (mode === "off") return undefined;
   if (mode === "leader") return leader === null ? [] : [{ color: leader, count: seats }];
   return split.filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).map(([color, count]) => ({ color, count }));
@@ -187,11 +187,11 @@ function hexGroups(mode: HexMode, seats: number, leader: number | null, split: [
  * How every region looks on the campaign board. `highlight` is a rival whose leads stay lit (rival view); `focus` is a
  * set of regions that stay lit (a region group picked in the Groups tab). Everything else fades.
  */
-export function boardStyles(state: GameState, plan: Plan, highlight: string | null, viewer: string | null, focus: string[] | null = null, hexMode: HexMode = "off"): Record<string, RegionStyle> {
+export function boardStyles(state: GameState, plan: Plan, highlight: string | null, viewer: string | null, focus: string[] | null = null, dotMode: DotMode = "off"): Record<string, RegionStyle> {
   const color = Object.fromEntries(state.players.map((p) => [p.id, hexToNumber(p.party.color)]));
   const you = viewer ? playerOf(state, viewer) : null;
   const styles: Record<string, RegionStyle> = {};
-  const projected = hexMode === "split" ? regionSeats(pack, state) : {};
+  const projected = dotMode === "split" ? regionSeats(pack, state) : {};
   for (const r of pack.regions) {
     const top = regionRanking(state, r.id)
       .map((id) => ({ id, steps: meterOf(state, r.id, id).steps }))
@@ -213,7 +213,7 @@ export function boardStyles(state: GameState, plan: Plan, highlight: string | nu
       member: (you?.members.some((m) => m.regionId === r.id) ?? false) || Object.values(plan.assign ?? {}).includes(r.id),
       planned: plan.steps?.[r.id] !== undefined,
       outlined: focus?.includes(r.id) ?? false,
-      ...(hexMode === "off" ? {} : { hexes: hexGroups(hexMode, r.seats, leader ? color[leader.id]! : null, Object.entries(projected[r.id] ?? {}).map(([id, n]): [number, number] => [color[id] ?? EMPTY, n])) ?? [] }),
+      ...(dotMode === "off" ? {} : { dots: dotGroups(dotMode, r.seats, leader ? color[leader.id]! : null, Object.entries(projected[r.id] ?? {}).map(([id, n]): [number, number] => [color[id] ?? EMPTY, n])) ?? [] }),
     };
   }
   return styles;
@@ -254,17 +254,17 @@ export function scenarioGame(kind: Scenario): GameState {
  * Election-night colours: called regions in the colour of the party that won the most seats there, at full
  * strength, with the seat split as the badge bar; regions not yet called stay unpainted.
  */
-export function electionStyles(state: GameState, calls: { regionId: string; seats: Record<string, number>; winner: string | null }[], called: number, hexMode: HexMode = "off"): Record<string, RegionStyle> {
+export function electionStyles(state: GameState, calls: { regionId: string; seats: Record<string, number>; winner: string | null }[], called: number, dotMode: DotMode = "off"): Record<string, RegionStyle> {
   const color = Object.fromEntries(state.players.map((p) => [p.id, hexToNumber(p.party.color)]));
   const styles: Record<string, RegionStyle> = {};
-  for (const r of pack.regions) styles[r.id] = { fill: EMPTY, ...(hexMode === "off" ? {} : { hexes: [] }) };
+  for (const r of pack.regions) styles[r.id] = { fill: EMPTY, ...(dotMode === "off" ? {} : { dots: [] }) };
   calls.slice(0, called).forEach((c) => {
     if (!(c.regionId in styles)) return; // reserved seats have no place on the board
     const split = Object.entries(c.seats).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
     styles[c.regionId] = {
       fill: c.winner ? color[c.winner]! : EMPTY,
       shares: split.slice(0, 3).map(([id, n]) => ({ color: color[id]!, share: n })),
-      ...(hexMode === "off" ? {} : { hexes: hexGroups(hexMode, pack.regions.find((r) => r.id === c.regionId)?.seats ?? 0, c.winner ? color[c.winner]! : null, split.map(([id, n]): [number, number] => [color[id]!, n])) ?? [] }),
+      ...(dotMode === "off" ? {} : { dots: dotGroups(dotMode, pack.regions.find((r) => r.id === c.regionId)?.seats ?? 0, c.winner ? color[c.winner]! : null, split.map(([id, n]): [number, number] => [color[id]!, n])) ?? [] }),
     };
   });
   return styles;
