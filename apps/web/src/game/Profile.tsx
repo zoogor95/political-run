@@ -34,7 +34,7 @@ export function ProfileScreen({ onBack, onParty, onLogin }: { onBack: () => void
           Back
         </button>
         <h1>Your profile</h1>
-        <span className="muted">{cloud.state === "off" ? "Kept in this browser" : "Backed up online"}</span>
+        <span className="muted">{cloud.state === "off" ? "Kept in this browser" : cloud.discord ? "Signed in with Discord" : "Backed up online"}</span>
       </header>
       <label className="creator-field profile-name">
         <span>Name</span>
@@ -196,7 +196,7 @@ function BackupPanel() {
     );
   }
 
-  const line = { syncing: "Syncing…", synced: `Backed up · last synced ${ago(cloud.syncedAt)}`, offline: "Can't reach the server right now. Changes will go up when it's back." }[cloud.state];
+  const line = { syncing: "Syncing…", synced: `${cloud.discord ? "Signed in with Discord" : "Backed up"} · last synced ${ago(cloud.syncedAt)}`, offline: "Can't reach the server right now. Changes will go up when it's back." }[cloud.state];
   return (
     <section className="backup on" data-testid="backup" aria-label="Online backup">
       <h2>Online backup</h2>
@@ -226,9 +226,11 @@ function BackupPanel() {
         <button type="button" disabled={busy} onClick={() => void attempt(syncNow)}>
           Sync now
         </button>
-        <button type="button" onClick={() => void attempt(stopBackup)} data-testid="backup-stop">
-          {cloud.username ? "Sign out of this device" : "Stop backing up here"}
-        </button>
+        {!cloud.discord && (
+          <button type="button" onClick={() => void attempt(stopBackup)} data-testid="backup-stop">
+            {cloud.username ? "Sign out of this device" : "Stop backing up here"}
+          </button>
+        )}
         {confirmDelete ? (
           <>
             <button type="button" className="danger" onClick={() => void attempt(deleteBackup).then(() => setConfirmDelete(false))} data-testid="backup-delete-yes">
@@ -374,6 +376,14 @@ function HomeRegions() {
 function AccountSection({ onLogin }: { onLogin: () => void }) {
   const cloud = useCloud();
   const username = cloud.state !== "off" ? cloud.username : null;
+  // Inside Discord the profile is the player's Discord account: nothing to sign in to or create.
+  if (cloud.state !== "off" && cloud.discord)
+    return (
+      <section className="backup account" data-testid="account-section" aria-label="Account">
+        <h2>Account</h2>
+        <p data-testid="account-discord">You're signed in with Discord. Your stats and achievements follow your Discord account.</p>
+      </section>
+    );
   return (
     <section className="backup account" data-testid="account-section" aria-label="Account">
       <h2>Account</h2>
