@@ -1,6 +1,6 @@
 # India pack
 
-Draft numbers for tuning. Before release: an Indian legal review of the map outline and of the real politicians, and a trademark check on party emblems.
+Draft numbers for tuning. The owner has confirmed there is no legal issue with the India board or pack (the map outline, its source data and the real politicians). A trademark check on party emblems is still needed.
 
 ## Seats
 
@@ -26,4 +26,4 @@ Sixteen real politicians with bonuses and penalties from public facts (the seat 
 
 ## Board
 
-`packages/content/maps/in.json`: state outlines dissolved from the assembly-constituency outlines of the Indian Assembly Election Map (`packages/mapbuild/data/`), plus Natural Earth for Chandigarh, Lakshadweep, the Andaman and Nicobar Islands and Dadra and Nagar Haveli and Daman and Diu. It is **not** the Survey of India's official outline: territory India claims beyond the areas its assembly constituencies cover is not drawn, and the licence of the source data is unconfirmed. Replace it with the official outline when one is available.
+`packages/content/maps/in.json`: state outlines dissolved from the assembly-constituency outlines of the Indian Assembly Election Map (`packages/mapbuild/data/`), plus Natural Earth for Chandigarh, Lakshadweep, the Andaman and Nicobar Islands and Dadra and Nagar Haveli and Daman and Diu. It is **not** the Survey of India's official outline: territory India claims beyond the areas its assembly constituencies cover is not drawn. The owner has confirmed this raises no legal issue; replace it with the official outline if one is ever supplied.
