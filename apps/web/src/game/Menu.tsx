@@ -4,7 +4,7 @@ import type { CustomCandidate } from "@majority-map/core";
 import { CandidatePicker } from "./Candidates";
 import { CandidateCreator, UnlockCard } from "./Creator";
 import { loadCustoms, useCustoms } from "./customs";
-import { majority } from "@majority-map/core";
+import { majority, MEMBER_TURNS, memberTurns } from "@majority-map/core";
 import { MAPS, map, mapDetail, setPreferredMap, type MapId } from "./model";
 import { candidateAvatar, Portrait, toAvatar } from "./Portrait";
 import { useOwns } from "./store";
@@ -490,11 +490,32 @@ export function SetupScreen({
                 {mapDetail(map)} · {map.pack.regions.length} regions · {majority(map.pack)} to win
               </span>
             </div>
-            {presidential && map.pack.rules.runningMateTurn !== undefined && (
-              <div className="field">
-                <span className="field-label">RUNNING MATE</span>
-                <b className="small">Picked at the start of turn {map.pack.rules.runningMateTurn}</b>
-              </div>
+            {memberTurns(map.pack, {}) > 0 && (
+              <label className="field member-turn" data-testid="setup-member-field">
+                <span className="field-label">{presidential ? "RUNNING MATE" : "PARTY MEMBERS"}</span>
+                <b className="small" data-testid="setup-member-value">
+                  {presidential ? `Picked at the start of turn ${config.memberEvery ?? memberTurns(map.pack, {})}` : `First pick on turn ${config.memberEvery ?? memberTurns(map.pack, {})}, then one every ${config.memberEvery ?? memberTurns(map.pack, {})} turns`}
+                </b>
+                <input
+                  type="range"
+                  min={MEMBER_TURNS.min}
+                  max={MEMBER_TURNS.max}
+                  step={1}
+                  value={config.memberEvery ?? memberTurns(map.pack, {})}
+                  aria-label={presidential ? "Turn the running mate is picked" : "Turns until party members can be picked"}
+                  onChange={(e) => {
+                    const turns = Number(e.target.value);
+                    // The map's own rule is not stored, so a match left alone follows the map.
+                    const rest = { ...config };
+                    delete rest.memberEvery;
+                    setConfig(turns === memberTurns(map.pack, {}) ? rest : { ...rest, memberEvery: turns });
+                  }}
+                  data-testid="setup-member-turn"
+                />
+                <small className="muted">
+                  {presidential ? "Earlier gives the running mate's bonuses sooner." : "A member can then be sent to a region you have entered, where they add a free pip every 3 turns. Shorter games want an earlier first pick."}
+                </small>
+              </label>
             )}
             <div className="field">
               <span className="field-label">CAMPAIGN LENGTH</span>

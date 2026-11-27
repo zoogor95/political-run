@@ -7106,3 +7106,7 @@
   .dots-toggle button:first-of-type { border-left: 0; }
 }
 .match-stats th:first-child, .match-stats td:first-child { padding-right: 10px; }
+
+/* Setup: the slider for when party members come. */
+.member-turn { display: flex; flex-direction: column; gap: 4px; }
+.member-turn input[type="range"] { width: 100%; accent-color: var(--ink); }

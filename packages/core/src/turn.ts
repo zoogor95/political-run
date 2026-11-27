@@ -11,7 +11,12 @@ export interface MatchSetup {
   luck?: boolean;
   /** Calm first turn: nobody clashes on turn 1 (see GameState.calmStart). */
   calmStart?: boolean;
+  /** When party members (or the running mate) come, 2 to 20 turns (see GameState.memberEvery). */
+  memberEvery?: number;
 }
+
+/** The fewest and most turns a match may set for party members. */
+export const MEMBER_TURNS = { min: 2, max: 20 } as const;
 
 /** Starts a match on an empty board. Every player gets the first turn's base money. */
 export function createMatch(pack: MapPack, setup: MatchSetup): GameState {
@@ -25,6 +30,9 @@ export function createMatch(pack: MapPack, setup: MatchSetup): GameState {
   }
   for (const p of setup.players) {
     if (!pack.candidates.some((c) => c.id === p.leaderId)) throw new Error(`Unknown leader "${p.leaderId}"`);
+  }
+  if (setup.memberEvery !== undefined && (!Number.isInteger(setup.memberEvery) || setup.memberEvery < MEMBER_TURNS.min || setup.memberEvery > MEMBER_TURNS.max)) {
+    throw new Error(`Party members start on turn ${MEMBER_TURNS.min} to ${MEMBER_TURNS.max}`);
   }
   const meters: GameState["meters"] = {};
   for (const id of trackIds(pack)) {
@@ -52,21 +60,31 @@ export function createMatch(pack: MapPack, setup: MatchSetup): GameState {
     seed: setup.seed,
     ...(setup.luck ? { luck: true } : {}),
     ...(setup.calmStart ? { calmStart: true } : {}),
+    ...(setup.memberEvery !== undefined ? { memberEvery: setup.memberEvery } : {}),
   };
+}
+
+/**
+ * Turns between party member picks (Parliamentary, the first on that turn) or the turn the running mate is picked
+ * (Presidential): the match's own choice if it made one, otherwise the pack's rule. 0 means no picks.
+ */
+export function memberTurns(pack: MapPack, state: Pick<GameState, "memberEvery">): number {
+  if (state.memberEvery !== undefined) return pack.rules.runningMateTurn !== undefined || pack.rules.memberPickEvery > 0 ? state.memberEvery : 0;
+  return pack.rules.runningMateTurn ?? pack.rules.memberPickEvery;
 }
 
 /** True on a turn with a pick: every Nth turn for party members (Parliamentary), or the running mate turn (Presidential). */
 export function isPickTurn(pack: MapPack, state: GameState): boolean {
-  const mate = pack.rules.runningMateTurn;
-  if (mate !== undefined) return state.turn === mate;
-  const every = pack.rules.memberPickEvery;
+  const every = memberTurns(pack, state);
+  if (pack.rules.runningMateTurn !== undefined) return state.turn === every;
   return every > 0 && state.turn % every === 0;
 }
 
 /** Picks a player is allowed by this turn: one running mate, or one party member per Nth turn. */
 function picksAllowed(pack: MapPack, state: GameState): number {
-  if (pack.rules.runningMateTurn !== undefined) return state.turn >= pack.rules.runningMateTurn ? 1 : 0;
-  return pack.rules.memberPickEvery > 0 ? Math.floor(state.turn / pack.rules.memberPickEvery) : 0;
+  const every = memberTurns(pack, state);
+  if (pack.rules.runningMateTurn !== undefined) return state.turn >= every ? 1 : 0;
+  return every > 0 ? Math.floor(state.turn / every) : 0;
 }
 
 /** Members are assigned to regions and bring free pips (Parliamentary); running mates are not (Presidential). */
@@ -128,7 +146,7 @@ export function validatePlan(pack: MapPack, state: GameState, playerId: string, 
   const members = player.members.map((m) => m.candidateId);
   if (plan.pick !== undefined) {
     const picksSoFar = player.members.length;
-    if (!isPickTurn(pack, state)) add("not_pick_turn", mate ? `The running mate is picked on turn ${pack.rules.runningMateTurn}` : `Party members are picked every ${pack.rules.memberPickEvery} turns`);
+    if (!isPickTurn(pack, state)) add("not_pick_turn", mate ? `The running mate is picked on turn ${memberTurns(pack, state)}` : `Party members are picked every ${memberTurns(pack, state)} turns`);
     else if (picksSoFar >= picksAllowed(pack, state)) add("bad_pick", mate ? "You already have a running mate" : "You've already picked a member this turn");
     else if (!pack.candidates.some((c) => c.id === plan.pick)) add("bad_pick", "Unknown candidate");
     else if (plan.pick === player.leaderId) add("bad_pick", "Your leader can't also be a member");

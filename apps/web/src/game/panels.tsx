@@ -1,5 +1,6 @@
 import {
   canPick,
+  memberTurns,
   controllers,
   eligibleWallets,
   groupCampaignCost,
@@ -535,7 +536,7 @@ function TicketPanel({ game }: { game: GameApi }) {
   const { state, plan } = game;
   const you = playerOf(state, game.viewer);
   const leader = candidate(you.leaderId);
-  const mateTurn = pack.rules.runningMateTurn ?? 5;
+  const mateTurn = memberTurns(pack, state);
   const mateId = you.members[0]?.candidateId ?? plan.pick;
   const mate = mateId ? candidate(mateId) : null;
   const share = pack.rules.memberSharePct;
@@ -589,7 +590,7 @@ export function PartyPanel({ game }: { game: GameApi }) {
 function MembersPanel({ game }: { game: GameApi }) {
   const { state, plan } = game;
   const you = playerOf(state, game.viewer);
-  const every = pack.rules.memberPickEvery;
+  const every = memberTurns(pack, state);
   const nextPick = Math.ceil((state.turn + (canPick(pack, state, game.viewer) ? 0 : 1)) / every) * every;
   const members = [...you.members, ...(plan.pick ? [{ candidateId: plan.pick, regionId: null, assignedTurn: null }] : [])];
   const usedRegions = new Set([...you.members.map((m) => m.regionId), ...Object.values(plan.assign ?? {})]);

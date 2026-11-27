@@ -32,6 +32,8 @@ export interface MatchConfig {
   luck?: boolean;
   /** Calm first turn: parties that aim at the same step on turn 1 all get it, so nobody's opening is lost to a clash. */
   calmStart?: boolean;
+  /** When party members (or the running mate) come: every this many turns, the first on it. Absent: the map's rule. */
+  memberEvery?: number;
   /** Online: seconds each person has to send a plan; none waits for everyone. */
   turnSeconds?: number | null;
 }
