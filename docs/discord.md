@@ -26,9 +26,12 @@ Application ID: `1575976327570522263` (public; it is the `DISCORD_CLIENT_ID` var
 | Activities → Enable Activities | on |
 | URL mapping `/` | `majority-map.muhammademadk.workers.dev` (the web site) |
 | URL mapping `/mm` | `majority-map-api.muhammademadk.workers.dev` (the API) |
-| OAuth2 scope the game asks for | `identify` |
 
-The client secret is a Worker secret, never committed: `wrangler secret put DISCORD_CLIENT_SECRET` (or Cloudflare dashboard →
+The `identify` scope needs no Portal setting: the game asks for it from code when it opens (the first time, Discord shows the
+player a small Authorize pop-up). Nothing else is requested: no email, servers or friends. If Discord asks for an OAuth2
+redirect, add `https://127.0.0.1`.
+
+The client secret (Portal → OAuth2) is a Worker secret, never committed: `wrangler secret put DISCORD_CLIENT_SECRET` (or Cloudflare dashboard →
 the Worker → Settings → Variables and Secrets). Without it, `POST /api/accounts/discord` answers 404 `no_discord` and the
 game offers "Try again" or "Play without signing in".
 
