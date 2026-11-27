@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { baseIncomeFor } from "../src/index.js";
 import {
+  createMatch,
   allInContention,
   costMultiplier,
   inContention,
@@ -174,6 +175,21 @@ describe("party members and free pips", () => {
     const r = resolveTurn(pack, s, { a: { pick: "dev" } });
     expect(r.state.players[0]!.members).toHaveLength(1);
     expect(validatePlan(pack, r.state, "a", { pick: "eve" }).map((i) => i.code)).toEqual(["not_pick_turn"]);
+  });
+
+  it("a match can choose when members come: the first pick on that turn, then every that many turns", () => {
+    const base = newMatch();
+    const s = createMatch(pack, { seed: 42, memberEvery: 3, players: base.players.map((p) => ({ id: p.id, leaderId: p.leaderId, party: p.party })) });
+    expect(s.memberEvery).toBe(3);
+    expect(validatePlan(pack, s, "a", { pick: "dev" }).map((i) => i.code)).toEqual(["not_pick_turn"]);
+    s.turn = 3;
+    expect(validatePlan(pack, s, "a", { pick: "dev" })).toEqual([]);
+    const r = resolveTurn(pack, s, { a: { pick: "dev" } });
+    expect(validatePlan(pack, r.state, "a", { pick: "eve" }).map((i) => i.code)).toEqual(["not_pick_turn"]); // turn 4
+    r.state.turn = 6;
+    expect(validatePlan(pack, r.state, "a", { pick: "eve" })).toEqual([]);
+    // Only 2 to 20 turns make sense.
+    for (const bad of [0, 1, 21, 2.5]) expect(() => createMatch(pack, { seed: 42, memberEvery: bad, players: base.players.map((p) => ({ id: p.id, leaderId: p.leaderId, party: p.party })) })).toThrow();
   });
 
   it("the pool excludes yourself and opponents' leaders; two players may pick the same person", () => {

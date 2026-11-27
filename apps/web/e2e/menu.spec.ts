@@ -235,3 +235,15 @@ test("turning the calm first turn off starts a match without it", async ({ page 
   await boardReady(page);
   expect(await page.evaluate(() => (window as unknown as { __game: { game: { state: { calmStart?: boolean } } } }).__game.game.state.calmStart ?? false)).toBe(false);
 });
+
+test("a slider at setup sets when party members come, and the match follows it", async ({ page }) => {
+  await page.goto("/");
+  await page.getByTestId("new-solo").click();
+  // The map's own rule to begin with: the first pick on turn 5.
+  await expect(page.getByTestId("setup-member-value")).toContainText("First pick on turn 5");
+  await page.getByTestId("setup-member-turn").fill("3");
+  await expect(page.getByTestId("setup-member-value")).toContainText("First pick on turn 3, then one every 3 turns");
+  await page.getByTestId("start-match").click();
+  await boardReady(page);
+  expect(await page.evaluate(() => (window as unknown as { __game: { game: { state: { memberEvery?: number } } } }).__game.game.state.memberEvery)).toBe(3);
+});

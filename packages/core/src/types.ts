@@ -192,6 +192,11 @@ export interface GameState {
   luck?: boolean;
   /** Calm first turn: on turn 1 parties that aim at the same step of the same track all get it, instead of clashing. */
   calmStart?: boolean;
+  /**
+   * The match's own choice of when party members come (Parliamentary: one pick every this many turns, the first on
+   * this turn) or when the running mate is picked (Presidential). Absent: the pack's rule (see memberTurns).
+   */
+  memberEvery?: number;
 }
 
 /** What a player submits for one turn. */

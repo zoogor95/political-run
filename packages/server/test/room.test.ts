@@ -54,6 +54,15 @@ describe("the lobby", () => {
     expect(() => checkSetup({ ...SETUP, seats: SETUP.seats.map((s, i) => (i === 0 ? { ...s, leaderId: "nobody" } : s)) })).toThrow();
   });
 
+  it("keeps the host's choice of when party members come, and refuses turns that make no sense", () => {
+    const room = newRoom("ABC123", "match-1", { ...structuredClone(SETUP), memberEvery: 3 }, HOST, 4242, 0);
+    join(room, "friend", "Sam");
+    setReady(room, "friend", true);
+    start(room, "host");
+    expect(room.state!.memberEvery).toBe(3);
+    for (const bad of [1, 21, 2.5]) expect(() => checkSetup({ ...SETUP, memberEvery: bad })).toThrow("Party members");
+  });
+
   it("makes six-character codes that are easy to read out", () => {
     for (let i = 0; i < 50; i++) expect(inviteCode()).toMatch(/^[0-9A-HJKMNP-TV-Z]{6}$/);
   });

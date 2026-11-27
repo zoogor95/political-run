@@ -53,6 +53,8 @@ export interface MatchSetup {
   luck?: boolean;
   /** Calm first turn: no clashes on turn 1. */
   calmStart?: boolean;
+  /** When party members (or the running mate) come: 2 to 20 turns. Absent: the map's rule. */
+  memberEvery?: number;
   /** Time each person has to send a plan; none means the match waits for everyone. */
   turnSeconds?: number | null;
   /** A quick match found by matchmaking; "ranked" ones move the players' ratings. Absent: a private match. */
@@ -173,7 +175,7 @@ export function checkSetup(setup: MatchSetup): void {
   if (!Array.isArray(customs) || customs.length > 5) throw new RoomError("Too many custom candidates");
   for (const c of customs) if (c.packId !== base.id || validateCustom(base, c).length > 0) throw new RoomError("A custom candidate breaks the creator's rules");
   try {
-    createMatch(packFor(setup), { seed: 1, players: playersOf(setup.seats) });
+    createMatch(packFor(setup), { seed: 1, players: playersOf(setup.seats), ...(setup.memberEvery !== undefined ? { memberEvery: setup.memberEvery } : {}) });
   } catch (e) {
     throw new RoomError(e instanceof Error ? e.message : "That setup can't start");
   }
@@ -315,7 +317,7 @@ export function start(room: RoomData, accountId: string, now = Date.now()): void
   if (room.seats.some((s) => s.kind === "human" && !s.accountId)) throw new RoomError("Wait until every friend's seat is taken");
   // The host starting is their ready; everyone else says so themselves.
   if (room.seats.some((s) => s.kind === "human" && s.accountId !== room.host && !s.ready)) throw new RoomError("Wait until everyone is ready");
-  room.state = createMatch(packFor(room.setup), { seed: room.seed, players: playersOf(room.seats), ...(room.setup.luck ? { luck: true } : {}), ...(room.setup.calmStart ? { calmStart: true } : {}) });
+  room.state = createMatch(packFor(room.setup), { seed: room.seed, players: playersOf(room.seats), ...(room.setup.luck ? { luck: true } : {}), ...(room.setup.calmStart ? { calmStart: true } : {}), ...(room.setup.memberEvery !== undefined ? { memberEvery: room.setup.memberEvery } : {}) });
   room.status = "active";
   room.deadline = nextDeadline(room, now);
 }

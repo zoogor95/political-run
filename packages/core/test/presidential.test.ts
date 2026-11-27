@@ -190,6 +190,12 @@ describe("Presidential: running mate", () => {
     expect(canPick(pack, s, "a")).toBe(false);
   });
 
+  it("can be moved to another turn by the match", () => {
+    const s = { ...createMatch(pack, { seed: 7, memberEvery: 3, players: ["a", "b", "c"].map((id, i) => ({ id, leaderId: ["ann", "bob", "cat"][i]!, party: { name: `${id} Party`, color: `#00000${i}`, emblem: `e${i}` } })) }), turn: 3 };
+    expect(canPick(pack, s, "a")).toBe(true);
+    expect(canPick(pack, { ...s, turn: 5 }, "a")).toBe(false);
+  });
+
   it("comes from every candidate except yourself and your opponents' candidates; several players may pick the same one", () => {
     const s = onTurn(5);
     expect(pickPool(pack, s, "a")).toEqual(["dev", "eve"]);
