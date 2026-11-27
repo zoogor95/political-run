@@ -181,6 +181,16 @@ test("after a turn: BREAKING card, region-by-region recap, then the turn summary
 
   // The recap reveals changed regions one at a time; the top bar still shows the turn being recapped.
   await expect(page.getByTestId("recap-card")).toBeVisible();
+  // The Replay, speed and Skip buttons sit above the region's update (read in one step: the recap moves on by itself).
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const c = document.querySelector('[data-testid="recap"] .recap-controls')?.getBoundingClientRect();
+        const k = document.querySelector('[data-testid="recap-card"]')?.getBoundingClientRect();
+        return c && k ? c.bottom <= k.top + 1 : null;
+      }),
+    )
+    .toBe(true);
   await expect(page.getByTestId("turn")).toContainText("Turn 1");
   await page.getByRole("button", { name: "2× speed" }).click();
   await expect(page.getByRole("button", { name: "2× speed" })).toHaveAttribute("aria-pressed", "true");
