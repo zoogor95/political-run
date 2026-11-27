@@ -7,6 +7,7 @@ import { EmblemIcon } from "./Menu";
 import { COLORS, EMBLEMS, EMBLEM_NAME } from "./setup";
 import { useProfile } from "./profile";
 import { enablePush, pushOn, pushSupported } from "./push";
+import { inDiscord } from "./discord";
 import { inviteLink, watchLink, myMatches, normalizeInvite, type MatchLink, type MatchSummary, type RoomView } from "./online";
 
 /** Re-renders whenever the link changes (a new view, the connection, an error). */
@@ -167,20 +168,28 @@ export function LobbyScreen({ link: raw, onBack, onPlay }: { link: MatchLink; on
       <section className="backup lobby-code">
         <h2>Invite code</h2>
         <code data-testid="invite-code">{link.code}</code>
-        <p className="small">
-          Friends choose Play with friends, then Join, and type this code. Or send them the link:{" "}
-          <a href={inviteLink(link.code)} data-testid="invite-link">
-            {inviteLink(link.code)}
-          </a>
-          . Anyone can watch without a seat with the Watch button, or this link:{" "}
-          <a href={watchLink(link.code)} data-testid="watch-link">
-            {watchLink(link.code)}
-          </a>
-        </p>
+        {inDiscord() ? (
+          <p className="small" data-testid="lobby-discord">
+            Everyone in this voice channel is taken here when they open Majority Map. Someone outside Discord can use Play with friends, then Join, and type this code.
+          </p>
+        ) : (
+          <p className="small">
+            Friends choose Play with friends, then Join, and type this code. Or send them the link:{" "}
+            <a href={inviteLink(link.code)} data-testid="invite-link">
+              {inviteLink(link.code)}
+            </a>
+            . Anyone can watch without a seat with the Watch button, or this link:{" "}
+            <a href={watchLink(link.code)} data-testid="watch-link">
+              {watchLink(link.code)}
+            </a>
+          </p>
+        )}
         <div className="backup-actions">
-          <button type="button" onClick={() => void copy()}>
-            {copied ? "Copied" : "Copy invite link"}
-          </button>
+          {!inDiscord() && (
+            <button type="button" onClick={() => void copy()}>
+              {copied ? "Copied" : "Copy invite link"}
+            </button>
+          )}
           <NotifyButton />
         </div>
       </section>

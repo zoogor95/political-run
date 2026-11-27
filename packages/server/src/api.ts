@@ -148,6 +148,12 @@ async function discordUser(env: Env, code: string): Promise<{ id: string; name: 
   return { id: user.id, name: discordName(user), accessToken: token.access_token };
 }
 
+/** A Discord Activity session id (instance_id in the Activity's address): letters, digits and a few separators. */
+function cleanInstanceId(value: unknown): string {
+  if (typeof value !== "string" || !/^[A-Za-z0-9_.-]{6,100}$/.test(value)) throw new ApiError(400, "bad_instance", "That isn't a Discord session id");
+  return value;
+}
+
 /** The country each map is about, as the two-letter code a profile keeps for where its player lives. */
 const HOME_COUNTRY: Record<string, string> = { uk: "GB", pk: "PK", my: "MY", in: "IN", us: "US" };
 
@@ -314,6 +320,43 @@ async function route(req: Request, env: Env, now: number): Promise<Response> {
     const stub = env.MATCHES.get(env.MATCHES.idFromName(code));
     await stub.fetch("https://room/create", { method: "POST", body: JSON.stringify({ code, matchId, setup, host: { accountId, name }, seed }) });
     return json({ code }, 201);
+  }
+
+  // A Discord voice channel's match. The Activity session (instance) a player is in has at most one live match: the host
+  // registers the one they opened, and everyone else who opens the Activity there is shown it to join. A finished match frees
+  // the session for a new one.
+  if (at("GET", "/api/discord/instance")) {
+    const { accountId } = await authed(req, env, now);
+    const id = cleanInstanceId(new URL(req.url).searchParams.get("id"));
+    const row = await env.DB.prepare(
+      `SELECT m.id AS matchId, m.invite_code AS code, m.status, m.map_pack_id AS map, a.display_name AS host,
+              (SELECT COUNT(*) FROM match_seats x WHERE x.match_id = m.id AND x.account_id IS NOT NULL) AS people,
+              EXISTS (SELECT 1 FROM match_seats y WHERE y.match_id = m.id AND y.account_id = ?) AS youIn
+         FROM discord_instances d JOIN matches m ON m.id = d.match_id LEFT JOIN accounts a ON a.id = m.created_by
+        WHERE d.instance_id = ? AND m.status IN ('lobby', 'active')`,
+    )
+      .bind(accountId, id)
+      .first<{ matchId: string; code: string; status: string; map: string; host: string | null; people: number; youIn: number }>();
+    return json({ match: row ? { code: row.code, status: row.status, map: row.map, host: row.host ?? "Someone", people: row.people, youIn: row.youIn === 1 } : null });
+  }
+
+  if (at("PUT", "/api/discord/instance")) {
+    const { accountId } = await authed(req, env, now);
+    const b = await body<{ instanceId?: unknown; code?: unknown }>(req);
+    const id = cleanInstanceId(b.instanceId);
+    const match = typeof b.code === "string" ? await env.DB.prepare("SELECT id, status, created_by FROM matches WHERE invite_code = ?").bind(b.code.toUpperCase()).first<{ id: string; status: string; created_by: string | null }>() : null;
+    // Only the person who opened a match can say where it is being played.
+    if (!match || match.created_by !== accountId) throw new ApiError(404, "no_match", "You don't have a match with that code");
+    if (match.status !== "lobby" && match.status !== "active") throw new ApiError(409, "match_over", "That match is over");
+    const taken = await env.DB.prepare("SELECT m.status, m.created_by AS host FROM discord_instances d JOIN matches m ON m.id = d.match_id WHERE d.instance_id = ? AND m.status IN ('lobby', 'active') AND m.id != ?")
+      .bind(id, match.id)
+      .first<{ status: string; host: string | null }>();
+    // A host can swap their own lobby for a fresh one (they backed out and set up again); a match in play or someone else's lobby stays.
+    if (taken && !(taken.status === "lobby" && taken.host === accountId)) throw new ApiError(409, "has_match", "This voice channel already has a match going");
+    await env.DB.prepare("INSERT INTO discord_instances (instance_id, match_id, created_by, created_at) VALUES (?, ?, ?, ?) ON CONFLICT (instance_id) DO UPDATE SET match_id = excluded.match_id, created_by = excluded.created_by, created_at = excluded.created_at")
+      .bind(id, match.id, accountId, now)
+      .run();
+    return json({ ok: true });
   }
 
   // The player's ongoing matches: lobbies they opened, matches they sit in (with whether it's their move), and

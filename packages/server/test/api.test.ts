@@ -612,3 +612,91 @@ describe("sign-in from inside Discord", () => {
     expect((await call("GET", "/api/health", { origin: "https://999.discordsays.com" })).headers.get("access-control-allow-origin")).toBeNull();
   });
 });
+
+describe("a Discord voice channel's match", () => {
+  const INSTANCE = "i-1234567890-gc-111-222";
+  const player = async (key: string) => (await signIn(key)).data as { token: string; account: { id: string } };
+  /** A match as the room makes it, without the room: a row for the match and one for the host's seat. */
+  async function match(code: string, host: { account: { id: string } }, status = "lobby") {
+    const id = `m-${code}`;
+    await env.DB.batch([
+      env.DB.prepare("INSERT INTO matches (id, mode, game_type, map_pack_id, content_version, engine_version, seed, status, invite_code, created_by, created_at) VALUES (?, 'private', 'parliamentary', 'uk', '1', '1', 1, ?, ?, ?, ?)").bind(id, status, code, host.account.id, T0),
+      env.DB.prepare("INSERT INTO match_seats (match_id, seat, account_id, candidate_kind, candidate_ref, party_name) VALUES (?, 0, ?, 'roster', 'x', 'Host party')").bind(id, host.account.id),
+    ]);
+    return id;
+  }
+  const where = (token: string, id = INSTANCE) => call("GET", `/api/discord/instance?id=${id}`, { token });
+  const register = (token: string, code: string, id = INSTANCE) => call("PUT", "/api/discord/instance", { token, body: { instanceId: id, code } });
+
+  it("shows nothing until the host says which match the voice channel is playing", async () => {
+    const host = await player("a".repeat(43));
+    await match("ABC123", host);
+    expect((await where(host.token)).data.match).toBeNull();
+    expect((await register(host.token, "ABC123")).status).toBe(200);
+    const seen = (await where(host.token)).data.match;
+    expect(seen).toMatchObject({ code: "ABC123", status: "lobby", map: "uk", people: 1, youIn: true });
+  });
+
+  it("shows a friend the same match, and whether they already have a seat in it", async () => {
+    const host = await player("a".repeat(43));
+    const friend = await player("b".repeat(43));
+    const id = await match("ABC123", host);
+    await register(host.token, "ABC123");
+    expect((await where(friend.token)).data.match).toMatchObject({ code: "ABC123", people: 1, youIn: false });
+    await env.DB.prepare("INSERT INTO match_seats (match_id, seat, account_id, candidate_kind, candidate_ref, party_name) VALUES (?, 1, ?, 'roster', 'y', 'Friend party')").bind(id, friend.account.id).run();
+    expect((await where(friend.token)).data.match).toMatchObject({ people: 2, youIn: true });
+  });
+
+  it("only lets the person who opened a match register it, and only while it's still going", async () => {
+    const host = await player("a".repeat(43));
+    const other = await player("b".repeat(43));
+    const id = await match("ABC123", host);
+    expect((await register(other.token, "ABC123")).data.error.code).toBe("no_match");
+    expect((await register(host.token, "ZZZZZZ")).data.error.code).toBe("no_match");
+    await env.DB.prepare("UPDATE matches SET status = 'finished' WHERE id = ?").bind(id).run();
+    expect((await register(host.token, "ABC123")).data.error.code).toBe("match_over");
+  });
+
+  it("keeps one live match per voice channel, and frees it when that match is over", async () => {
+    const host = await player("a".repeat(43));
+    const second = await player("b".repeat(43));
+    const first = await match("ABC123", host);
+    await match("DEF456", second);
+    await register(host.token, "ABC123");
+    // A second match can't take the channel while the first is going.
+    const clash = await register(second.token, "DEF456");
+    expect(clash.status).toBe(409);
+    expect(clash.data.error.code).toBe("has_match");
+    expect((await where(second.token)).data.match.code).toBe("ABC123");
+    // Registering the same match again is fine.
+    expect((await register(host.token, "ABC123")).status).toBe(200);
+    // Once it finishes the channel shows nothing, and the next match can take it.
+    await env.DB.prepare("UPDATE matches SET status = 'finished' WHERE id = ?").bind(first).run();
+    expect((await where(second.token)).data.match).toBeNull();
+    expect((await register(second.token, "DEF456")).status).toBe(200);
+    expect((await where(host.token)).data.match.code).toBe("DEF456");
+  });
+
+  it("lets a host swap their own waiting lobby for a new one, but not a match in play", async () => {
+    const host = await player("a".repeat(43));
+    const first = await match("ABC123", host);
+    await match("DEF456", host);
+    await match("GHJ789", host);
+    await register(host.token, "ABC123");
+    expect((await register(host.token, "DEF456")).status).toBe(200); // still a lobby, and theirs
+    expect((await where(host.token)).data.match.code).toBe("DEF456");
+    await env.DB.prepare("UPDATE matches SET status = 'active' WHERE invite_code = 'DEF456'").run();
+    expect((await register(host.token, "GHJ789")).data.error.code).toBe("has_match"); // in play now: it stays
+    expect(first).toBeTruthy();
+  });
+
+  it("keeps different voice channels apart, needs a signed-in player, and refuses a made-up session id", async () => {
+    const host = await player("a".repeat(43));
+    await match("ABC123", host);
+    await register(host.token, "ABC123");
+    expect((await where(host.token, "i-9999999999-gc-333-444")).data.match).toBeNull();
+    expect((await call("GET", `/api/discord/instance?id=${INSTANCE}`)).status).toBe(401);
+    expect((await where(host.token, "x")).data.error.code).toBe("bad_instance");
+    expect((await register(host.token, "ABC123", "bad id with spaces")).data.error.code).toBe("bad_instance");
+  });
+});
