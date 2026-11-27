@@ -22,6 +22,8 @@ import type { GameStart } from "./game/useGame";
 import { Lab } from "./Lab";
 import { RotateNotice } from "./game/Rotate";
 import { LobbyScreen, OngoingScreen, OnlineHub } from "./game/Online";
+import { VoiceChannelCard, useAutoJoinVoiceMatch } from "./game/VoiceChannel";
+import { registerVoiceMatch } from "./game/voice";
 import { MatchLink, normalizeInvite, openLobby, type RoomView } from "./game/online";
 import "./fonts.css";
 import "./styles.css";
@@ -81,7 +83,7 @@ function App() {
   const toMenu = () => {
     if (screen.name === "game" && screen.start.online) screen.start.online.link.close();
     // Drop ?join= (or ?watch=) so a reload goes to the menu, not back into the lobby.
-    if (/(join|watch)=/.test(location.search)) history.replaceState(null, "", location.pathname);
+    if (!inDiscord() && /(join|watch)=/.test(location.search)) history.replaceState(null, "", location.pathname);
     setScreen({ name: "menu" });
   };
   // While in an online match the address carries its code, so a reload rejoins it.
@@ -89,7 +91,8 @@ function App() {
   const code = link?.code;
   const param = link?.watching ? "watch" : "join";
   useEffect(() => {
-    if (code && !location.search.includes(`${param}=${code}`)) history.replaceState(null, "", `?${param}=${code}`);
+    // Not inside Discord: its address carries what the Activity needs (a reload would lose it).
+    if (code && !inDiscord() && !location.search.includes(`${param}=${code}`)) history.replaceState(null, "", `?${param}=${code}`);
   }, [code, param]);
   const play = useCallback((link: MatchLink, view: RoomView) => {
     selectMap(view.setup.map, view.setup.customs ?? []);
@@ -97,6 +100,8 @@ function App() {
   }, []);
   // A quick match found: open it like a friend's lobby (it has already started, so it goes straight to the game).
   const quickMatched = useCallback((code: string) => setScreen({ name: "lobby", link: new MatchLink(code) }), []);
+  // Inside Discord, opening the game takes the player to the match their voice channel is playing.
+  useAutoJoinVoiceMatch((code) => setScreen((s) => (s.name === "menu" ? { name: "lobby", link: new MatchLink(code) } : s)));
   const [settingsOpen, setSettingsOpen] = useState(false);
   const openSettings = () => setSettingsOpen(true);
   return (
@@ -126,6 +131,7 @@ function App() {
             setScreen({ name: "setup", mode });
           }}
           onSettings={openSettings}
+          voice={inDiscord() ? <VoiceChannelCard onJoin={(code) => setScreen({ name: "lobby", link: new MatchLink(code) })} onWatch={(code) => setScreen({ name: "lobby", link: new MatchLink(code, true) })} /> : undefined}
         />
       )}
       {screen.name === "profile" && <ProfileScreen onBack={() => setScreen({ name: "menu" })} onParty={() => setScreen({ name: "party" })} onLogin={() => setScreen({ name: "login" })} />}
@@ -153,7 +159,11 @@ function App() {
           onBack={() => setScreen(screen.mode === "online" ? { name: "online" } : { name: "menu" })}
           onStart={(config) => {
             if (config.mode === "online") {
-              return openLobby(config).then((code) => setScreen({ name: "lobby", link: new MatchLink(code) }));
+              // Inside Discord the match is registered to the voice channel first, so everyone there is taken to it.
+              return openLobby(config).then(async (code) => {
+                await registerVoiceMatch(code);
+                setScreen({ name: "lobby", link: new MatchLink(code) });
+              });
             }
             selectMap(config.map ?? "uk", config.customs ?? []);
             clearSave();

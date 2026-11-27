@@ -17,6 +17,19 @@ site is served at `https://<application id>.discordsays.com`, and when Discord o
   without `eval` (`packages/board`), because Discord's content security policy forbids both.
 - **No service worker or push inside Discord** (they only start in a top-level page).
 
+## The voice channel's match
+
+Everyone who opens the Activity in one voice channel session shares Discord's `instance_id`. The host registers the match
+they open against it (`PUT /api/discord/instance`, table `discord_instances`); the game then
+
+- takes anyone who opens the Activity straight into that lobby (or back to their seat in a match in play), once per launch,
+- shows a card on the main menu with the match (Join, or Watch if it has started without them), refreshed every few seconds,
+- hides the invite link inside Discord (it would open outside it); the six-letter code still works for anyone outside.
+
+One live match per session. The host can swap their own waiting lobby for a new one; a match in play, or someone else's lobby,
+keeps the channel until it finishes. The address inside Discord is left alone (no `?join=`): its parameters are what Discord
+opened the Activity with.
+
 ## Developer Portal settings
 
 Application ID: `1575976327570522263` (public; it is the `DISCORD_CLIENT_ID` var in `packages/server/wrangler.toml`).
@@ -45,5 +58,5 @@ game offers "Try again" or "Play without signing in".
 
 ## Not built yet
 
-Voice-channel lobby (everyone who launches the Activity joins the same match room, with Discord names and avatars), rich
-presence, and linking a Discord login to an existing web profile.
+Discord avatars in the lobby, rich presence ("Playing Majority Map: turn 7"), and linking a Discord login to an existing web
+profile.

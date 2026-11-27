@@ -124,6 +124,7 @@ export function MainMenu({
   onQuick,
   onLeaderboards,
   onTournaments,
+  voice,
 }: {
   onContinue: () => void;
   onNew: (mode: Mode) => void;
@@ -135,6 +136,8 @@ export function MainMenu({
   onQuick: () => void;
   onLeaderboards: () => void;
   onTournaments: () => void;
+  /** Inside Discord: the card for the voice channel's match. */
+  voice?: ReactNode;
 }) {
   const save = loadMatch();
   const profile = useProfile();
@@ -191,6 +194,8 @@ export function MainMenu({
           </span>
         </button>
       </header>
+
+      {voice}
 
       {(save || newcomer) && (
         <div className="menu-callouts">
