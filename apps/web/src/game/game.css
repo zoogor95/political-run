@@ -1265,10 +1265,12 @@
   color: #8e1b14;
 }
 
+/* The buttons sit above the region's update, so they stay put as each update changes size. */
 .recap-controls {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
+  margin: 8px 0 4px;
 }
 
 .recap-controls button[aria-pressed="true"] {

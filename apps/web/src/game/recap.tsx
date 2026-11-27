@@ -85,6 +85,17 @@ export function RecapPanel({ report, regionId, controls, label }: { report: Turn
           {Math.min(controls.index + 1, controls.total)} / {controls.total}
         </span>
       </div>
+      <div className="recap-controls">
+        <button type="button" onClick={controls.replay}>
+          Replay
+        </button>
+        <button type="button" aria-pressed={controls.speed === 2} onClick={() => controls.setSpeed(controls.speed === 2 ? 1 : 2)}>
+          2× speed
+        </button>
+        <button type="button" className="primary" onClick={controls.skip} data-testid="skip">
+          Skip
+        </button>
+      </div>
       {region && (
         <div className="recap-card" key={region.id} data-testid="recap-card">
           <h2>{region.name}</h2>
@@ -99,17 +110,6 @@ export function RecapPanel({ report, regionId, controls, label }: { report: Turn
           </ul>
         </div>
       )}
-      <div className="recap-controls">
-        <button type="button" onClick={controls.replay}>
-          Replay
-        </button>
-        <button type="button" aria-pressed={controls.speed === 2} onClick={() => controls.setSpeed(controls.speed === 2 ? 1 : 2)}>
-          2× speed
-        </button>
-        <button type="button" className="primary" onClick={controls.skip} data-testid="skip">
-          Skip
-        </button>
-      </div>
     </section>
   );
 }
