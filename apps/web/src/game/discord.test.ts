@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { API_PREFIX, applicationId, inDiscord, urlMappings } from "./discord";
+import { API_PREFIX, applicationId, failureText, inDiscord, urlMappings } from "./discord";
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -30,5 +30,14 @@ describe("running inside Discord", () => {
     expect(remap("wss://majority-map-api.muhammademadk.workers.dev/api/matches/ABC123/ws?watch=1")).toBe("wss://1234567890.discordsays.com/mm/api/matches/ABC123/ws?watch=1");
     // Anything else is left alone.
     expect(remap("https://1234567890.discordsays.com/assets/index.js")).toBe("https://1234567890.discordsays.com/assets/index.js");
+  });
+});
+
+describe("when Discord's own sign-in step fails", () => {
+  it("says which step and what Discord answered, so a screenshot is enough to tell what's wrong", () => {
+    expect(failureText("authorize", { code: 5000, message: "Invalid redirect" })).toBe("Discord didn't finish signing you in. Try again. (authorize: code 5000: Invalid redirect)");
+    expect(failureText("authenticate", new Error("Token expired"))).toBe("Discord didn't finish signing you in. Try again. (authenticate: Token expired)");
+    expect(failureText("ready", undefined)).toBe("Discord didn't finish signing you in. Try again. (ready)");
+    expect(failureText("authorize", "x".repeat(400)).length).toBeLessThan(240);
   });
 });
