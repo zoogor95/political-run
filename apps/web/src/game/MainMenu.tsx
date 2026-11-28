@@ -171,11 +171,7 @@ export function MainMenu({
     <main className="menu" data-testid="main-menu">
       <header className="menu-top">
         <div className="menu-title">
-          <svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true">
-            <rect x="4" y="12" width="50" height="40" rx="8" fill="#ffd34d" stroke={ink} strokeWidth="3.5" />
-            <path d="M20 30l7 7 13-14" fill="none" stroke={ink} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-            <rect x="18" y="4" width="22" height="10" rx="3" fill="#fff" stroke={ink} strokeWidth="3.5" />
-          </svg>
+          <img src="icons/icon.svg" width="78" height="78" alt="" />
           <div>
             <h1>Majority Map</h1>
             <p className="tagline">Win the map. Win the majority.</p>

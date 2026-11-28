@@ -2217,9 +2217,10 @@
     padding: 10px 14px 12px;
   }
 
-  .menu-title svg {
-    width: 44px;
-    height: 44px;
+  .menu-title svg,
+  .menu-title img {
+    width: 56px;
+    height: 56px;
   }
 
   .menu h1 {
@@ -7123,6 +7124,10 @@
   font-family: "Lilita One", sans-serif;
   font-size: 22px;
   color: var(--ink);
+}
+.discord-boot img {
+  width: 96px;
+  height: 96px;
 }
 .discord-boot p {
   margin: 0;
