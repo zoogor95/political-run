@@ -18,7 +18,7 @@ describe("the Terms of Service and Privacy Policy pages", () => {
     for (const html of [terms, privacy]) {
       expect(html).toContain("Muhammad Emad Khan, trading as Zoogor Games");
       expect(html).toContain("Malaysia");
-      expect(html).toContain("mailto:muhammademadk@gmail.com");
+      expect(html).toContain("mailto:zoogor95@gmail.com");
       expect(html).toMatch(/Last updated: \d{1,2} [A-Z][a-z]+ 20\d\d/);
     }
   });
@@ -26,7 +26,7 @@ describe("the Terms of Service and Privacy Policy pages", () => {
   it("show the contact address only as an \"email here\" link, never as text on the page", () => {
     for (const html of [terms, privacy]) {
       expect(text(html)).not.toContain("@");
-      expect(html).toContain('<a href="mailto:muhammademadk@gmail.com">email here</a>');
+      expect(html).toContain('<a href="mailto:zoogor95@gmail.com">email here</a>');
     }
     expect([...terms.matchAll(/mailto:/g)].length).toBe([...terms.matchAll(/email here/g)].length);
   });
