@@ -39,6 +39,8 @@ Application ID: `1575976327570522263` (public; it is the `DISCORD_CLIENT_ID` var
 | Activities → Enable Activities | on |
 | URL mapping `/` | `majority-map.muhammademadk.workers.dev` (the web site) |
 | URL mapping `/mm` | `majority-map-api.muhammademadk.workers.dev` (the API) |
+| General Information → Terms of Service URL | `https://majority-map.muhammademadk.workers.dev/terms` |
+| General Information → Privacy Policy URL | `https://majority-map.muhammademadk.workers.dev/privacy` |
 
 The `identify` scope needs no Portal setting: the game asks for it from code when it opens (the first time, Discord shows the
 player a small Authorize pop-up). Nothing else is requested: no email, servers or friends. If Discord asks for an OAuth2

@@ -1,6 +1,7 @@
 /** The profile screen (name, stats, achievements) and the toast that announces a new achievement. */
 import { useEffect, useState } from "react";
 import { ACHIEVEMENT_GROUPS, ACHIEVEMENTS } from "./achievements";
+import { LegalNote } from "./LegalLinks";
 import { play } from "./audio";
 import { backUp, CloudError, deleteBackup, restore, sessionToken, stopBackup, syncNow, useCloud } from "./cloud";
 import { allCountries, HOME_COUNTRIES, myRatings, setHome } from "./quick";
@@ -200,6 +201,7 @@ function BackupPanel() {
             </button>
           </div>
         )}
+        <LegalNote action="backing up your profile online" />
         {error && (
           <p className="backup-error" role="alert">
             {error}
