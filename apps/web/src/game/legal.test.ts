@@ -23,6 +23,14 @@ describe("the Terms of Service and Privacy Policy pages", () => {
     }
   });
 
+  it("show the contact address only as an \"email here\" link, never as text on the page", () => {
+    for (const html of [terms, privacy]) {
+      expect(text(html)).not.toContain("@");
+      expect(html).toContain('<a href="mailto:muhammademadk@gmail.com">email here</a>');
+    }
+    expect([...terms.matchAll(/mailto:/g)].length).toBe([...terms.matchAll(/email here/g)].length);
+  });
+
   it("number the terms' sections 1 to 15 in order", () => {
     const numbers = [...terms.matchAll(/<h2>(\d+)\. /g)].map((m) => Number(m[1]));
     expect(numbers).toEqual(Array.from({ length: 15 }, (_, i) => i + 1));
