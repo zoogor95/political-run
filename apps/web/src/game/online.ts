@@ -15,7 +15,7 @@ export interface RoomView {
   status: "lobby" | "active" | "finished";
   youHost: boolean;
   you: string | null;
-  setup: { map: string; seats: Seat[]; customs?: MatchConfig["customs"]; luck?: boolean; calmStart?: boolean; memberEvery?: number; turnSeconds?: number | null; mode?: "quick" | "ranked" };
+  setup: { map: string; seats: Seat[]; customs?: MatchConfig["customs"]; luck?: boolean; calmStart?: boolean; memberEvery?: number; turnSeconds?: number | null; mode?: "quick" | "ranked" | "tournament" };
   seats: { id: string; kind: "human" | "ai"; label: string; level: AiLevel; party: Seat["party"]; leaderId: string; playerName: string | null; ready: boolean }[];
   state: GameState | null;
   turnsPlayed: number;
@@ -25,6 +25,8 @@ export interface RoomView {
   /** When this turn's plans are due, by the server's clock. */
   deadline: number | null;
   missed: Record<string, number>;
+  /** Turns missed in all, by seat. Absent from older servers. */
+  missedTotal?: Record<string, number>;
   /** Seats the computer is playing for after missed turns. */
   autopilot: string[];
   /** Seats whose person resigned (the computer plays them to the end). Absent from older servers. */

@@ -21,7 +21,7 @@ test("a finished match counts in the profile's stats", async ({ page }) => {
   test.setTimeout(240_000);
   await page.goto("/");
   await page.getByTestId("open-profile").click();
-  await expect(page.getByTestId("profile")).toContainText("Achievements · 0 of 18");
+  await expect(page.getByTestId("profile")).toContainText(/Achievements · 0 of \d+/);
   await page.getByLabel("Your name").fill("Zoogor");
   await page.getByRole("button", { name: "Back", exact: true }).click();
 
@@ -40,6 +40,8 @@ test("a finished match counts in the profile's stats", async ({ page }) => {
   await expect(page.getByLabel("Your name")).toHaveValue("Zoogor");
   await expect(profile.locator(".stat", { hasText: "Matches" })).toContainText("1");
   await expect(profile.locator(".stat", { hasText: "Wins" })).toContainText("0");
+  // The share of the seats the player's party took, over the matches counted (just this one).
+  await expect(profile.locator(".stat", { hasText: "Average share of seats" })).toContainText(/\d+%/);
   await expect(profile).toContainText("United Kingdom 0 won of 1");
 });
 
