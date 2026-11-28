@@ -122,6 +122,7 @@ export function DiscordGate({ children }: { children: ReactNode }) {
   if (state.step === "ready") return <>{children}</>;
   return (
     <main className="discord-boot" data-testid="discord-boot" role="status">
+      <img src="icons/icon.svg" alt="" width="96" height="96" />
       {state.step === "signing" ? (
         <p>Signing in with Discord…</p>
       ) : (
