@@ -7145,3 +7145,34 @@
   margin: 0;
   font: 400 19px "Lilita One", sans-serif;
 }
+
+/* Inside Discord: the card on the main menu for the voice channel's match. */
+.voice-card {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  max-width: min(560px, calc(100% - 32px));
+  padding: 10px 18px;
+  color: var(--ink);
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 0 5px 0 var(--ink);
+}
+.voice-card.live {
+  background: var(--gold);
+}
+.voice-card b {
+  font: 400 21px "Lilita One", sans-serif;
+}
+.voice-card small {
+  font-size: 13px;
+  font-weight: 800;
+}
+.voice-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}

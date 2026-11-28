@@ -9,10 +9,16 @@ import { API_URL, CloudError, signInWithDiscord, startCloud } from "./cloud";
 /** The path under the Activity's own address that Discord forwards to the game's server (set in the Discord Developer Portal). */
 export const API_PREFIX = "/mm";
 
-/** True inside a Discord Activity. */
-export function inDiscord(search: string = location.search): boolean {
+const hasDiscordAddress = (search: string): boolean => {
   const p = new URLSearchParams(search);
   return p.has("frame_id") && p.has("instance_id") && p.has("platform");
+};
+/** Decided once, from the address the game was opened with: the game later changes the address (an invite code), and Discord's parameters go with it. */
+const openedInDiscord = typeof location !== "undefined" && hasDiscordAddress(location.search);
+
+/** True inside a Discord Activity (or, given an address, whether that address is Discord's). */
+export function inDiscord(search?: string): boolean {
+  return search === undefined ? openedInDiscord : hasDiscordAddress(search);
 }
 
 /** The Discord application's id: an Activity is always served from <application id>.discordsays.com. */
@@ -34,6 +40,19 @@ function standIn(): boolean {
   }
 }
 
+/** A value the test stand-in is given through local storage (never read outside it). */
+function testValue(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+let instance: string | null = null;
+/** The Discord Activity session this game is running in: everyone who opens the game in the same voice channel session shares it. */
+export const discordInstance = (): string | null => instance;
+
 let signingIn: Promise<void> | null = null;
 
 /** Sets the game up for Discord and signs the player in with their Discord account. Safe to call twice; a failure can be retried. */
@@ -53,10 +72,14 @@ async function connect(): Promise<void> {
   // Before anything else asks the server for something.
   if (!mock) sdk.patchUrlMappings(urlMappings());
   const discord = mock ? new sdk.DiscordSDKMock(clientId, null, null, null) : new sdk.DiscordSDK(clientId);
+  instance = (mock ? testValue("mm.discordInstance") : null) ?? discord.instanceId;
+  // The stand-in can sign in as different people, so two test devices aren't the same Discord user.
+  const code = mock ? testValue("mm.discordCode") : null;
+  if (code) discord.commands.authorize = (() => Promise.resolve({ code })) as typeof discord.commands.authorize;
   try {
     await discord.ready();
-    const { code } = await discord.commands.authorize({ client_id: clientId, response_type: "code", state: "", prompt: "none", scope: ["identify"] });
-    const accessToken = await signInWithDiscord(code);
+    const { code: loginCode } = await discord.commands.authorize({ client_id: clientId, response_type: "code", state: "", prompt: "none", scope: ["identify"] });
+    const accessToken = await signInWithDiscord(loginCode);
     await discord.commands.authenticate({ access_token: accessToken });
   } catch (e) {
     if (e instanceof CloudError) throw e;
