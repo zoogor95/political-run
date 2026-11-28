@@ -76,15 +76,28 @@ async function connect(): Promise<void> {
   // The stand-in can sign in as different people, so two test devices aren't the same Discord user.
   const code = mock ? testValue("mm.discordCode") : null;
   if (code) discord.commands.authorize = (() => Promise.resolve({ code })) as typeof discord.commands.authorize;
+  let step = "ready";
   try {
     await discord.ready();
+    step = "authorize";
     const { code: loginCode } = await discord.commands.authorize({ client_id: clientId, response_type: "code", state: "", prompt: "none", scope: ["identify"] });
+    step = "server";
     const accessToken = await signInWithDiscord(loginCode);
+    step = "authenticate";
     await discord.commands.authenticate({ access_token: accessToken });
   } catch (e) {
     if (e instanceof CloudError) throw e;
-    throw new CloudError("Discord didn't finish signing you in. Try again.");
+    console.error(`Discord sign-in failed at ${step}`, e);
+    throw new CloudError(failureText(step, e));
   }
+}
+
+/** What went wrong inside Discord's own SDK, short enough to read off the screen: which step, and the error Discord gave. */
+export function failureText(step: string, e: unknown): string {
+  const o = typeof e === "object" && e !== null ? (e as { message?: unknown; code?: unknown }) : null;
+  const message = e instanceof Error ? e.message : typeof o?.message === "string" ? o.message : typeof e === "string" ? e : "";
+  const detail = [typeof o?.code === "number" || typeof o?.code === "string" ? `code ${String(o.code)}` : "", message].filter(Boolean).join(": ").slice(0, 160);
+  return `Discord didn't finish signing you in. Try again.${detail ? ` (${step}: ${detail})` : ` (${step})`}`;
 }
 
 /**
