@@ -7181,3 +7181,28 @@
   gap: 10px;
   margin-top: 4px;
 }
+
+/* The Terms and Privacy Policy links, and the "you agree" line under sign-in buttons. */
+.legal-note {
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.legal-note a,
+.legal-links a {
+  color: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+}
+.legal-links {
+  margin-left: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+  align-self: center;
+}
+.discord-boot .legal-note {
+  max-width: 28em;
+  font-family: "Nunito", system-ui, sans-serif;
+}

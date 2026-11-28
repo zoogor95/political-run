@@ -3,6 +3,7 @@
  * an account on a device that already backs up its profile adds the login to that profile, so nothing is lost.
  */
 import { useEffect, useState } from "react";
+import { LegalNote } from "./LegalLinks";
 import { changePassword, CloudError, signIn, signUp, useCloud, usernameAvailable } from "./cloud";
 
 type Mode = "signin" | "register";
@@ -120,6 +121,7 @@ export function LoginScreen({ onBack }: { onBack: () => void }) {
               {busy ? "One moment…" : mode === "signin" ? "Sign in" : "Create account"}
             </button>
           </div>
+          <LegalNote action={mode === "signin" ? "signing in" : "creating an account"} />
         </form>
       )}
     </main>

@@ -5,6 +5,7 @@
  */
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { API_URL, CloudError, signInWithDiscord, startCloud } from "./cloud";
+import { LegalNote } from "./LegalLinks";
 
 /** The path under the Activity's own address that Discord forwards to the game's server (set in the Discord Developer Portal). */
 export const API_PREFIX = "/mm";
@@ -50,6 +51,17 @@ function testValue(key: string): string | null {
 }
 
 let instance: string | null = null;
+/** The SDK once it is set up, to open links outside Discord. */
+let sdkRef: { commands: { openExternalLink: (args: { url: string }) => Promise<unknown> } } | null = null;
+
+/** Opens a link in the player's browser (an Activity can't navigate by itself; Discord asks the player first). */
+export async function openExternal(url: string): Promise<void> {
+  try {
+    await sdkRef?.commands.openExternalLink({ url });
+  } catch {
+    // Nothing to do: the link is on screen to copy.
+  }
+}
 /** The Discord Activity session this game is running in: everyone who opens the game in the same voice channel session shares it. */
 export const discordInstance = (): string | null => instance;
 
@@ -73,6 +85,7 @@ async function connect(): Promise<void> {
   if (!mock) sdk.patchUrlMappings(urlMappings());
   const discord = mock ? new sdk.DiscordSDKMock(clientId, null, null, null) : new sdk.DiscordSDK(clientId);
   instance = (mock ? testValue("mm.discordInstance") : null) ?? discord.instanceId;
+  sdkRef = discord;
   // The stand-in can sign in as different people, so two test devices aren't the same Discord user.
   const code = mock ? testValue("mm.discordCode") : null;
   if (code) discord.commands.authorize = (() => Promise.resolve({ code })) as typeof discord.commands.authorize;
@@ -147,6 +160,7 @@ export function DiscordGate({ children }: { children: ReactNode }) {
           </div>
         </>
       )}
+      <LegalNote action="signing in with Discord" />
     </main>
   );
 }

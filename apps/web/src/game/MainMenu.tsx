@@ -6,6 +6,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Headline } from "@majority-map/core";
 import { useCloud } from "./cloud";
+import { LegalLinks } from "./LegalLinks";
 import { MAPS, isMapId, preferredMap, type MapId } from "./model";
 import { myMatches } from "./online";
 import { useProfile } from "./profile";
@@ -271,6 +272,7 @@ export function MainMenu({
           <a className="lab-link" href="?lab">
             Board lab
           </a>
+          <LegalLinks />
         </div>
       </div>
       <div className="menu-ticker">

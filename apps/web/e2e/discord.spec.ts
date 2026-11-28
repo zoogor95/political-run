@@ -97,6 +97,7 @@ test("when Discord won't sign the player in, they can try again or play without 
     const page = await inDiscord(browser);
     await page.goto(ACTIVITY);
     await expect(page.getByTestId("discord-failed")).toContainText("Discord didn't accept that sign-in");
+    await expect(page.getByTestId("legal-note")).toContainText("By signing in with Discord you agree to the Terms and the Privacy Policy.");
     await expect(page.getByTestId("main-menu")).toHaveCount(0);
     await page.getByTestId("discord-retry").click();
     await expect(page.getByTestId("discord-failed")).toBeVisible();

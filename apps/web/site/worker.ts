@@ -23,8 +23,10 @@ export default {
   fetch(req: Request): Response {
     const url = new URL(req.url);
     if (req.method !== "GET" && req.method !== "HEAD") return new Response("Method not allowed", { status: 405 });
-    // Any page path is the game (it reads ?join= and the like itself); missing assets are a real 404.
-    const path = files[url.pathname] ? url.pathname : url.pathname.startsWith("/assets/") ? null : "/index.html";
+    // The Terms and the Privacy Policy are plain pages at /terms and /privacy; any other page path is the game (it reads ?join=
+    // and the like itself); missing assets are a real 404.
+    const clean = url.pathname.replace(/\/+$/, "") || "/";
+    const path = files[url.pathname] ? url.pathname : files[`${clean}.html`] ? `${clean}.html` : url.pathname.startsWith("/assets/") ? null : "/index.html";
     const file = path ? files[path] : undefined;
     if (!path || !file) return new Response("Not found", { status: 404 });
     const type = TYPES[path.split(".").pop() ?? ""] ?? "application/octet-stream";
