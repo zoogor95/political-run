@@ -32,6 +32,12 @@ const PARTIES: Record<string, Party[]> = {
     { id: "tiffin", name: "Grand Tiffin Alliance", color: "#e06b00" },
     { id: "kabaddi", name: "Kabaddi Club", color: "#1d9e5d" },
   ],
+  id: [
+    { id: "zoogor", name: "Zoogor Party", color: "#6a3fc8" },
+    { id: "nasigoreng", name: "Nasi Goreng Party", color: "#d86a1c" },
+    { id: "sambal", name: "Sambal Alliance", color: "#b71c1c" },
+    { id: "angklung", name: "Angklung Society", color: "#1d9e5d" },
+  ],
   my: [
     { id: "zoogor", name: "Zoogor Party", color: "#6a3fc8" },
     { id: "durian", name: "Durian Lovers Alliance", color: "#1d9e5d" },

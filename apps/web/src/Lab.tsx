@@ -3,6 +3,7 @@ import { BoardView, type BoardData, type BoardViewOptions } from "@majority-map/
 import uk from "@majority-map/content/maps/uk.json";
 import pk from "@majority-map/content/maps/pk.json";
 import india from "@majority-map/content/maps/in.json";
+import indonesia from "@majority-map/content/maps/id.json";
 import my from "@majority-map/content/maps/my.json";
 import us from "@majority-map/content/maps/us.json";
 import { makeSample, regionDetail, type Sample } from "./sample";
@@ -12,6 +13,7 @@ const BOARDS: { id: string; label: string; data: BoardData; opts: BoardViewOptio
   { id: "pk", label: "Pakistan", data: pk as unknown as BoardData, opts: { rotate: 30, minBadgeSeats: 4, lineWidth: 0.7, depth: 3.5 } },
   { id: "in", label: "India", data: india as unknown as BoardData, opts: { lineWidth: 1 } },
   { id: "my", label: "Malaysia", data: my as unknown as BoardData, opts: {} },
+  { id: "id", label: "Indonesia", data: indonesia as unknown as BoardData, opts: {} },
   { id: "us", label: "United States", data: us as unknown as BoardData, opts: { lineWidth: 1 } },
 ];
 

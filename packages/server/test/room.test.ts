@@ -49,6 +49,8 @@ describe("the lobby", () => {
 
   it("refuses setups that can't be played", () => {
     expect(() => checkSetup({ ...SETUP, map: "mars" })).toThrow("Unknown map");
+    const indonesia: MatchSetup = { map: "id", seats: [seat("p1", "human", "prabowo-subianto", "#6a3fc8", "owl"), seat("p2", "human", "anies-baswedan", "#0f8a7e", "acorn")] };
+    expect(() => checkSetup(indonesia)).not.toThrow();
     expect(() => checkSetup({ ...SETUP, seats: SETUP.seats.map((s, i) => (i === 1 ? { ...s, kind: "ai" as const } : s)) })).toThrow("friend");
     expect(() => checkSetup({ ...SETUP, seats: SETUP.seats.map((s) => ({ ...s, party: { ...s.party, color: "#000000" } })) })).toThrow("colour");
     expect(() => checkSetup({ ...SETUP, seats: SETUP.seats.map((s, i) => (i === 0 ? { ...s, leaderId: "nobody" } : s)) })).toThrow();

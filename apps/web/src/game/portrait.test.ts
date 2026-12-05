@@ -28,12 +28,25 @@ describe("roster characters", () => {
   });
 });
 
+/** Maps whose drawings the owner has not supplied yet: their politicians use the fallback character. Remove a map once its drawings arrive. */
+const DRAWINGS_TO_COME = ["id"];
+
 describe("drawn characters", () => {
-  it("every roster politician has a character file named by their id, and every file belongs to a politician", async () => {
+  const files = async () => {
     const { readdirSync } = await import("node:fs");
-    const ids = new Set(all.map((c) => c.id));
-    const files = new Set(readdirSync(new URL("../../public/characters/", import.meta.url)).filter((f) => f.endsWith(".svg")).map((f) => f.slice(0, -4)));
-    expect([...ids].filter((id) => !files.has(id))).toEqual([]);
-    expect([...files].filter((f) => !ids.has(f))).toEqual([]);
+    return new Set(readdirSync(new URL("../../public/characters/", import.meta.url)).filter((f) => f.endsWith(".svg")).map((f) => f.slice(0, -4)));
+  };
+
+  it("every roster politician has a character file named by their id, and every file belongs to a politician", async () => {
+    const have = await files();
+    const drawn = all.filter((c) => !DRAWINGS_TO_COME.includes(c.map));
+    expect(drawn.map((c) => c.id).filter((id) => !have.has(id))).toEqual([]);
+    const ids = new Set(drawn.map((c) => c.id));
+    expect([...have].filter((f) => !ids.has(f))).toEqual([]);
+  });
+
+  it("drops a map from the drawings still to come once any of its drawings arrive", async () => {
+    const have = await files();
+    expect(all.filter((c) => DRAWINGS_TO_COME.includes(c.map) && have.has(c.id)).map((c) => c.id)).toEqual([]);
   });
 });

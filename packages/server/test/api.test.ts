@@ -333,6 +333,7 @@ describe("leaderboards", () => {
     expect(ru.data).toMatchObject({ country: "RU", standing: { rank: 1, of: 1 }, rows: [{ rank: 1, name: "Ali", you: true }] });
     expect((await call("GET", "/api/leaderboard?map=uk&country=GB", { token: a.token, now })).data).toMatchObject({ standing: null, rows: [{ name: "Sam" }] });
     expect((await call("GET", "/api/leaderboard?map=uk&country=ZZ", { now })).status).toBe(400);
+    expect((await call("GET", "/api/leaderboard?map=id&country=ID", { now })).status).toBe(200);
     expect((await call("GET", "/api/leaderboard?map=uk&country=RU&region=nw", { now })).status).toBe(400);
     expect((await put(a.token, { country: null })).status).toBe(200);
     expect((await call("GET", "/api/ratings/me", { token: a.token, now })).data.home).toEqual({ country: null, region: null });
@@ -368,7 +369,7 @@ describe("tournaments", () => {
     const jan = Date.UTC(2027, 0, 3);
     await runTournaments(env, jan);
     const list = await call("GET", "/api/tournaments", { now: jan });
-    expect(list.data.tournaments.map((t: { id: string; status: string }) => `${t.id}:${t.status}`).sort()).toEqual(["in-2027-winter:open", "my-2027-winter:open", "pk-2027-winter:open", "uk-2027-winter:open", "us-2027-winter:open"]);
+    expect(list.data.tournaments.map((t: { id: string; status: string }) => `${t.id}:${t.status}`).sort()).toEqual(["id-2027-winter:open", "in-2027-winter:open", "my-2027-winter:open", "pk-2027-winter:open", "uk-2027-winter:open", "us-2027-winter:open"]);
 
     const people = [];
     for (let i = 0; i < 5; i++) people.push((await signIn(String(i).repeat(43), { displayName: `P${i}` })).data);
