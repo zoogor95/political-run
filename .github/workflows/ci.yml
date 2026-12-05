@@ -46,7 +46,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        pack: [uk, pk, my, in, us]
+        pack: [uk, pk, my, in, us, id]
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

@@ -1,0 +1,585 @@
+{
+  "games": 4000,
+  "duels": {
+    "balanced": {
+      "games": 668,
+      "wins": 404,
+      "fair": 334
+    },
+    "big-regions": {
+      "games": 668,
+      "wins": 341,
+      "fair": 334
+    },
+    "small-regions": {
+      "games": 668,
+      "wins": 279,
+      "fair": 334
+    },
+    "groups": {
+      "games": 668,
+      "wins": 414,
+      "fair": 334
+    },
+    "rush": {
+      "games": 664,
+      "wins": 315,
+      "fair": 332
+    },
+    "hoard": {
+      "games": 664,
+      "wins": 247,
+      "fair": 332
+    }
+  },
+  "duelMatrix": {
+    "balanced": {
+      "big-regions": 83,
+      "small-regions": 82,
+      "groups": 67,
+      "rush": 79,
+      "hoard": 93
+    },
+    "big-regions": {
+      "balanced": 51,
+      "small-regions": 112,
+      "groups": 38,
+      "rush": 62,
+      "hoard": 78
+    },
+    "small-regions": {
+      "balanced": 52,
+      "big-regions": 22,
+      "groups": 61,
+      "rush": 74,
+      "hoard": 70
+    },
+    "groups": {
+      "balanced": 67,
+      "big-regions": 96,
+      "small-regions": 73,
+      "rush": 78,
+      "hoard": 100
+    },
+    "rush": {
+      "balanced": 54,
+      "big-regions": 71,
+      "small-regions": 59,
+      "groups": 55,
+      "hoard": 76
+    },
+    "hoard": {
+      "balanced": 40,
+      "big-regions": 55,
+      "small-regions": 63,
+      "groups": 33,
+      "rush": 56
+    }
+  },
+  "duelGames": {
+    "balanced": {
+      "big-regions": 134,
+      "small-regions": 134,
+      "groups": 134,
+      "rush": 133,
+      "hoard": 133
+    },
+    "big-regions": {
+      "balanced": 134,
+      "small-regions": 134,
+      "groups": 134,
+      "rush": 133,
+      "hoard": 133
+    },
+    "small-regions": {
+      "balanced": 134,
+      "big-regions": 134,
+      "groups": 134,
+      "rush": 133,
+      "hoard": 133
+    },
+    "groups": {
+      "balanced": 134,
+      "big-regions": 134,
+      "small-regions": 134,
+      "rush": 133,
+      "hoard": 133
+    },
+    "rush": {
+      "balanced": 133,
+      "big-regions": 133,
+      "small-regions": 133,
+      "groups": 133,
+      "hoard": 132
+    },
+    "hoard": {
+      "balanced": 133,
+      "big-regions": 133,
+      "small-regions": 133,
+      "groups": 133,
+      "rush": 132
+    }
+  },
+  "field": {
+    "rush": {
+      "games": 1298,
+      "wins": 277,
+      "fair": 324.76666666666307
+    },
+    "small-regions": {
+      "games": 1330,
+      "wins": 107,
+      "fair": 332.3333333333295
+    },
+    "big-regions": {
+      "games": 1326,
+      "wins": 740,
+      "fair": 337.7833333333297
+    },
+    "balanced": {
+      "games": 1347,
+      "wins": 310,
+      "fair": 338.31666666666234
+    },
+    "groups": {
+      "games": 1348,
+      "wins": 268,
+      "fair": 337.3499999999956
+    },
+    "hoard": {
+      "games": 1309,
+      "wins": 298,
+      "fair": 329.4499999999963
+    }
+  },
+  "leaders": {
+    "zulkifli-hasan": {
+      "games": 770,
+      "wins": 262,
+      "fair": 259.21666666666573
+    },
+    "prabowo-subianto": {
+      "games": 747,
+      "wins": 215,
+      "fair": 250.94999999999888
+    },
+    "surya-paloh": {
+      "games": 729,
+      "wins": 236,
+      "fair": 244.349999999999
+    },
+    "sandiaga-uno": {
+      "games": 759,
+      "wins": 205,
+      "fair": 250.63333333333236
+    },
+    "anies-baswedan": {
+      "games": 766,
+      "wins": 273,
+      "fair": 258.0999999999989
+    },
+    "agus-harimurti-yudhoyono": {
+      "games": 745,
+      "wins": 217,
+      "fair": 247.44999999999916
+    },
+    "ahmad-syaikhu": {
+      "games": 742,
+      "wins": 267,
+      "fair": 251.96666666666553
+    },
+    "muhaimin-iskandar": {
+      "games": 776,
+      "wins": 258,
+      "fair": 259.49999999999886
+    },
+    "airlangga-hartarto": {
+      "games": 753,
+      "wins": 222,
+      "fair": 249.2666666666655
+    },
+    "megawati-soekarnoputri": {
+      "games": 742,
+      "wins": 245,
+      "fair": 251.3666666666656
+    },
+    "puan-maharani": {
+      "games": 736,
+      "wins": 247,
+      "fair": 242.5833333333323
+    },
+    "gibran-rakabuming-raka": {
+      "games": 751,
+      "wins": 264,
+      "fair": 252.0666666666655
+    },
+    "ridwan-kamil": {
+      "games": 722,
+      "wins": 269,
+      "fair": 241.63333333333225
+    },
+    "ganjar-pranowo": {
+      "games": 732,
+      "wins": 256,
+      "fair": 246.73333333333252
+    },
+    "khofifah-indar-parawansa": {
+      "games": 750,
+      "wins": 310,
+      "fair": 252.31666666666544
+    },
+    "tri-rismaharini": {
+      "games": 738,
+      "wins": 254,
+      "fair": 241.86666666666557
+    }
+  },
+  "seats": {
+    "2p seat 1": {
+      "games": 2000,
+      "wins": 983,
+      "fair": 1000
+    },
+    "2p seat 2": {
+      "games": 2000,
+      "wins": 1017,
+      "fair": 1000
+    },
+    "5p seat 1": {
+      "games": 650,
+      "wins": 164,
+      "fair": 130.00000000000117
+    },
+    "5p seat 2": {
+      "games": 650,
+      "wins": 146,
+      "fair": 130.00000000000117
+    },
+    "5p seat 3": {
+      "games": 650,
+      "wins": 112,
+      "fair": 130.00000000000117
+    },
+    "5p seat 4": {
+      "games": 650,
+      "wins": 120,
+      "fair": 130.00000000000117
+    },
+    "5p seat 5": {
+      "games": 650,
+      "wins": 108,
+      "fair": 130.00000000000117
+    },
+    "3p seat 1": {
+      "games": 692,
+      "wins": 232,
+      "fair": 230.66666666666885
+    },
+    "3p seat 2": {
+      "games": 692,
+      "wins": 230,
+      "fair": 230.66666666666885
+    },
+    "3p seat 3": {
+      "games": 692,
+      "wins": 230,
+      "fair": 230.66666666666885
+    },
+    "4p seat 1": {
+      "games": 658,
+      "wins": 168,
+      "fair": 164.5
+    },
+    "4p seat 2": {
+      "games": 658,
+      "wins": 150,
+      "fair": 164.5
+    },
+    "4p seat 3": {
+      "games": 658,
+      "wins": 175,
+      "fair": 164.5
+    },
+    "4p seat 4": {
+      "games": 658,
+      "wins": 165,
+      "fair": 164.5
+    }
+  },
+  "turns": {
+    "mean": 16.176000000000233,
+    "min": 7,
+    "max": 40
+  },
+  "secondRounds": 15,
+  "capped": 18,
+  "winnerSeatShare": 0.5361836206896562,
+  "majorityWins": 2585,
+  "lostShare": 0.35163279210847476,
+  "lineups": [
+    {
+      "levels": [
+        "normal",
+        "easy",
+        "easy"
+      ],
+      "games": 320,
+      "share": {
+        "normal": 0.946875,
+        "easy": 0.053125
+      },
+      "lost": 0.13861853126743268
+    },
+    {
+      "levels": [
+        "hard",
+        "easy",
+        "easy"
+      ],
+      "games": 320,
+      "share": {
+        "hard": 0.925,
+        "easy": 0.075
+      },
+      "lost": 0.1387157759097674
+    },
+    {
+      "levels": [
+        "hard",
+        "normal",
+        "normal"
+      ],
+      "games": 320,
+      "share": {
+        "hard": 0.290625,
+        "normal": 0.709375
+      },
+      "lost": 0.32495531234946645
+    },
+    {
+      "levels": [
+        "hard",
+        "hard",
+        "normal"
+      ],
+      "games": 320,
+      "share": {
+        "hard": 0.609375,
+        "normal": 0.390625
+      },
+      "lost": 0.33776185877239917
+    }
+  ],
+  "customs": [
+    {
+      "id": "custom-max-sumatra-north",
+      "modifiers": {
+        "sumatra-north": 15,
+        "sumatra-south": 10
+      },
+      "points": 8,
+      "tally": {
+        "games": 160,
+        "wins": 70,
+        "fair": 57.91666666666671
+      }
+    },
+    {
+      "id": "custom-max-sumatra-south",
+      "modifiers": {
+        "sumatra-south": 15,
+        "urban": 5
+      },
+      "points": 8,
+      "tally": {
+        "games": 160,
+        "wins": 69,
+        "fair": 57.91666666666671
+      }
+    },
+    {
+      "id": "custom-max-java-west",
+      "modifiers": {
+        "java-west": 10,
+        "sumatra-north": 5
+      },
+      "points": 8,
+      "tally": {
+        "games": 160,
+        "wins": 69,
+        "fair": 57.91666666666671
+      }
+    },
+    {
+      "id": "custom-max-java-central-east",
+      "modifiers": {
+        "java-central-east": 10
+      },
+      "points": 8,
+      "tally": {
+        "games": 160,
+        "wins": 49,
+        "fair": 57.91666666666671
+      }
+    },
+    {
+      "id": "custom-max-bali-nusa",
+      "modifiers": {
+        "bali-nusa": 15,
+        "urban": 5
+      },
+      "points": 8,
+      "tally": {
+        "games": 160,
+        "wins": 49,
+        "fair": 57.91666666666671
+      }
+    },
+    {
+      "id": "custom-max-kalimantan",
+      "modifiers": {
+        "kalimantan": 15,
+        "urban": 5
+      },
+      "points": 8,
+      "tally": {
+        "games": 160,
+        "wins": 64,
+        "fair": 57.91666666666671
+      }
+    },
+    {
+      "id": "custom-max-sulawesi",
+      "modifiers": {
+        "sulawesi": 15,
+        "urban": 5
+      },
+      "points": 8,
+      "tally": {
+        "games": 160,
+        "wins": 53,
+        "fair": 57.91666666666671
+      }
+    },
+    {
+      "id": "custom-max-maluku",
+      "modifiers": {
+        "maluku": 15,
+        "urban": 5
+      },
+      "points": 8,
+      "tally": {
+        "games": 160,
+        "wins": 53,
+        "fair": 57.91666666666671
+      }
+    },
+    {
+      "id": "custom-max-papua",
+      "modifiers": {
+        "papua": 15,
+        "urban": 5
+      },
+      "points": 8,
+      "tally": {
+        "games": 160,
+        "wins": 46,
+        "fair": 57.91666666666671
+      }
+    },
+    {
+      "id": "custom-max-urban",
+      "modifiers": {
+        "urban": 5,
+        "java-west": 5
+      },
+      "points": 8,
+      "tally": {
+        "games": 160,
+        "wins": 55,
+        "fair": 57.91666666666671
+      }
+    },
+    {
+      "id": "custom-max-farmers",
+      "modifiers": {
+        "farmers": 5,
+        "java-west": 5
+      },
+      "points": 8,
+      "tally": {
+        "games": 160,
+        "wins": 54,
+        "fair": 57.91666666666671
+      }
+    },
+    {
+      "id": "custom-max-youth",
+      "modifiers": {
+        "youth": 5,
+        "java-west": 5
+      },
+      "points": 8,
+      "tally": {
+        "games": 160,
+        "wins": 61,
+        "fair": 57.91666666666671
+      }
+    },
+    {
+      "id": "custom-max-women",
+      "modifiers": {
+        "women": 5,
+        "java-west": 5
+      },
+      "points": 8,
+      "tally": {
+        "games": 160,
+        "wins": 54,
+        "fair": 57.91666666666671
+      }
+    },
+    {
+      "id": "custom-max-workers",
+      "modifiers": {
+        "workers": 5,
+        "java-west": 5
+      },
+      "points": 8,
+      "tally": {
+        "games": 160,
+        "wins": 49,
+        "fair": 57.91666666666671
+      }
+    },
+    {
+      "id": "custom-penalties-1",
+      "modifiers": {
+        "urban": -15,
+        "farmers": 10,
+        "sumatra-south": 5
+      },
+      "points": 8,
+      "tally": {
+        "games": 160,
+        "wins": 54,
+        "fair": 57.91666666666671
+      }
+    },
+    {
+      "id": "custom-penalties-2",
+      "modifiers": {
+        "urban": -15,
+        "farmers": -15,
+        "youth": 10,
+        "java-central-east": 5
+      },
+      "points": 8,
+      "tally": {
+        "games": 160,
+        "wins": 59,
+        "fair": 57.91666666666671
+      }
+    }
+  ]
+}

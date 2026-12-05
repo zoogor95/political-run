@@ -14,7 +14,7 @@ About 204 million voters (the 2024 electorate, rounded), spread across the provi
 
 ## Money
 
-Amounts are in rupiah ("Rp") at the same scale as the other packs, so the game shows them in millions: base income Rp 5.4M a turn for two players, cut 15% for each extra player like every pack. A province's first step costs about Rp 160K plus Rp 14K per seat. Group incomes and national group costs are drafts, tuned with the balance simulator (`docs/balance/id.md`).
+Amounts are in rupiah ("Rp") at the same scale as the other packs, so the game shows them in millions: base income Rp 5.4M a turn for two players, cut 15% for each extra player like every pack. A province's first step costs Rp 120K plus Rp 15K per seat. A place group pays Rp 200K plus Rp 22K per seat it covers each turn, so the small groups (Maluku, Papua) pay little; each kind-of-voter group pays Rp 1.35M. Custom candidates pay 5 points per 5% bonus on a kind-of-voter group, and a penalty gives back a fifth of a step's price, because Java is one big group that a custom build could otherwise drop for free points. All of it was tuned with the balance simulator (`docs/balance/id.md`): with the gate's seed, the closest strategy wins 58.7% of its duels, under the 60% limit.
 
 ## Groups
 
