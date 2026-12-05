@@ -59,6 +59,33 @@ export const MALAYSIA: Record<string, [string, number]> = {
 /** East Malaysia is moved closer to the peninsula (a layout inset) so the regions can be drawn bigger. */
 export const MALAYSIA_EAST = ["sbh", "swk", "lbn"];
 
+/**
+ * Indonesia's 38 provinces: [id, name, DPR seats] (KPU allocation for 2024, 580 in all). Ids are the lowercase ISO 3166-2:ID
+ * codes; North Kalimantan (ku) and the four newer Papua provinces (ps, pt, pe, pd) use the codes BPS gives them.
+ */
+export const INDONESIA: [string, string, number][] = [
+  ["ac", "Aceh", 13], ["su", "North Sumatra", 30], ["sb", "West Sumatra", 14], ["ri", "Riau", 13], ["ja", "Jambi", 8],
+  ["ss", "South Sumatra", 17], ["be", "Bengkulu", 4], ["la", "Lampung", 20], ["bb", "Bangka Belitung Islands", 3], ["kr", "Riau Islands", 4],
+  ["jk", "Jakarta", 21], ["jb", "West Java", 91], ["jt", "Central Java", 77], ["yo", "Yogyakarta", 8], ["ji", "East Java", 87],
+  ["bt", "Banten", 22], ["ba", "Bali", 9], ["nb", "West Nusa Tenggara", 11], ["nt", "East Nusa Tenggara", 13], ["ku", "North Kalimantan", 3],
+  ["kb", "West Kalimantan", 12], ["kt", "Central Kalimantan", 6], ["ks", "South Kalimantan", 11], ["ki", "East Kalimantan", 8],
+  ["sa", "North Sulawesi", 6], ["st", "Central Sulawesi", 7], ["sn", "South Sulawesi", 24], ["sg", "Southeast Sulawesi", 6],
+  ["go", "Gorontalo", 3], ["sr", "West Sulawesi", 4], ["ma", "Maluku", 4], ["mu", "North Maluku", 3], ["pa", "Papua", 3],
+  ["pb", "West Papua", 3], ["ps", "South Papua", 3], ["pt", "Central Papua", 3], ["pe", "Highland Papua", 3], ["pd", "Southwest Papua", 3],
+];
+/** Java's provinces, drawn larger than their real size so their 306 seats stay readable. */
+export const INDONESIA_JAVA = ["bt", "jk", "jb", "jt", "yo", "ji"];
+/** Island groups, laid out as blocks on the board. */
+export const INDONESIA_LAYOUT: Record<string, string[]> = {
+  sumatra: ["ac", "su", "sb", "ri", "ja", "ss", "be", "la", "bb", "kr"],
+  java: INDONESIA_JAVA,
+  nusa: ["ba", "nb", "nt"],
+  kalimantan: ["ku", "kb", "kt", "ks", "ki"],
+  sulawesi: ["sa", "st", "sn", "sg", "go", "sr"],
+  maluku: ["ma", "mu"],
+  papua: ["pa", "pb", "ps", "pt", "pe", "pd"],
+};
+
 /** us-atlas FIPS code -> [id, name, 2024 electoral votes]. Maine and Nebraska are played whole. */
 export const US: Record<string, [string, string, number]> = {
   "01": ["al", "Alabama", 9], "02": ["ak", "Alaska", 3], "04": ["az", "Arizona", 11], "05": ["ar", "Arkansas", 6],
@@ -77,4 +104,4 @@ export const US: Record<string, [string, string, number]> = {
 };
 
 /** Expected totals, checked after every build. */
-export const EXPECTED_SEATS: Record<string, number> = { uk: 650, in: 543, pk: 266, my: 222, us: 538 };
+export const EXPECTED_SEATS: Record<string, number> = { uk: 650, in: 543, pk: 266, my: 222, us: 538, id: 580 };
