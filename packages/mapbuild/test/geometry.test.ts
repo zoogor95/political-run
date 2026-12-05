@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Polygon } from "geojson";
-import { buildBoard, largestRemainder, pathOf, rewind, ringArea, round, shiftLongitude, shortId, type RegionFeature } from "../src/geometry.ts";
+import { buildBoard, largestRemainder, pathOf, rewind, ringArea, round, scaleAbout, shiftBy, shiftLongitude, shortId, type RegionFeature } from "../src/geometry.ts";
 
 const square = (x: number, y: number, size: number): Polygon => ({
   type: "Polygon",
@@ -16,6 +16,16 @@ const square = (x: number, y: number, size: number): Polygon => ({
 });
 
 describe("helpers", () => {
+  it("scales a shape about a point, keeping that point fixed", () => {
+    const g = scaleAbout(square(0, 0, 2), 2, [1, 1]) as Polygon;
+    expect(g.coordinates[0]).toEqual([[-1, -1], [-1, 3], [3, 3], [3, -1], [-1, -1]]);
+    expect(ringArea(g.coordinates[0]!)).toBe(16);
+  });
+
+  it("moves a shape in longitude and latitude", () => {
+    expect((shiftBy(square(0, 0, 1), 2, -1) as Polygon).coordinates[0]![0]).toEqual([2, -1]);
+  });
+
   it("measures ring area either way round", () => {
     const ring = square(0, 0, 4).coordinates[0]!;
     expect(ringArea(ring)).toBe(16);

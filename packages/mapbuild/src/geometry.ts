@@ -91,6 +91,22 @@ export function shiftLongitude(g: Shape, dlon: number): Shape {
     : { type: "MultiPolygon", coordinates: g.coordinates.map((p) => p.map(ring)) };
 }
 
+/** Scales a shape about a point in longitude and latitude before projecting: a layout inset (Java drawn larger), not geography. */
+export function scaleAbout(g: Shape, k: number, about: [number, number]): Shape {
+  const ring = (r: Position[]) => r.map(([x, y]) => [about[0] + (x! - about[0]) * k, about[1] + (y! - about[1]) * k]);
+  return g.type === "Polygon"
+    ? { type: "Polygon", coordinates: g.coordinates.map(ring) }
+    : { type: "MultiPolygon", coordinates: g.coordinates.map((p) => p.map(ring)) };
+}
+
+/** Moves a shape in longitude and latitude before projecting: a layout inset, not geography. */
+export function shiftBy(g: Shape, dlon: number, dlat: number): Shape {
+  const ring = (r: Position[]) => r.map(([x, y]) => [x! + dlon, y! + dlat]);
+  return g.type === "Polygon"
+    ? { type: "Polygon", coordinates: g.coordinates.map(ring) }
+    : { type: "MultiPolygon", coordinates: g.coordinates.map((p) => p.map(ring)) };
+}
+
 export function project(g: Shape, p: GeoProjection): Shape {
   const ring = (r: Position[]) => r.map((c) => p(c as [number, number]) as Position);
   return g.type === "Polygon"
