@@ -31,6 +31,10 @@ describe("the Terms of Service and Privacy Policy pages", () => {
     expect([...terms.matchAll(/mailto:/g)].length).toBe([...terms.matchAll(/email here/g)].length);
   });
 
+  it("credit Indonesia's regency outlines, as their licence asks", () => {
+    expect(text(terms)).toContain("Indonesia's regency outlines: BPS, WFP and OCHA ROAP, via geoBoundaries (CC BY 3.0 IGO).");
+  });
+
   it("number the terms' sections 1 to 15 in order", () => {
     const numbers = [...terms.matchAll(/<h2>(\d+)\. /g)].map((m) => Number(m[1]));
     expect(numbers).toEqual(Array.from({ length: 15 }, (_, i) => i + 1));
