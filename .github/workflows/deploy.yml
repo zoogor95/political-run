@@ -28,6 +28,9 @@ jobs:
       - name: Check the Cloudflare token is set
         run: test -n "$CLOUDFLARE_API_TOKEN" || { echo "Add the CLOUDFLARE_API_TOKEN repo secret first."; exit 1; }
       - name: Show what the token can reach
+        # Information only: a token without account-read permission can't list its accounts, but still deploys with
+        # CLOUDFLARE_ACCOUNT_ID set.
+        continue-on-error: true
         run: pnpm --filter @majority-map/server exec wrangler whoami
       - name: Deploy the API
         run: pnpm --filter @majority-map/server run deploy
