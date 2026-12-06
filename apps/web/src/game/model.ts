@@ -1,6 +1,9 @@
 /** The map in play and pure helpers for the play screen: board styles from the match state, money text. */
 import type { BoardData, RegionStyle } from "@majority-map/board";
 import { EMPTY, hexToNumber, shadeFor, tint } from "@majority-map/board";
+import idBoard from "@majority-map/content/maps/id.json";
+import idNews from "@majority-map/content/news/id.json";
+import idPack from "@majority-map/content/packs/id/pack.json";
 import inBoard from "@majority-map/content/maps/in.json";
 import inNews from "@majority-map/content/news/in.json";
 import inPack from "@majority-map/content/packs/in/pack.json";
@@ -35,7 +38,7 @@ import {
   type PlayerState,
 } from "@majority-map/core";
 
-export type MapId = "uk" | "pk" | "my" | "in" | "us";
+export type MapId = "uk" | "pk" | "my" | "in" | "id" | "us";
 
 export interface MapEntry {
   id: MapId;
@@ -52,10 +55,11 @@ export const MAPS: Record<MapId, MapEntry> = {
   pk: { id: "pk", name: "Pakistan", pack: pkPack as unknown as MapPack, board: pkBoard as unknown as BoardData, news: pkNews as NewsTemplates, defaultLeader: "shehbaz-sharif" },
   my: { id: "my", name: "Malaysia", pack: myPack as unknown as MapPack, board: myBoard as unknown as BoardData, news: myNews as NewsTemplates, defaultLeader: "anwar-ibrahim" },
   in: { id: "in", name: "India", pack: inPack as unknown as MapPack, board: inBoard as unknown as BoardData, news: inNews as NewsTemplates, defaultLeader: "rahul-gandhi" },
+  id: { id: "id", name: "Indonesia", pack: idPack as unknown as MapPack, board: idBoard as unknown as BoardData, news: idNews as NewsTemplates, defaultLeader: "prabowo-subianto" },
   us: { id: "us", name: "United States", pack: usPack as unknown as MapPack, board: usBoard as unknown as BoardData, news: usNews as NewsTemplates, defaultLeader: "george-washington" },
 };
 
-export const isMapId = (id: unknown): id is MapId => id === "uk" || id === "pk" || id === "my" || id === "in" || id === "us";
+export const isMapId = (id: unknown): id is MapId => id === "uk" || id === "pk" || id === "my" || id === "in" || id === "id" || id === "us";
 
 /**
  * The map in play. Screens import these and read them while rendering; selectMap switches them before a match or the

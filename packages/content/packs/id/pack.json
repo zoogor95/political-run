@@ -1,0 +1,740 @@
+{
+  "id": "id",
+  "name": "Indonesia",
+  "gameType": "parliamentary",
+  "currency": "Rp",
+  "rules": {
+    "steps": 15,
+    "contentionAt": 3,
+    "firstEntryMax": 2,
+    "costGrowth": 1.1,
+    "costClampMin": 0.5,
+    "costClampMax": 1.5,
+    "baseIncome": 5400000,
+    "memberPickEvery": 5,
+    "memberSharePct": 20,
+    "freePipEvery": 3,
+    "secondRoundPipLoss": 5,
+    "turnCap": 40,
+    "moneyStep": 1000
+  },
+  "regions": [
+    {
+      "id": "ac",
+      "name": "Aceh",
+      "seats": 13,
+      "baseCost": 315000,
+      "voters": 4572000
+    },
+    {
+      "id": "su",
+      "name": "North Sumatra",
+      "seats": 30,
+      "baseCost": 570000,
+      "voters": 10552000
+    },
+    {
+      "id": "sb",
+      "name": "West Sumatra",
+      "seats": 14,
+      "baseCost": 330000,
+      "voters": 4924000
+    },
+    {
+      "id": "ri",
+      "name": "Riau",
+      "seats": 13,
+      "baseCost": 315000,
+      "voters": 4572000
+    },
+    {
+      "id": "ja",
+      "name": "Jambi",
+      "seats": 8,
+      "baseCost": 240000,
+      "voters": 2814000
+    },
+    {
+      "id": "ss",
+      "name": "South Sumatra",
+      "seats": 17,
+      "baseCost": 375000,
+      "voters": 5979000
+    },
+    {
+      "id": "be",
+      "name": "Bengkulu",
+      "seats": 4,
+      "baseCost": 180000,
+      "voters": 1407000
+    },
+    {
+      "id": "la",
+      "name": "Lampung",
+      "seats": 20,
+      "baseCost": 420000,
+      "voters": 7034000
+    },
+    {
+      "id": "bb",
+      "name": "Bangka Belitung Islands",
+      "seats": 3,
+      "baseCost": 165000,
+      "voters": 1055000
+    },
+    {
+      "id": "kr",
+      "name": "Riau Islands",
+      "seats": 4,
+      "baseCost": 180000,
+      "voters": 1407000
+    },
+    {
+      "id": "jk",
+      "name": "Jakarta",
+      "seats": 21,
+      "baseCost": 435000,
+      "voters": 7386000
+    },
+    {
+      "id": "jb",
+      "name": "West Java",
+      "seats": 91,
+      "baseCost": 1485000,
+      "voters": 32007000
+    },
+    {
+      "id": "jt",
+      "name": "Central Java",
+      "seats": 77,
+      "baseCost": 1275000,
+      "voters": 27083000
+    },
+    {
+      "id": "yo",
+      "name": "Yogyakarta",
+      "seats": 8,
+      "baseCost": 240000,
+      "voters": 2814000
+    },
+    {
+      "id": "ji",
+      "name": "East Java",
+      "seats": 87,
+      "baseCost": 1425000,
+      "voters": 30600000
+    },
+    {
+      "id": "bt",
+      "name": "Banten",
+      "seats": 22,
+      "baseCost": 450000,
+      "voters": 7738000
+    },
+    {
+      "id": "ba",
+      "name": "Bali",
+      "seats": 9,
+      "baseCost": 255000,
+      "voters": 3166000
+    },
+    {
+      "id": "nb",
+      "name": "West Nusa Tenggara",
+      "seats": 11,
+      "baseCost": 285000,
+      "voters": 3869000
+    },
+    {
+      "id": "nt",
+      "name": "East Nusa Tenggara",
+      "seats": 13,
+      "baseCost": 315000,
+      "voters": 4572000
+    },
+    {
+      "id": "ku",
+      "name": "North Kalimantan",
+      "seats": 3,
+      "baseCost": 165000,
+      "voters": 1055000
+    },
+    {
+      "id": "kb",
+      "name": "West Kalimantan",
+      "seats": 12,
+      "baseCost": 300000,
+      "voters": 4221000
+    },
+    {
+      "id": "kt",
+      "name": "Central Kalimantan",
+      "seats": 6,
+      "baseCost": 210000,
+      "voters": 2110000
+    },
+    {
+      "id": "ks",
+      "name": "South Kalimantan",
+      "seats": 11,
+      "baseCost": 285000,
+      "voters": 3869000
+    },
+    {
+      "id": "ki",
+      "name": "East Kalimantan",
+      "seats": 8,
+      "baseCost": 240000,
+      "voters": 2814000
+    },
+    {
+      "id": "sa",
+      "name": "North Sulawesi",
+      "seats": 6,
+      "baseCost": 210000,
+      "voters": 2110000
+    },
+    {
+      "id": "st",
+      "name": "Central Sulawesi",
+      "seats": 7,
+      "baseCost": 225000,
+      "voters": 2462000
+    },
+    {
+      "id": "sn",
+      "name": "South Sulawesi",
+      "seats": 24,
+      "baseCost": 480000,
+      "voters": 8441000
+    },
+    {
+      "id": "sg",
+      "name": "Southeast Sulawesi",
+      "seats": 6,
+      "baseCost": 210000,
+      "voters": 2110000
+    },
+    {
+      "id": "go",
+      "name": "Gorontalo",
+      "seats": 3,
+      "baseCost": 165000,
+      "voters": 1055000
+    },
+    {
+      "id": "sr",
+      "name": "West Sulawesi",
+      "seats": 4,
+      "baseCost": 180000,
+      "voters": 1407000
+    },
+    {
+      "id": "ma",
+      "name": "Maluku",
+      "seats": 4,
+      "baseCost": 180000,
+      "voters": 1407000
+    },
+    {
+      "id": "mu",
+      "name": "North Maluku",
+      "seats": 3,
+      "baseCost": 165000,
+      "voters": 1055000
+    },
+    {
+      "id": "pa",
+      "name": "Papua",
+      "seats": 3,
+      "baseCost": 165000,
+      "voters": 1055000
+    },
+    {
+      "id": "pb",
+      "name": "West Papua",
+      "seats": 3,
+      "baseCost": 165000,
+      "voters": 1055000
+    },
+    {
+      "id": "ps",
+      "name": "South Papua",
+      "seats": 3,
+      "baseCost": 165000,
+      "voters": 1055000
+    },
+    {
+      "id": "pt",
+      "name": "Central Papua",
+      "seats": 3,
+      "baseCost": 165000,
+      "voters": 1055000
+    },
+    {
+      "id": "pe",
+      "name": "Highland Papua",
+      "seats": 3,
+      "baseCost": 165000,
+      "voters": 1055000
+    },
+    {
+      "id": "pd",
+      "name": "Southwest Papua",
+      "seats": 3,
+      "baseCost": 165000,
+      "voters": 1055000
+    }
+  ],
+  "groups": [
+    {
+      "id": "sumatra-north",
+      "name": "Northern Sumatra",
+      "kind": "state",
+      "regions": [
+        "ac",
+        "su",
+        "sb",
+        "ri"
+      ],
+      "income": 1740000
+    },
+    {
+      "id": "sumatra-south",
+      "name": "Southern Sumatra",
+      "kind": "state",
+      "regions": [
+        "ja",
+        "ss",
+        "be",
+        "la",
+        "bb",
+        "kr"
+      ],
+      "income": 1430000
+    },
+    {
+      "id": "java-west",
+      "name": "Jakarta, Banten and West Java",
+      "kind": "state",
+      "regions": [
+        "jk",
+        "bt",
+        "jb"
+      ],
+      "income": 3150000
+    },
+    {
+      "id": "java-central-east",
+      "name": "Central and East Java",
+      "kind": "state",
+      "regions": [
+        "jt",
+        "yo",
+        "ji"
+      ],
+      "income": 3985000
+    },
+    {
+      "id": "bali-nusa",
+      "name": "Bali and Nusa Tenggara",
+      "kind": "state",
+      "regions": [
+        "ba",
+        "nb",
+        "nt"
+      ],
+      "income": 925000
+    },
+    {
+      "id": "kalimantan",
+      "name": "Kalimantan",
+      "kind": "state",
+      "regions": [
+        "ku",
+        "kb",
+        "kt",
+        "ks",
+        "ki"
+      ],
+      "income": 1080000
+    },
+    {
+      "id": "sulawesi",
+      "name": "Sulawesi",
+      "kind": "state",
+      "regions": [
+        "sa",
+        "st",
+        "sn",
+        "sg",
+        "go",
+        "sr"
+      ],
+      "income": 1300000
+    },
+    {
+      "id": "maluku",
+      "name": "Maluku",
+      "kind": "state",
+      "regions": [
+        "ma",
+        "mu"
+      ],
+      "income": 355000
+    },
+    {
+      "id": "papua",
+      "name": "Papua",
+      "kind": "state",
+      "regions": [
+        "pa",
+        "pb",
+        "ps",
+        "pt",
+        "pe",
+        "pd"
+      ],
+      "income": 595000
+    },
+    {
+      "id": "urban",
+      "name": "City voters",
+      "kind": "national",
+      "regions": [],
+      "income": 1350000,
+      "baseCost": 520000
+    },
+    {
+      "id": "farmers",
+      "name": "Farmers and fishers",
+      "kind": "national",
+      "regions": [],
+      "income": 1350000,
+      "baseCost": 520000
+    },
+    {
+      "id": "youth",
+      "name": "Young voters",
+      "kind": "national",
+      "regions": [],
+      "income": 1350000,
+      "baseCost": 520000
+    },
+    {
+      "id": "women",
+      "name": "Women voters",
+      "kind": "national",
+      "regions": [],
+      "income": 1350000,
+      "baseCost": 520000
+    },
+    {
+      "id": "workers",
+      "name": "Factory and gig workers",
+      "kind": "national",
+      "regions": [],
+      "income": 1350000,
+      "baseCost": 520000
+    }
+  ],
+  "candidates": [
+    {
+      "id": "prabowo-subianto",
+      "name": "Prabowo Subianto",
+      "affiliation": "Gerindra",
+      "modifiers": {
+        "youth": 10,
+        "farmers": 5,
+        "sumatra-north": -5
+      },
+      "notes": {
+        "youth": "Won the 2024 presidential vote with wide support from young voters",
+        "farmers": "Led the Indonesian Farmers Association (HKTI)",
+        "sumatra-north": "Lost Aceh and West Sumatra in the 2024 presidential vote"
+      }
+    },
+    {
+      "id": "gibran-rakabuming-raka",
+      "name": "Gibran Rakabuming Raka",
+      "affiliation": "Independent",
+      "modifiers": {
+        "java-central-east": 10,
+        "youth": 10,
+        "sumatra-north": -5
+      },
+      "notes": {
+        "java-central-east": "Mayor of Surakarta in Central Java, 2021 to 2024",
+        "youth": "Elected Vice President at 36",
+        "sumatra-north": "The 2024 ticket lost Aceh and West Sumatra"
+      }
+    },
+    {
+      "id": "megawati-soekarnoputri",
+      "name": "Megawati Soekarnoputri",
+      "affiliation": "PDI-P",
+      "modifiers": {
+        "java-central-east": 10,
+        "bali-nusa": 10,
+        "sumatra-north": -5
+      },
+      "notes": {
+        "java-central-east": "Central Java is PDI-P's heartland",
+        "bali-nusa": "PDI-P wins most of Bali's seats",
+        "sumatra-north": "PDI-P's 2024 presidential candidate came last in Aceh"
+      }
+    },
+    {
+      "id": "puan-maharani",
+      "name": "Puan Maharani",
+      "affiliation": "PDI-P",
+      "modifiers": {
+        "java-central-east": 10,
+        "women": 10,
+        "sumatra-north": -5
+      },
+      "notes": {
+        "java-central-east": "Represents a Central Java seat in the House",
+        "women": "First woman Speaker of the House",
+        "sumatra-north": "PDI-P's 2024 presidential candidate came last in Aceh"
+      }
+    },
+    {
+      "id": "anies-baswedan",
+      "name": "Anies Baswedan",
+      "affiliation": "Independent",
+      "modifiers": {
+        "sumatra-north": 10,
+        "java-west": 5,
+        "java-central-east": -5
+      },
+      "notes": {
+        "sumatra-north": "Won Aceh and West Sumatra in the 2024 presidential vote",
+        "java-west": "Governor of Jakarta, 2017 to 2022",
+        "java-central-east": "Came third in Central Java in 2024"
+      }
+    },
+    {
+      "id": "ganjar-pranowo",
+      "name": "Ganjar Pranowo",
+      "affiliation": "PDI-P",
+      "modifiers": {
+        "java-central-east": 15,
+        "sumatra-north": -10,
+        "java-west": -5
+      },
+      "notes": {
+        "java-central-east": "Governor of Central Java, 2013 to 2023",
+        "sumatra-north": "Came last in Aceh in the 2024 presidential vote",
+        "java-west": "Came third in Jakarta and West Java in 2024"
+      }
+    },
+    {
+      "id": "muhaimin-iskandar",
+      "name": "Muhaimin Iskandar",
+      "affiliation": "PKB",
+      "modifiers": {
+        "java-central-east": 10,
+        "workers": 5,
+        "bali-nusa": -5
+      },
+      "notes": {
+        "java-central-east": "Leads PKB, whose base is East Java",
+        "workers": "Minister of Manpower, 2009 to 2014",
+        "bali-nusa": "His 2024 ticket came third in Bali"
+      }
+    },
+    {
+      "id": "airlangga-hartarto",
+      "name": "Airlangga Hartarto",
+      "affiliation": "Golkar",
+      "modifiers": {
+        "sulawesi": 10,
+        "workers": 5,
+        "java-central-east": -5
+      },
+      "notes": {
+        "sulawesi": "Sulawesi is Golkar's strongest region",
+        "workers": "Minister of Industry, 2016 to 2019",
+        "java-central-east": "Golkar trails PDI-P in Central Java"
+      }
+    },
+    {
+      "id": "surya-paloh",
+      "name": "Surya Paloh",
+      "affiliation": "NasDem",
+      "modifiers": {
+        "sumatra-north": 10,
+        "urban": 5,
+        "java-central-east": -5
+      },
+      "notes": {
+        "sumatra-north": "Born in Aceh; NasDem's 2024 candidate won Aceh",
+        "urban": "Founded the news channel Metro TV",
+        "java-central-east": "NasDem's 2024 candidate came third in Central Java"
+      }
+    },
+    {
+      "id": "agus-harimurti-yudhoyono",
+      "name": "Agus Harimurti Yudhoyono",
+      "affiliation": "Demokrat",
+      "modifiers": {
+        "java-central-east": 10,
+        "youth": 5,
+        "sumatra-north": -5
+      },
+      "notes": {
+        "java-central-east": "Son of President Yudhoyono, from Pacitan in East Java",
+        "youth": "Became Demokrat's chair at 41",
+        "sumatra-north": "The 2024 ticket lost Aceh and West Sumatra"
+      }
+    },
+    {
+      "id": "zulkifli-hasan",
+      "name": "Zulkifli Hasan",
+      "affiliation": "PAN",
+      "modifiers": {
+        "sumatra-south": 10,
+        "farmers": 5,
+        "sumatra-north": -5
+      },
+      "notes": {
+        "sumatra-south": "From Lampung, which he has represented in the House",
+        "farmers": "Coordinating Minister for Food",
+        "sumatra-north": "The 2024 ticket lost Aceh and West Sumatra"
+      }
+    },
+    {
+      "id": "ahmad-syaikhu",
+      "name": "Ahmad Syaikhu",
+      "affiliation": "PKS",
+      "modifiers": {
+        "java-west": 10,
+        "urban": 5,
+        "bali-nusa": -5
+      },
+      "notes": {
+        "java-west": "Deputy Mayor of Bekasi in West Java, 2013 to 2018",
+        "urban": "PKS won the most seats in Jakarta's 2024 regional council vote",
+        "bali-nusa": "PKS's 2024 candidate came third in Bali"
+      }
+    },
+    {
+      "id": "ridwan-kamil",
+      "name": "Ridwan Kamil",
+      "affiliation": "Golkar",
+      "modifiers": {
+        "java-west": 15,
+        "youth": 5,
+        "urban": -5
+      },
+      "notes": {
+        "java-west": "Governor of West Java, 2018 to 2023",
+        "youth": "One of the most followed politicians on social media",
+        "urban": "Lost the 2024 Jakarta governor race"
+      }
+    },
+    {
+      "id": "khofifah-indar-parawansa",
+      "name": "Khofifah Indar Parawansa",
+      "affiliation": "Independent",
+      "modifiers": {
+        "java-central-east": 15,
+        "women": 10
+      },
+      "notes": {
+        "java-central-east": "Governor of East Java",
+        "women": "Minister of Women's Empowerment, 1999 to 2001"
+      }
+    },
+    {
+      "id": "tri-rismaharini",
+      "name": "Tri Rismaharini",
+      "affiliation": "PDI-P",
+      "modifiers": {
+        "java-central-east": 10,
+        "urban": 10,
+        "sumatra-north": -5
+      },
+      "notes": {
+        "java-central-east": "Mayor of Surabaya, 2010 to 2020",
+        "urban": "Remade Surabaya's city parks",
+        "sumatra-north": "PDI-P's 2024 presidential candidate came last in Aceh"
+      }
+    },
+    {
+      "id": "sandiaga-uno",
+      "name": "Sandiaga Uno",
+      "affiliation": "PPP",
+      "modifiers": {
+        "urban": 10,
+        "youth": 5,
+        "java-central-east": -5
+      },
+      "notes": {
+        "urban": "Deputy Governor of Jakarta, 2017 to 2018",
+        "youth": "Minister of Tourism and Creative Economy, 2020 to 2024",
+        "java-central-east": "PPP won no House seats in 2024"
+      }
+    }
+  ],
+  "aiPartyNames": [
+    "Nasi Goreng Party",
+    "Sambal Alliance",
+    "Rendang Front",
+    "Kopi Tubruk Club",
+    "Batik Friday League",
+    "Sate Party",
+    "Martabak Alliance",
+    "Angklung Society"
+  ],
+  "callOrder": [
+    "ac",
+    "su",
+    "sb",
+    "ri",
+    "ja",
+    "ss",
+    "be",
+    "la",
+    "bb",
+    "kr",
+    "jk",
+    "jb",
+    "jt",
+    "yo",
+    "ji",
+    "bt",
+    "ba",
+    "nb",
+    "nt",
+    "ku",
+    "kb",
+    "kt",
+    "ks",
+    "ki",
+    "sa",
+    "st",
+    "sn",
+    "sg",
+    "go",
+    "sr",
+    "ma",
+    "mu",
+    "pa",
+    "pb",
+    "ps",
+    "pt",
+    "pe",
+    "pd"
+  ],
+  "customBudget": 8,
+  "customPrices": {
+    "urban": 5,
+    "farmers": 5,
+    "youth": 5,
+    "women": 5,
+    "workers": 5
+  },
+  "customRefundShare": 0.2
+}

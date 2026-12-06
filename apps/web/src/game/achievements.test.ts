@@ -102,7 +102,7 @@ describe("more achievements", () => {
     });
 
     it("a win on every map is a globetrotter, and five wins on one map a dynasty", () => {
-      const all = { uk: { played: 1, won: 1 }, pk: { played: 1, won: 1 }, my: { played: 1, won: 1 }, in: { played: 1, won: 1 }, us: { played: 1, won: 0 } };
+      const all = { uk: { played: 1, won: 1 }, pk: { played: 1, won: 1 }, my: { played: 1, won: 1 }, in: { played: 1, won: 1 }, id: { played: 1, won: 1 }, us: { played: 1, won: 0 } };
       expect(afterMatch(table(uk), won, { ...EMPTY_STATS, maps: all }, quiet).earned).not.toContain("globetrotter");
       expect(afterMatch(table(uk), won, { ...EMPTY_STATS, maps: { ...all, us: { played: 1, won: 1 } } }, quiet).earned).toContain("globetrotter");
       expect(afterMatch(table(uk), won, { ...EMPTY_STATS, maps: { uk: { played: 4, won: 4 } } }, quiet).earned).toContain("dynasty");

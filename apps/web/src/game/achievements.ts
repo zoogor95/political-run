@@ -22,6 +22,7 @@ const MAP_WINS: { map: string; id: string; name: string; place: string }[] = [
   { map: "pk", id: "won-pk", name: "Islamabad", place: "Pakistan" },
   { map: "my", id: "won-my", name: "Putrajaya", place: "Malaysia" },
   { map: "in", id: "won-in", name: "Raisina Hill", place: "India" },
+  { map: "id", id: "won-id", name: "Merdeka Palace", place: "Indonesia" },
   { map: "us", id: "won-us", name: "The Oval Office", place: "the United States" },
 ];
 

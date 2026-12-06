@@ -8,7 +8,7 @@ import type { BoardData } from "../src/types.js";
 const load = (id: string) => JSON.parse(readFileSync(new URL(`../../content/maps/${id}.json`, import.meta.url), "utf8")) as BoardData;
 
 describe("seat dots inside regions", () => {
-  for (const id of ["uk", "pk", "in", "my", "us"]) {
+  for (const id of ["uk", "pk", "in", "my", "us", "id"]) {
     it(`${id}: one dot per seat in every region, inside its outline, in straight rows and columns, and quick to work out`, () => {
       const board = load(id);
       const layout = layoutBoard(board);

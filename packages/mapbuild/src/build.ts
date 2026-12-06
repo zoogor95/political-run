@@ -7,6 +7,7 @@ import * as topo from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import usAtlas from "us-atlas/states-10m.json" with { type: "json" };
 import { type Board, type RegionFeature, type Shape, buildBoard, shiftLongitude } from "./geometry.ts";
+import { buildIndonesia } from "./indonesia.ts";
 import { buildPakistan } from "./pakistan.ts";
 import { CACHE_DIR, MAPS_DIR } from "./paths.ts";
 import { source, US_ATLAS_CREDIT } from "./sources.ts";
@@ -60,6 +61,9 @@ boards.push(
 );
 
 boards.push(buildPakistan(read("geoboundaries-pak-adm2"), admin1, [source("geoboundaries-pak-adm2").credit, ne]));
+
+// Indonesia: provinces dissolved from the BPS regency outlines, Java drawn larger (see indonesia.ts).
+boards.push(buildIndonesia(read("geoboundaries-idn-adm2"), admin1, [source("geoboundaries-idn-adm2").credit, ne]));
 
 const atlas = usAtlas as unknown as Topology;
 const states = topo.feature(atlas, atlas.objects.states as GeometryCollection) as FeatureCollection;

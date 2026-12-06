@@ -26,6 +26,14 @@ export const SOURCES: Source[] = [
     licence: "Public domain",
     credit: "Pakistan districts from geoBoundaries (Runfola et al., 2020, geoboundaries.org), sourced from Wikimedia Commons.",
   },
+  {
+    id: "geoboundaries-idn-adm2",
+    file: "geoBoundaries-IDN-ADM2_simplified.geojson",
+    url: "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/8ce2700661a28ee944350e2b329bbabb58d2ff83/releaseData/gbOpen/IDN/ADM2/geoBoundaries-IDN-ADM2_simplified.geojson",
+    sha256: "146653d488331086ddc43d159a261b01ea6dd08c7ed422e34a9886c3c690430c",
+    licence: "CC BY 3.0 IGO",
+    credit: "Indonesia's regency outlines: BPS, WFP and OCHA ROAP, via geoBoundaries (CC BY 3.0 IGO).",
+  },
 ];
 
 /** us-atlas is an npm dependency, so it needs no download. */

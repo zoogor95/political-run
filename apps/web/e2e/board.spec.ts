@@ -57,7 +57,7 @@ async function tapAt(page: Page, p: { x: number; y: number }) {
   else await page.mouse.click(p.x, p.y);
 }
 
-for (const board of ["uk", "pk", "in", "my", "us"]) {
+for (const board of ["uk", "pk", "in", "my", "us", "id"]) {
   test(`${board} board draws without errors`, async ({ page }) => {
     const errors = await open(page, board);
     const shot = await page.getByTestId("board").screenshot();

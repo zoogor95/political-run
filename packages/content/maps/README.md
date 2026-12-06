@@ -14,14 +14,16 @@ That downloads the pinned boundary files into `.cache/map-sources` (about 41 MB,
 | `pk` | 104 district groups | 266 | Districts merged so no province has more regions than seats. Karachi 22, Lahore 14 and Islamabad 3 are real; the rest are sample values. Jammu and Kashmir is grey and not in play. |
 | `in` | 36 states and union territories | 543 | Dissolved from assembly-constituency outlines (not the Survey of India outline); see `packages/mapbuild/data/README.md` |
 | `my` | 16 states and territories | 222 | East Malaysia moved closer to the peninsula to fit the screen |
+| `id` | 38 provinces | 580 | Dissolved from BPS regency outlines; Java drawn larger and the seas narrowed to fit the screen; see `packages/mapbuild/data/README.md` |
 | `us` | 50 states and DC | 538 | 2024 electoral votes; Alaska and Hawaii as insets; Maine and Nebraska played whole |
 
 Each file holds board-space SVG paths for every region, a label point for its seat badge, a `small` flag for regions the renderer draws enlarged, the country outline, and its credits.
 
 ## Credits
 
-All sources are public domain.
+All sources are public domain except Indonesia's regency outlines (CC BY 3.0 IGO, which asks only for a credit).
 
 - Natural Earth admin-1 states and provinces, v5.1.2 (UK, India, Malaysia, Pakistan provinces): "Made with Natural Earth. Free vector and raster map data at naturalearthdata.com."
 - geoBoundaries Pakistan districts (ADM2), simplified release: Runfola, D. et al. (2020) geoBoundaries: A global database of political administrative boundaries. PLoS ONE 15(4): e0231866. Sourced from Wikimedia Commons.
+- geoBoundaries Indonesia regencies (ADM2), simplified release: Indonesia's regency outlines: BPS, WFP and OCHA ROAP, via geoBoundaries (CC BY 3.0 IGO).
 - us-atlas 3.0.1, derived from US Census Bureau cartographic boundary files.

@@ -18,7 +18,7 @@ interface Board {
 }
 
 const load = (id: string) => JSON.parse(readFileSync(new URL(`../maps/${id}.json`, import.meta.url), "utf8")) as Board;
-const EXPECTED: Record<string, number> = { uk: 650, in: 543, pk: 266, my: 222, us: 538 };
+const EXPECTED: Record<string, number> = { uk: 650, in: 543, pk: 266, my: 222, us: 538, id: 580 };
 
 describe.each(Object.keys(EXPECTED))("%s board", (id) => {
   const board = load(id);
