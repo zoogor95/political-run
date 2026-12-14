@@ -5,15 +5,21 @@ import {
   createMatch,
   electionCalls,
   finishElection,
+  planAi,
+  planSmart,
   playerById,
   popularCount,
   popularVote,
   projectedSeats,
+  resolveTurn,
   spreadCount,
   validatePack,
+  validatePlan,
   votesCast,
+  type AiLevel,
   type GameState,
   type MapPack,
+  type Plan,
 } from "../src/index.js";
 import { setSteps, testPack } from "./fixtures.js";
 
@@ -155,5 +161,46 @@ describe("Popular count: winning and the runoff", () => {
   it("calls regions one by one and agrees with the count", () => {
     const s = atElection({ r1: { a: 4, b: 1 }, r2: { a: 4, b: 1 }, r3: { b: 4, a: 1 }, r4: { a: 1, c: 3 }, r5: { c: 4 } });
     expect(electionCalls(popularPack, s).at(-1)!.totals).toEqual(countElection(popularPack, s).seats);
+  });
+});
+
+describe("Popular count: computer candidates", () => {
+  it.each<AiLevel>(["easy", "normal", "hard"])("%s plays whole matches with valid plans, a running mate and one winner", (level) => {
+    for (const seed of [1, 2, 3]) {
+      let s = match();
+      s.seed = seed;
+      let rng = seed;
+      let last = null as ReturnType<typeof finishElection> | null;
+      for (let guard = 0; guard < 200 && s.phase !== "finished"; guard++) {
+        if (s.phase === "election") {
+          last = finishElection(popularPack, s);
+          s = last.state;
+          continue;
+        }
+        const plans: Record<string, Plan> = {};
+        for (const p of s.players) {
+          const r = planAi(popularPack, s, p.id, level, rng);
+          rng = r.rng;
+          expect(validatePlan(popularPack, s, p.id, r.plan)).toEqual([]);
+          plans[p.id] = r.plan;
+        }
+        s = resolveTurn(popularPack, s, plans).state;
+      }
+      expect(s.phase).toBe("finished");
+      expect(last!.result.government.hasMajority).toBe(true);
+      // Small map: a race can end before the running mate turn.
+      if (s.turn > 5) expect(s.players.filter((p) => p.eliminated === undefined).every((p) => p.members.length === 1)).toBe(true);
+    }
+  });
+
+  it("Hard goes for the spread share in another region when short of the spread rule", () => {
+    // a is at 50% in r1 and r2 (2 regions; 3 needed). One more step in r1 adds the most votes; one step in r3 or r5 takes a to 20% there.
+    const s = atElection({ r1: { a: 2, b: 2 }, r2: { a: 6, b: 6 }, r3: { a: 2, b: 12 }, r4: { b: 12 }, r5: { a: 1, b: 8 } }, ["a", "b"]);
+    s.phase = "final";
+    playerById(s, "a").money = 13_000;
+    const short = planSmart(popularPack, s, "a", "hard", 3, { noise: 0 }).plan.steps ?? {};
+    const met = planSmart({ ...popularPack, rules: { ...popularPack.rules, spreadRegions: 2 } }, s, "a", "hard", 3, { noise: 0 }).plan.steps ?? {};
+    expect(Object.keys(met)).toEqual(["r1"]);
+    expect(Object.keys(short).some((r) => r === "r3" || r === "r5")).toBe(true);
   });
 });

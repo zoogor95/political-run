@@ -20,7 +20,7 @@
 import { groupModifier, moveCost, playerById } from "./costs.js";
 import { controllers, groupIncomeFor, isRegion, nationalGroup, pay, totalMoney, trackIds } from "./economy.js";
 import { nextRandom } from "./rng.js";
-import { meterOf, projectedSeats, regionLeader, regionRanking, seatWeight } from "./standing.js";
+import { meterOf, popularCount, projectedSeats, regionLeader, regionRanking, seatWeight, spreadCount } from "./standing.js";
 import { assignsMembers, canPick, pickPool, validatePlan } from "./turn.js";
 import type { GameState, MapPack, Plan } from "./types.js";
 import type { AiResult } from "./ai.js";
@@ -48,6 +48,11 @@ export interface Tuning {
   groupBias: number;
   /** Strategy: extra value, in seats per seat of the region, for bringing a region into contention (ending the campaign sooner). */
   rush: number;
+  /**
+   * Popular count: extra value, in average regions' votes, for the step that takes this player's share of a region to the
+   * spread share while they are short of the spread rule on the first count.
+   */
+  spread: number;
   /** Personality: how much this player cares about each track (1 is neutral), so bots don't all chase the same places. */
   affinity?: Record<string, number>;
 }
@@ -59,9 +64,9 @@ const NEUTRAL = { seatBias: 0, groupBias: 1, rush: 0 };
 // so a fair amount of randomness is worth more than precision. Both levels use 0.6 (a track's value can swing 60% either
 // way each turn): Hard then beats two Normals 68% of the time on the UK and 40% on Pakistan (33% is even).
 const TUNING: Record<SmartLevel, Tuning> = {
-  normal: { spend: 0.88, noise: 0.6, dodge: 0.5, defend: false, plan_income: false, timing: false, anticipate: 0.75, ...NEUTRAL },
+  normal: { spend: 0.88, noise: 0.6, dodge: 0.5, defend: false, plan_income: false, timing: false, anticipate: 0.75, spread: 1, ...NEUTRAL },
   // Income planning stays off: it overvalued national groups and lost to Normal almost every game.
-  hard: { spend: 1, noise: 0.6, dodge: 0.55, defend: false, plan_income: false, timing: false, anticipate: 1.75, ...NEUTRAL },
+  hard: { spend: 1, noise: 0.6, dodge: 0.55, defend: false, plan_income: false, timing: false, anticipate: 1.75, spread: 1, ...NEUTRAL },
 };
 
 export type StrategyId = "balanced" | "big-regions" | "small-regions" | "groups" | "rush" | "hoard";
@@ -107,7 +112,10 @@ export function planSmart(pack: MapPack, state: GameState, playerId: string, lev
   };
   const player = playerById(state, playerId);
   if (player.eliminated !== undefined) return { plan: {}, rng };
-  const presidential = pack.gameType === "presidential";
+  // Electoral votes go to the region's leader; on a popular count votes follow pip share, as seats do in a parliament.
+  const leaderTakesAll = pack.gameType === "presidential" && !popularCount(pack);
+  // Popular count, first round: short of the spread rule, reaching the spread share in another region is worth extra.
+  const spreadShort = popularCount(pack) && state.round === 1 && (spreadCount(pack, state)[playerId] ?? 0) < (pack.rules.spreadRegions ?? 0);
   const others = state.players.filter((p) => p.id !== playerId && p.eliminated === undefined).map((p) => p.id);
   const plan: Plan = { steps: {} };
   const final = state.phase === "final";
@@ -191,9 +199,15 @@ export function planSmart(pack: MapPack, state: GameState, playerId: string, lev
         if (pips >= pack.rules.steps) return 1;
         return 1 / (1 + Math.exp(-(pips - rivalTop - climb)));
       };
-      const gain = presidential ? hold(to) - hold(from) : share(to) - share(from);
+      const gain = leaderTakesAll ? hold(to) - hold(from) : share(to) - share(from);
       // A general seat also brings its share of any reserved seats decided by seats won here.
       let v = region.seats * weight.get(track)! * gain * (region.seats / meanSeats) ** t.seatBias;
+      if (spreadShort) {
+        const now = others.reduce((a, id) => a + steps(track, id), 0);
+        const pct = pack.rules.spreadPct ?? 0;
+        const atSpread = (pips: number) => pips > 0 && 100 * pips >= pct * (pips + now);
+        if (!atSpread(from) && atSpread(to)) v += meanSeats * t.spread;
+      }
       // Taking the lead: worth part of every region group this region belongs to.
       const leader = regionLeader(state, track);
       const top = leader ? steps(track, leader) : 0;
