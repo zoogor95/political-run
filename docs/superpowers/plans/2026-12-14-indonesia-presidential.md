@@ -80,7 +80,7 @@
 - [ ] **Step 1: Failing tests:** `it.each(["easy", "normal", "hard"])` plays whole three-player matches on the fixture to `phase === "finished"` with valid plans (`validatePlan` empty every turn), a running mate picked on turn 5, and a single winner; on a board where the player is short of the spread, Hard's plan puts at least one step into a province where it is below 20% and one step would reach it.
 - [ ] **Step 2: Run** the core tests (expect FAIL on the spread test).
 - [ ] **Step 3: Implement.**
-- [ ] **Step 4: Run** the core tests (expect PASS) and `pnpm balance --pack us --games 4000`; the output must equal `docs/balance/us.json` (diff empty).
+- [ ] **Step 4: Run** the core tests (expect PASS) and `pnpm balance --pack us --games 4000`; its strategy and leader numbers must equal those in `docs/balance/us.json` (ignore dates or timings).
 - [ ] **Step 5: Commit** "Computer players play for vote share and the spread rule".
 
 ### Task 3: The pack and its news
@@ -116,7 +116,7 @@
 - [ ] **Step 1: Failing tests.** Server: `checkSetup` accepts map `"idp"`; the leaderboard route accepts `map=idp&country=ID` (200). E2E `indonesia-presidential.spec.ts`, modelled on `indonesia.spec.ts`: pick `map-idp`; setup shows "Indonesia presidential · Presidential"; first leader `prabowo-subianto`; in a match the top bar contains "20% IN 20 PROVINCES" and "Rp", and the page has no "electoral votes" or "State"; then a prepared election (use the existing scenario helper pattern in `model.ts`, adding an `idp` runoff scenario) shows "cleared 20% in 20 provinces" and an elimination.
 - [ ] **Step 2: Run** `pnpm --filter @majority-map/server test` and `pnpm --filter @majority-map/web exec playwright test --trace off e2e/indonesia-presidential.spec.ts` (expect FAIL).
 - [ ] **Step 3: Implement.** Find every map-id list with `grep -rn '"id"' apps packages --include=*.ts --include=*.tsx` and part 1's commit (`git show 4881635 --stat`) as the checklist.
-- [ ] **Step 4: Run** `pnpm -r typecheck`, `pnpm lint`, server, web and content unit tests, the new e2e spec and `e2e/us.spec.ts` if present (or the US presidential e2e) to show the US screens still say "electoral votes" (expect PASS).
+- [ ] **Step 4: Run** `pnpm -r typecheck`, `pnpm lint`, server, web and content unit tests, the new e2e spec and `e2e/us.spec.ts` to show the US screens still say "electoral votes" (expect PASS).
 - [ ] **Step 5: Commit** "Indonesia presidential: wire into the app and the server, screens for the national vote".
 
 ### Task 5: Balance and finish
@@ -127,7 +127,7 @@
 
 - [ ] **Step 1: Run** `pnpm balance --pack idp --games 4000` (expect a first result that may fail the gate).
 - [ ] **Step 2: Tune** the pack (and the Task 2 spread bonus if the AI ignores the rule: check the share of first counts that go to a runoff is between 30% and 80%, reported in `idp.md`) until the gate passes with at least 2 points of margin, and also passes with seed 2 (part 1 passed only seed 1).
-- [ ] **Step 3: Run** `pnpm balance --pack us` and `--pack id` and confirm their JSON equals the committed files.
+- [ ] **Step 3: Run** `pnpm balance --pack us` and `--pack id` and confirm their strategy and leader numbers equal the committed JSON files.
 - [ ] **Step 4: Full pass:** `pnpm -r typecheck`, `pnpm lint`, every package's tests, the whole Playwright suite (expect all green).
 - [ ] **Step 5: Commit** "Indonesia presidential: balance". Push, open the PR (attribution lines first), assign and request review from the owner.
 
