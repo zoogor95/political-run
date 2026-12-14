@@ -1,5 +1,5 @@
 import { grantIncome } from "./economy.js";
-import { allInContention, allocateReserved, countedSeats, majority, meterOf, regionLeader, splitSeats, totalPips } from "./standing.js";
+import { allInContention, allocateReserved, countedSeats, majority, meterOf, popularCount, regionLeader, splitSeats, spreadCount, totalPips, votesCast } from "./standing.js";
 import { activePlayers } from "./turn.js";
 import type { GameState, MapPack } from "./types.js";
 
@@ -19,6 +19,15 @@ export interface ElectionResult {
    * then less money spent). The campaign goes on without them.
    */
   eliminated: string | null;
+  /**
+   * Everyone taken out of the race by this count: the eliminated candidate on electoral-vote maps, everyone outside the
+   * top two at a popular count's runoff. Absent in older saves.
+   */
+  cut?: string[];
+  /** Popular count: nobody won outright, so the race goes on to a runoff. Absent in older saves. */
+  runoff?: boolean;
+  /** Popular count: regions where each player holds at least the spread share. */
+  spread?: Record<string, number>;
   /** Government formation, for display only. */
   government: Government;
   /** Votes by player: each region's voters split by pip share. Shown on election night; never affects the result. */
@@ -68,7 +77,7 @@ export function countElection(pack: MapPack, state: GameState): ElectionResult {
       seatOrder.indexOf(a) - seatOrder.indexOf(b),
   );
 
-  return { regionSeats, reserved, seats, ranking, secondRound, eliminated: null, government: formGovernment(ranking, seats, majority(pack)), popularVote: popularVote(pack, state) };
+  return { regionSeats, reserved, seats, ranking, secondRound, eliminated: null, cut: [], runoff: false, government: formGovernment(ranking, seats, majority(pack)), popularVote: popularVote(pack, state) };
 }
 
 /**
@@ -76,6 +85,8 @@ export function countElection(pack: MapPack, state: GameState): ElectionResult {
  * wins. Without a majority, the candidate with the fewest electoral votes is eliminated; a tie for fewest goes to fewer
  * pips across the map, then less money spent, then the later seat. Eliminated candidates rank last, the most recently
  * eliminated first.
+ * On maps counted by national vote (rules.count "popular") see popularCount: votes split by pip share, and the top two go
+ * to a runoff unless the leader has more than half the votes cast and the spread share in enough regions.
  */
 function countPresidential(pack: MapPack, state: GameState): ElectionResult {
   const regionSeats = countedSeats(pack, state);
@@ -92,11 +103,20 @@ function countPresidential(pack: MapPack, state: GameState): ElectionResult {
   const standing = [...active].sort(better);
   const out = state.players.filter((p) => p.eliminated !== undefined).sort((a, b) => b.eliminated! - a.eliminated! || seatOrder.indexOf(a.id) - seatOrder.indexOf(b.id));
   const ranking = [...standing, ...out.map((p) => p.id)];
-  const needed = majority(pack);
-  const hasMajority = (seats[standing[0]!] ?? 0) >= needed;
+  const lead = seats[standing[0]!] ?? 0;
+  const government = (hasMajority: boolean): Government => ({ members: [standing[0]!], opposition: standing[1] ?? null, outside: standing.slice(2), seats: lead, hasMajority });
+  if (popularCount(pack)) {
+    // First count: more than half the votes cast and the spread rule, or the top two go to a runoff. At the runoff's
+    // count (any later round) the most votes win.
+    const spread = spreadCount(pack, state);
+    const outright = 2 * lead > votesCast(pack, state) && (spread[standing[0]!] ?? 0) >= (pack.rules.spreadRegions ?? 0);
+    const wins = standing.length < 2 || state.round > 1 || outright;
+    const cut = wins ? [] : standing.slice(2);
+    return { regionSeats, reserved: {}, seats, ranking, secondRound: false, eliminated: cut.at(-1) ?? null, cut, runoff: !wins, spread, government: government(wins), popularVote: popularVote(pack, state) };
+  }
+  const hasMajority = lead >= majority(pack);
   const eliminated = hasMajority || standing.length < 2 ? null : standing[standing.length - 1]!;
-  const government: Government = { members: [standing[0]!], opposition: standing[1] ?? null, outside: standing.slice(2), seats: seats[standing[0]!] ?? 0, hasMajority };
-  return { regionSeats, reserved: {}, seats, ranking, secondRound: false, eliminated, government, popularVote: popularVote(pack, state) };
+  return { regionSeats, reserved: {}, seats, ranking, secondRound: false, eliminated, cut: eliminated === null ? [] : [eliminated], runoff: false, government: government(hasMajority), popularVote: popularVote(pack, state) };
 }
 
 /**
@@ -120,7 +140,7 @@ export function popularVote(pack: MapPack, state: GameState): Record<string, num
   state.players.forEach((p) => (votes[p.id] = 0));
   for (const r of pack.regions) {
     if (!r.voters) continue;
-    if (pack.gameType === "presidential") {
+    if (pack.gameType === "presidential" && !popularCount(pack)) {
       // Presidential: the region's voters all count for its winner.
       const leader = regionLeader(state, r.id);
       if (leader) votes[leader] = (votes[leader] ?? 0) + r.voters;
@@ -222,8 +242,9 @@ export function finishElection(pack: MapPack, state: GameState): { state: GameSt
   if (state.phase !== "election") throw new Error("The election hasn't started");
   const result = countElection(pack, state);
   if (result.secondRound) return { state: startSecondRound(pack, state), result };
-  if (result.eliminated !== null) {
-    const next = eliminate(pack, state, result.eliminated);
+  const cut = result.cut ?? (result.eliminated === null ? [] : [result.eliminated]);
+  if (cut.length > 0 || result.runoff) {
+    const next = cut.reduce((s, id) => eliminate(pack, s, id), state);
     // The last candidate standing wins.
     if (activePlayers(next).length < 2) return { state: { ...next, phase: "finished" }, result };
     // Everyone gets at least one more turn: a final turn if every region is still in contention, otherwise the campaign

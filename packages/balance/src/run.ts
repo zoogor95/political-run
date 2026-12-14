@@ -34,6 +34,7 @@ const pack = JSON.parse(readFileSync(new URL(`packages/content/packs/${packId}/p
 for (const pair of (args.get("rules") ?? "").split(",").filter(Boolean)) {
   const [key, value] = pair.split("=") as [keyof MapPack["rules"], string];
   if (!(key in pack.rules)) throw new Error(`Unknown rule "${key}"`);
+  if (key === "count") throw new Error(`Rule "count" can't be set from the command line`);
   pack.rules[key] = Number(value);
 }
 

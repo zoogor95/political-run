@@ -142,8 +142,34 @@ export function drawSeats(state: GameState, regionId: string, seats: number): Re
  * seats; the count itself draws them (countedSeats).
  */
 export function regionSeats(pack: MapPack, state: GameState): Record<string, Record<string, number>> {
+  if (popularCount(pack)) return Object.fromEntries(pack.regions.map((r) => [r.id, splitSeats(state, r.id, r.seats)]));
   if (pack.gameType === "presidential") return Object.fromEntries(pack.regions.map((r) => [r.id, leaderTakesAll(state, r.id, r.seats)]));
   return Object.fromEntries(pack.regions.map((r) => [r.id, state.luck ? expectedSeats(state, r.id, r.seats) : splitSeats(state, r.id, r.seats)]));
+}
+
+/** Presidential, counted by national vote (Indonesia's rule) rather than electoral votes. */
+export function popularCount(pack: MapPack): boolean {
+  return pack.gameType === "presidential" && pack.rules.count === "popular";
+}
+
+/** Popular count: the number of regions where each player holds at least the spread share of the pips. */
+export function spreadCount(pack: MapPack, state: GameState): Record<string, number> {
+  const out: Record<string, number> = Object.fromEntries(state.players.map((p) => [p.id, 0]));
+  const pct = pack.rules.spreadPct ?? 0;
+  for (const r of pack.regions) {
+    const total = state.players.reduce((a, p) => a + (state.meters[r.id]?.[p.id]?.steps ?? 0), 0);
+    if (total === 0) continue;
+    for (const p of state.players) {
+      const pips = state.meters[r.id]?.[p.id]?.steps ?? 0;
+      if (pips > 0 && 100 * pips >= pct * total) out[p.id]! += 1;
+    }
+  }
+  return out;
+}
+
+/** Popular count: the votes cast, the votes (`seats`) of every region where anyone has a pip. */
+export function votesCast(pack: MapPack, state: GameState): number {
+  return pack.regions.filter((r) => state.players.some((p) => (state.meters[r.id]?.[p.id]?.steps ?? 0) > 0)).reduce((a, r) => a + r.seats, 0);
 }
 
 /** Presidential: all of a region's electoral votes go to its leader (nobody's, if nobody has a step there). */

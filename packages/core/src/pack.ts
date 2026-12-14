@@ -45,7 +45,7 @@ export function validatePack(pack: MapPack): PackIssue[] {
   if (!pack.currency) add("currency", "is required");
 
   const r = pack.rules;
-  const positiveInt = (key: keyof RulesConfig) => {
+  const positiveInt = (key: "steps" | "contentionAt" | "firstEntryMax" | "baseIncome" | "freePipEvery" | "turnCap") => {
     const v = r[key] ?? 0;
     if (!Number.isInteger(v) || v < 1) add(`rules.${key}`, "must be a whole number of at least 1");
   };
@@ -61,6 +61,12 @@ export function validatePack(pack: MapPack): PackIssue[] {
   if (!Number.isInteger(r.memberPickEvery) || r.memberPickEvery < 0) add("rules.memberPickEvery", "must be a whole number, 0 for none");
   if (!(r.memberSharePct >= 0 && r.memberSharePct <= 100)) add("rules.memberSharePct", "must be between 0 and 100");
   if (!Number.isInteger(r.secondRoundPipLoss) || r.secondRoundPipLoss < 0) add("rules.secondRoundPipLoss", "must be a whole number");
+  if (r.count !== undefined && r.count !== "electoral" && r.count !== "popular") add("rules.count", "must be electoral or popular");
+  if (r.count === "popular") {
+    if (pack.gameType !== "presidential") add("rules.count", "popular is for presidential maps only");
+    if (!(Number.isInteger(r.spreadPct) && r.spreadPct! >= 1 && r.spreadPct! <= 100)) add("rules.spreadPct", "must be a whole number from 1 to 100");
+    if (!(Number.isInteger(r.spreadRegions) && r.spreadRegions! >= 0 && r.spreadRegions! <= pack.regions.length)) add("rules.spreadRegions", "must be a whole number from 0 to the number of regions");
+  }
 
   const regionIds = new Set<string>();
   pack.regions.forEach((reg, i) => {

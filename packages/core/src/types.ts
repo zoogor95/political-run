@@ -30,6 +30,18 @@ export interface RulesConfig {
   moneyStep?: number;
   /** Presidential: the turn on which each candidate picks a running mate (5). Running mates are never assigned to regions. */
   runningMateTurn?: number;
+  /**
+   * Presidential: how the race is counted. "electoral" (the default): each region's leader takes all its electoral votes,
+   * as in the US. "popular": each region's votes (its `seats`) are split by pip share, as in Indonesia; see spreadPct.
+   */
+  count?: "electoral" | "popular";
+  /** Popular count: the share of a region's pips, in percent, that counts toward the spread rule (Indonesia: 20). */
+  spreadPct?: number;
+  /**
+   * Popular count: regions where a ticket needs at least spreadPct to win outright, besides more than half the votes cast
+   * (Indonesia: 20 of 38). Without both, the top two go to a runoff, decided by votes alone.
+   */
+  spreadRegions?: number;
 }
 
 export interface RegionDef {
