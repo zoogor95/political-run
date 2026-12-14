@@ -7,7 +7,7 @@ const templates: NewsTemplates = {
   channel: "TEST",
   templates: Object.fromEntries(HEADLINE_KINDS.map((k) => [k, [`${k}: ${PLACEHOLDERS[k].map((p) => `{${p}}`).join(" ")}`]])) as NewsTemplates["templates"],
 };
-const ctx = (summary: TurnSummary, extra: { secondRound?: boolean } = {}) => ({
+const ctx = (summary: TurnSummary, extra: { secondRound?: boolean; seatsText?: (n: number) => string } = {}) => ({
   summary,
   you: "a",
   partyName: (id: string) => `${id.toUpperCase()} Party`,
@@ -65,6 +65,16 @@ describe("headlines", () => {
     expect(headlines.find((h) => h.kind === "locked")).toMatchObject({ breaking: true, involvesYou: true });
     expect(headlines.find((h) => h.kind === "conflict_you")!.text).toMatch(/^conflict_you: A Party B Party City £\d+ 1$/);
     expect(headlines[0]!.score).toBeGreaterThanOrEqual(headlines.at(-1)!.score);
+  });
+
+  it("writes the projected total in the race headline the way the map asks (a vote share on a popular count)", () => {
+    const s = newMatch();
+    richen(s, 5_000_000);
+    const r = resolveTurn(pack, s, { a: { steps: { city: 2, north: 2 } }, b: { steps: { south: 1 } }, c: {} });
+    const sum = summarizeTurn(pack, s, r.state, r.events);
+    const race = (extra: { seatsText?: (n: number) => string }) => headlinesForTurn(templates, ctx(sum, extra), 1, 50).headlines.find((h) => h.kind === "race_leader" || h.kind === "lead_change")!.text;
+    expect(race({})).toMatch(/A Party \d+$/);
+    expect(race({ seatsText: (n) => `${n}%` })).toMatch(/A Party \d+%$/);
   });
 
   it("announces the final turn, the election and a second round", () => {

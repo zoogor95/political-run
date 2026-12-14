@@ -97,6 +97,8 @@ export interface NewsContext {
   groupName(id: string): string;
   candidateName(id: string): string;
   money(amount: number): string;
+  /** How a projected seat or vote total reads in a headline ({seats}). Absent: the number itself. Popular count: a share, "52%". */
+  seatsText?(seats: number): string;
   /** Set when the election just ended in a tie and a second round starts. */
   secondRound?: boolean;
 }
@@ -130,6 +132,7 @@ export function headlinesForTurn(news: NewsTemplates, ctx: NewsContext, rng: num
   };
   const { summary, you } = ctx;
   const name = ctx.partyName;
+  const seatsText = (n: number) => (ctx.seatsText ? ctx.seatsText(n) : String(n));
 
   if (ctx.secondRound) add("second_round", {}, true);
   if (summary.electionNext) add("election", {}, true);
@@ -173,9 +176,9 @@ export function headlinesForTurn(news: NewsTemplates, ctx: NewsContext, rng: num
   const leader = byAfter[0];
   const second = byAfter[1];
   if (leader && leader.seatsAfter > 0) {
-    if (byBefore[0]!.playerId !== leader.playerId && byBefore[0]!.seatsBefore > 0) add("lead_change", { party: name(leader.playerId), seats: String(leader.seatsAfter) }, leader.playerId === you);
+    if (byBefore[0]!.playerId !== leader.playerId && byBefore[0]!.seatsBefore > 0) add("lead_change", { party: name(leader.playerId), seats: seatsText(leader.seatsAfter) }, leader.playerId === you);
     else if (second && leader.seatsAfter - second.seatsAfter <= Math.max(5, leader.seatsAfter * 0.05)) add("race_close", { party: name(leader.playerId), party2: name(second.playerId) }, [leader.playerId, second.playerId].includes(you));
-    else add("race_leader", { party: name(leader.playerId), seats: String(leader.seatsAfter) }, leader.playerId === you);
+    else add("race_leader", { party: name(leader.playerId), seats: seatsText(leader.seatsAfter) }, leader.playerId === you);
   }
 
   // Keep the ticker full with campaign-world filler.
